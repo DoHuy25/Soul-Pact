@@ -41,8 +41,13 @@ public class TurnOrderBar : MonoBehaviour
 
     readonly List<Slot> slots = new List<Slot>();
     RectTransform column, tail, orb;
-    Image orbFill;
+    RectTransform waveBack, waveFront;
     Text orbValue, orbLabel;
+    float pactLevel, pactShown;   // 0..1: the target level and the one drawn (it rises smoothly)
+
+    // The liquid: two wave strips (256 px wide, repeating every 64 px) slide past each other inside
+    // the orb's round mask; the surface sits WaveTop px under each strip's top edge.
+    const float WaveTop = 8f, LiquidBottom = 8f, LiquidHeight = 111f;
     Text roundNumber;
     object current;
 
@@ -66,14 +71,16 @@ public class TurnOrderBar : MonoBehaviour
         orb = UiKit.NewRect("Pact", column);
         var shell = UiKit.NewImage("Orb", orb, Color.white);
         shell.sprite = UiKit.CastleArt("pact_orb");
-        orbFill = UiKit.NewImage("Fill", orb, Color.white);
-        orbFill.sprite = UiKit.CastleArt("pact_orb_fill");
-        orbFill.type = Image.Type.Filled;
-        orbFill.fillMethod = Image.FillMethod.Vertical;
-        orbFill.fillOrigin = (int)Image.OriginVertical.Bottom;
+        var inside = UiKit.NewImage("Liquid", orb, Color.white);   // round mask: the orb's inside
+        inside.sprite = UiKit.CastleArt("pact_orb_fill");
+        inside.gameObject.AddComponent<Mask>().showMaskGraphic = false;
+        waveBack = Wave(inside.transform, "pact_wave_back");
+        waveFront = Wave(inside.transform, "pact_wave_front");
+        var shade = UiKit.NewImage("Shade", orb, Color.white);
+        shade.sprite = UiKit.CastleArt("pact_orb_shade");
         var shine = UiKit.NewImage("Shine", orb, Color.white);
         shine.sprite = UiKit.CastleArt("pact_orb_shine");
-        foreach (var layer in new Graphic[] { shell, orbFill, shine }) UiKit.Stretch(layer.rectTransform, 0f);
+        foreach (var layer in new Graphic[] { shell, inside, shade, shine }) UiKit.Stretch(layer.rectTransform, 0f);
         orbValue = UiKit.NewText("Value", orb, 32, TextAnchor.MiddleCenter, Color.white);
         UiKit.Stretch(orbValue.rectTransform, 0f);
         orbValue.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
@@ -88,10 +95,40 @@ public class TurnOrderBar : MonoBehaviour
 
     public void SetRound(int round) => roundNumber.text = round.ToString();
 
+    static RectTransform Wave(Transform parent, string art)
+    {
+        var image = UiKit.NewImage(art, parent, Color.white);
+        image.sprite = UiKit.CastleArt(art);
+        image.raycastTarget = false;
+        var rt = image.rectTransform;
+        rt.anchorMin = rt.anchorMax = Vector2.zero;
+        rt.pivot = new Vector2(0f, 1f);
+        rt.sizeDelta = new Vector2(256f, 128f);
+        return rt;
+    }
+
+    // The liquid sloshes: the back wave drifts left, the front one right, both bob a little.
+    void Update()
+    {
+        if (waveFront == null) return;
+        pactShown = Mathf.MoveTowards(pactShown, pactLevel, Time.deltaTime * 0.6f);
+        bool any = pactShown > 0.005f;
+        waveBack.gameObject.SetActive(any);
+        waveFront.gameObject.SetActive(any);
+        if (!any) return;
+        float t = Time.time, level = LiquidBottom + pactShown * LiquidHeight;
+        PlaceWave(waveBack, -(t * 16f % 64f), level + 3f + Mathf.Sin(t * 1.7f + 1f) * 1.5f);
+        PlaceWave(waveFront, -64f + (t * 24f % 64f), level + Mathf.Sin(t * 2.2f) * 1.5f);
+    }
+
+    // x: strip offset (-64..0), surface: height of the surface above the orb's bottom; whole pixels only.
+    static void PlaceWave(RectTransform wave, float x, float surface) =>
+        wave.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(surface + WaveTop));
+
     // Pact gauge, 0..Battle.PactMax; used: spent this battle (the orb stays empty).
     public void SetPact(int value, bool used)
     {
-        orbFill.fillAmount = used ? 0f : value / (float)Battle.PactMax;
+        pactLevel = used ? 0f : Mathf.Clamp01(value / (float)Battle.PactMax);
         orbValue.text = used ? "" : value.ToString();
         orbLabel.text = used ? "KHẾ ƯỚC ĐÃ DÙNG" : "KHẾ ƯỚC";
     }

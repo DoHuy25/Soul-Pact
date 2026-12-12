@@ -136,7 +136,7 @@ public class BattleView : MonoBehaviour
         Destroy(ring.gameObject);
     }
 
-    // Fades a unit and its shadow, keeping their colours (enemies are tinted red).
+    // Fades a unit and its shadow, keeping their colours.
     static void SetAlpha(UnitSpriteAnimator unit, float alpha)
     {
         var body = unit.GetComponent<SpriteRenderer>();
@@ -255,6 +255,7 @@ public class BattleView : MonoBehaviour
     Monster Bind(UnitSpriteAnimator unit, MonsterData data, int level, StatBonus bonus = null, int statPercent = 100)
     {
         unit.gameObject.SetActive(true);
+        unit.GetComponent<SpriteRenderer>().color = Color.white;   // true colours (old scenes tinted enemies red)
         unit.SetClips(data.clips);
         var monster = data.CreateMonster(level, bonus, statPercent);
         views[monster] = unit;

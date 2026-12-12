@@ -114,7 +114,6 @@ public static class UnitBuilder
 
         var sr = go.AddComponent<SpriteRenderer>();
         sr.flipX = enemy;                            // art faces right
-        if (enemy) sr.color = new Color(1f, 0.75f, 0.75f);
         sr.sortingOrder = -(int)(pos.y * 10f);       // lower on screen draws in front
         var anim = go.AddComponent<UnitSpriteAnimator>();
         anim.clips = LoadClips(jsonPath);
