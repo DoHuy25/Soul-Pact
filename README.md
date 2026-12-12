@@ -205,7 +205,8 @@ Mã nguồn được viết cho mục đích học tập trong khuôn khổ họ
 | Tài nguyên | Nguồn |
 |---|---|
 | Font **PixelPurl** | Igor Ovsyannykov (HipFonts), bản miễn phí dùng cho mục đích cá nhân; dự án bổ sung dấu tiếng Việt thành `PixelPurl-VN.ttf` |
-| Nhạc và hiệu ứng âm thanh | Tạo riêng cho trò chơi bằng thủ tục sinh âm (chiptune), không dùng mẫu âm thanh của bên thứ ba |
+| Nhạc nền | 16 bản nhạc của các tác giả Kaazoom, Guilherme Bernardes, Andorios, Nick Panek, RubyZephyr, Vespidaze, Toby Lane, Alex Morgan…; danh sách đầy đủ trong [CREDITS.md](CREDITS.md#music) |
+| Hiệu ứng âm thanh, nhạc chiptune | Tạo riêng cho trò chơi bằng thủ tục sinh âm, không dùng mẫu âm thanh của bên thứ ba |
 | Hình ảnh quái vật và giao diện | Thuộc về các tác giả tương ứng, chỉ dùng trong dự án với mục đích học tập, phi thương mại |
 
 Chi tiết nguồn và giấy phép: [CREDITS.md](CREDITS.md).
