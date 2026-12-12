@@ -1,0 +1,61 @@
+{
+  "id": "neutral_goldenjusticar",
+  "pivot_px": [65, 15],
+  "cell": [130, 130],
+  "animations": {
+    "attack": {
+      "file": "neutral_goldenjusticar_attack.png",
+      "frames": 20,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_goldenjusticar_breathing.png",
+      "frames": 14,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_goldenjusticar_death.png",
+      "frames": 22,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_goldenjusticar_hit.png",
+      "frames": 3,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_goldenjusticar_idle.png",
+      "frames": 16,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_goldenjusticar_run.png",
+      "frames": 8,
+      "frame_width": 130,
+      "frame_height": 130,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

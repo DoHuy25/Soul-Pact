@@ -1,0 +1,61 @@
+{
+  "id": "neutral_sarlacmk2",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_sarlacmk2_attack.png",
+      "frames": 19,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_sarlacmk2_breathing.png",
+      "frames": 14,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_sarlacmk2_death.png",
+      "frames": 12,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_sarlacmk2_hit.png",
+      "frames": 3,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_sarlacmk2_idle.png",
+      "frames": 10,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_sarlacmk2_run.png",
+      "frames": 8,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

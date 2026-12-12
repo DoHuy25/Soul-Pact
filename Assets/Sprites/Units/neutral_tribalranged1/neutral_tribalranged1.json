@@ -1,0 +1,61 @@
+{
+  "id": "neutral_tribalranged1",
+  "pivot_px": [55, 15],
+  "cell": [110, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_tribalranged1_attack.png",
+      "frames": 12,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_tribalranged1_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 8.33,
+      "frame_duration_ms": 120,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_tribalranged1_death.png",
+      "frames": 11,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_tribalranged1_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_tribalranged1_idle.png",
+      "frames": 12,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_tribalranged1_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "neutral_grincher",
+  "pivot_px": [50, 15],
+  "cell": [100, 100],
+  "animations": {
+    "attack": {
+      "file": "neutral_grincher_attack.png",
+      "frames": 27,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_grincher_breathing.png",
+      "frames": 14,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_grincher_death.png",
+      "frames": 14,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_grincher_hit.png",
+      "frames": 3,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_grincher_idle.png",
+      "frames": 8,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_grincher_run.png",
+      "frames": 8,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

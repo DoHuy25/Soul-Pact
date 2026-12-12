@@ -1,0 +1,201 @@
+classDiagram
+    direction TB
+
+    class TurnManager {
+        -chosen: List~BattleAction~
+        +Battle: Battle
+        +Phase: TurnPhase
+        +Surrendered: bool
+        +Order: IReadOnlyList~BattleAction~
+        +Chosen: IReadOnlyList~BattleAction~
+        +CurrentActor: Monster
+        +Winner: int
+        +TurnManager(battle: Battle)
+        +Choose(skill: SkillDef, target: Monster) void
+        +Resolve() List~ActionResult~
+        +Surrender() void
+        -Require(phase: TurnPhase, what: string) void
+    }
+    class TurnPhase {
+        <<enumeration>>
+        Choosing
+        Ready
+        Finished
+    }
+    class Battle {
+        -teams: List~Monster~[2]
+        -rng: Random
+        -enemyAI: IBattleAI
+        +MaxRounds: int = 50$
+        +Teams: IReadOnlyList~IReadOnlyList~
+        +Round: int
+        +Winner: int
+        +TimedOut: bool
+        +EnemyAI: IBattleAI
+        +Battle(players, enemies, seed)
+        +Alive(team: int) List~Monster~
+        +Validate(a: BattleAction) void
+        +ValidTargets(actor: Monster, s: SkillDef) List~Monster~
+        +ChooseAI(actor: Monster) BattleAction
+        +PreviewDamage(actor, skill, target) int
+        +GetTurnOrder(actions: List~BattleAction~) List~BattleAction~
+        +ResolveRound(order: List~BattleAction~) List~ActionResult~
+        -InBattle(m: Monster) bool
+        -HpShare(team: int) double
+    }
+    class Monster {
+        +MaxStage: int = 3$
+        +TauntRounds: int = 2$
+        -skills: List~SkillDef~
+        -hp: int
+        -stages: int[5]
+        +Name: string
+        +Level: int
+        +Team: int ~internal set~
+        +MaxHp: int
+        +Hp: int
+        +Atk, Def, Mag, Res, Spd: int
+        +Skills: IReadOnlyList~SkillDef~
+        +Guarding: bool
+        +Taunt: int
+        +Alive: bool
+        +TakeDamage(amount: int) int
+        +Heal(amount: int) int
+        +StartGuard() void
+        +StartTaunt() void
+        +BeginRound() void
+        +EndRound() void
+        +ChangeStage(stat: StatType, delta: int) int
+        +Effective(stat: StatType) int
+        +SetHpFraction(fraction: double) void
+    }
+    class SkillDef {
+        +MaxPriority: int = 3$
+        -effect: ISkillEffect
+        +Name: string
+        +Kind: SkillKind
+        +Target: TargetType
+        +Power: int
+        +Magic: bool
+        +Priority: int
+        +Stat: StatType
+        +Stages: int
+        +Effect: ISkillEffect
+        +NeedsTarget: bool
+        +AimsAtEnemies: bool
+    }
+    class BattleAction {
+        +Actor: Monster
+        +Skill: SkillDef
+        +Target: Monster
+    }
+    class ActionResult {
+        +Actor: Monster
+        +Skill: SkillDef
+        +Hits: List~Hit~
+    }
+    class Hit {
+        +Target: Monster
+        +Amount: int
+        +HpAfter: int
+        +Fainted: bool
+    }
+    class ISkillEffect {
+        <<interface>>
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class DamageEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class HealEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class GuardEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class TauntEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class StatChangeEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class SkillEffects {
+        <<static>>
+        -byKind: Dictionary~SkillKind, ISkillEffect~$
+        +For(kind: SkillKind) ISkillEffect$
+        +Has(kind: SkillKind) bool$
+    }
+    class IBattleAI {
+        <<interface>>
+        +Choose(battle: Battle, actor: Monster) BattleAction
+    }
+    class RandomAI {
+        +Choose(battle, actor) BattleAction
+    }
+    class AggressiveAI {
+        +Choose(battle, actor) BattleAction
+        +BestAttack(battle, actor) BattleAction$
+        +Score(battle, actor, skill, targets) (int, long)$
+    }
+    class TacticalAI {
+        +HealBelow: double = 0.5$
+        +GuardBelow: double = 0.3$
+        +Choose(battle, actor) BattleAction
+        -Heal(battle, actor) BattleAction$
+        -Guard(actor) BattleAction$
+        -Taunt(battle, actor) BattleAction$
+    }
+    class BattleAIs {
+        <<static>>
+        +Create(id: string) IBattleAI$
+        +Exists(id: string) bool$
+    }
+    class GameException {
+        <<abstract>>
+        #GameException(message, inner)
+        +PlayerMessage()* string
+    }
+    class GameRuleException {
+        +PlayerMessage() string
+    }
+    class InvalidActionException
+
+    %% 1. Generalization (kế thừa)
+    GameException <|-- GameRuleException
+    GameRuleException <|-- InvalidActionException
+
+    %% 2. Realization (hiện thực interface)
+    ISkillEffect <|.. DamageEffect
+    ISkillEffect <|.. HealEffect
+    ISkillEffect <|.. GuardEffect
+    ISkillEffect <|.. TauntEffect
+    ISkillEffect <|.. StatChangeEffect
+    IBattleAI <|.. RandomAI
+    IBattleAI <|.. AggressiveAI
+    IBattleAI <|.. TacticalAI
+
+    %% 3. Composition: tạo bên trong, sống chết cùng
+    TurnManager "1" *-- "0..3" BattleAction : chosen
+    ActionResult "1" *-- "0..*" Hit : Hits
+
+    %% 4. Aggregation: truyền từ ngoài vào
+    Battle "1" o-- "2..6" Monster : teams
+    Monster "1" o-- "1..4" SkillDef : skills
+
+    %% 5. Association
+    TurnManager "1" --> "1" Battle : Battle
+    Battle "1" --> "1" IBattleAI : EnemyAI
+    SkillDef "0..*" --> "0..1" ISkillEffect : effect
+    BattleAction --> Monster : Actor, Target
+    BattleAction --> SkillDef : Skill
+    TurnManager --> TurnPhase : Phase
+
+    %% 6. Dependency
+    ISkillEffect ..> Battle : tham số Apply
+    IBattleAI ..> Battle : tham số Choose
+    Battle ..> ActionResult : «create»
+    Battle ..> InvalidActionException : «throw»
+    TurnManager ..> InvalidActionException : «throw»
+    SkillEffects ..> ISkillEffect : «create»
+    BattleAIs ..> IBattleAI : «create»
+    TacticalAI ..> AggressiveAI : BestAttack

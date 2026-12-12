@@ -1,0 +1,94 @@
+classDiagram
+    direction TB
+    class ArenaRun {
+        Gold: int
+        RankPoints: int
+        Difficulty: Difficulty
+        FreeSummonsLeft: int
+    }
+    class OwnedMonster {
+        Id: string
+        Level: int
+        Exp: int
+        Dead: bool
+    }
+    class ArenaMatch {
+        Name: string
+        StatPercent: int
+        Ai: string
+    }
+    class Recruit {
+        Id: string
+        Level: int
+    }
+    class DungeonRun {
+        Level: int
+        BankedExp: int
+        BankedGold: int
+        Over: bool
+    }
+    class DungeonNode {
+        Floor: int
+        Index: int
+        Kind: NodeKind
+    }
+    class DungeonMember {
+        Hp: double 0..1
+    }
+    class DungeonEnemy {
+        Id: string
+        Level: int
+        StatPercent: int
+    }
+    class RelicDef {
+        Id: string
+        Name: string
+        HealAfterWin: int
+    }
+    class StatBonus {
+        Hp, Atk, Def, Mag, Res, Spd: int
+    }
+    class Battle {
+        Round: int
+        MaxRounds: int = 50
+    }
+    class TurnManager {
+        Phase: TurnPhase
+    }
+    class Monster {
+        MaxHp, Hp: int
+        Atk, Def, Mag, Res, Spd: int
+        Guarding: bool
+        Taunt: int
+    }
+    class SkillDef {
+        Kind: SkillKind
+        Target: TargetType
+        Power: int
+        Priority: int
+    }
+    class ISkillEffect {
+        <<interface>>
+    }
+    class IBattleAI {
+        <<interface>>
+    }
+    class SaveSlots
+
+    ArenaRun "1" *-- "0..*" OwnedMonster : roster
+    ArenaRun "1" o-- "1..3" OwnedMonster : team
+    ArenaRun "1" *-- "0..1" ArenaMatch : đối thủ kế tiếp
+    ArenaMatch "1" o-- "1..3" Recruit
+    ArenaRun "1" *-- "0..1" DungeonRun : hầm ngục
+    DungeonRun "1" *-- "1..3" DungeonMember : đội
+    DungeonMember --> "1" OwnedMonster
+    DungeonRun "1" *-- "17..24" DungeonNode : bản đồ
+    DungeonNode "1" *-- "0..3" DungeonEnemy
+    DungeonRun ..> RelicDef : RelicIds
+    RelicDef *-- StatBonus
+    TurnManager --> "1" Battle
+    Battle "1" o-- "2..6" Monster
+    Battle --> "1" IBattleAI : EnemyAI
+    Monster "1" o-- "1..4" SkillDef
+    SkillDef --> ISkillEffect : Effect
+    SaveSlots ..> ArenaRun : lưu / tải

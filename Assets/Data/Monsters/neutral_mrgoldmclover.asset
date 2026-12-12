@@ -1,0 +1,154 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e68e975157b6ed44c816d822cb32ce9f, type: 3}
+  m_Name: neutral_mrgoldmclover
+  m_EditorClassIdentifier: Assembly-CSharp::MonsterData
+  id: neutral_mrgoldmclover
+  displayName: Mr. Goldmclover
+  hp: 100
+  atk: 23
+  def: 15
+  mag: 34
+  res: 30
+  spd: 54
+  element: 3
+  skills:
+  - {fileID: 11400000, guid: b10f66dbc96709949987374cb6e7cdec, type: 2}
+  - {fileID: 11400000, guid: f3f4a36ce0bbad54cbb55665e4d2f10a, type: 2}
+  - {fileID: 11400000, guid: 8174ec4027c41fa428c1ab7e0ec5e220, type: 2}
+  - {fileID: 11400000, guid: 10a20be8b63c87a4d9060fd55488d9b7, type: 2}
+  clips:
+  - name: attack
+    fps: 12.5
+    loop: 0
+    frames:
+    - {fileID: -5058025563977025129, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -2679505426014135729, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -1107426242045330859, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -3044706450741146678, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -2340510146797846706, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -8585782833342558482, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -3193467559220270856, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 4523413869712025829, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 4008162797880825645, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -4470497384342573489, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 2276056264047439077, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -4295030885753664754, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -6707429580532049525, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 9105384270854265830, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -5085140150848718313, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 7764380554995824782, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 40673180517688795, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 2103223732104639666, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 1905408993443168652, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -2544995237798518591, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -4316651012659001013, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -6446313375168710879, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: -2237911254859050003, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 6897496623905220104, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+    - {fileID: 5825424075642414114, guid: 182ae8b9744569c438091e5cd507210b, type: 3}
+  - name: breathing
+    fps: 8.33
+    loop: 1
+    frames:
+    - {fileID: -3330248758631249560, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -8018227272933343403, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -5807313463251639332, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 4772649010949176060, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -7922457334028511511, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 6086857362480191477, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -3649083089078913829, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 2255544785118977661, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -6597205823094250721, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: -8511723614663802999, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 1841820678122811162, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 8298037710148157324, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 195159364159635451, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+    - {fileID: 5595330627300559672, guid: dd46394c14e56b64fb8f1f1711c93470, type: 3}
+  - name: death
+    fps: 12.5
+    loop: 0
+    frames:
+    - {fileID: -7595564372712278817, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 5319760427835268392, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 1181972540907498724, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 2091852941775892621, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 2879838307862928603, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 8532106288711933948, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 2550133881992993371, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -8230713659936392566, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 8326895237173902292, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 1867942755943391604, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 5612102198221587548, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -4640608678857913232, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 4753727625792084095, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -8136538964138637674, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -1080623875412280101, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -3832370268842257108, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: 5470163789585057664, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -7343559955622750762, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -495146815035211004, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+    - {fileID: -8954120977543884103, guid: dc441f2c48b42d5438ce5dacd83d0df8, type: 3}
+  - name: hit
+    fps: 12.5
+    loop: 0
+    frames:
+    - {fileID: -7137874028734796847, guid: 22a727b99d917624f95bf59feb896872, type: 3}
+    - {fileID: 7748745338960946790, guid: 22a727b99d917624f95bf59feb896872, type: 3}
+    - {fileID: 8801873687103776834, guid: 22a727b99d917624f95bf59feb896872, type: 3}
+  - name: idle
+    fps: 12.5
+    loop: 1
+    frames:
+    - {fileID: -3046978325064252784, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -5454523562460340002, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 3105166058954288144, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -41718600895820035, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 5331412817881805187, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -4224684322650412016, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -4863937020353404197, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -8046626122287957065, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -8358934171070931066, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 5811235557501870338, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 8560212092439567703, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -3538986564269914043, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -5445357946125538953, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -2703260956506308629, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 2304411807068054598, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 6874603569217113905, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -9179412185379914477, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -2377201008231068890, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -5511522464367508305, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 2828696877025839978, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -6909595645279170548, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -1317999472823674521, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 4144206166793999349, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 5531888735201438419, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -6043217419653501431, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -6721960125144888108, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -2878877822976739692, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 3113560220818759027, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: -6782394566141870611, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 602402454058398965, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+    - {fileID: 463435879463450181, guid: cbe804ef751299e4ea649d8ecc3ad55d, type: 3}
+  - name: run
+    fps: 12.5
+    loop: 1
+    frames:
+    - {fileID: 6411730280936546267, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: 1527391835512504669, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: 2009043530651294501, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: -4227439233591368940, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: 3341452956689092920, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: -7509910961390209478, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: 5056604086509586659, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}
+    - {fileID: 598644599361639750, guid: 96a5b6b0deed4b94faf6de681ea0c595, type: 3}

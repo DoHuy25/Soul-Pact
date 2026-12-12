@@ -1,0 +1,61 @@
+{
+  "id": "neutral_moebius",
+  "pivot_px": [55, 15],
+  "cell": [110, 110],
+  "animations": {
+    "attack": {
+      "file": "neutral_moebius_attack.png",
+      "frames": 36,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_moebius_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 7.69,
+      "frame_duration_ms": 130,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_moebius_death.png",
+      "frames": 19,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_moebius_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_moebius_idle.png",
+      "frames": 10,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_moebius_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

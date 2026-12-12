@@ -1,0 +1,61 @@
+{
+  "id": "neutral_goldenmantella",
+  "pivot_px": [55, 15],
+  "cell": [110, 110],
+  "animations": {
+    "attack": {
+      "file": "neutral_goldenmantella_attack.png",
+      "frames": 26,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_goldenmantella_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 11.11,
+      "frame_duration_ms": 90,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_goldenmantella_death.png",
+      "frames": 13,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_goldenmantella_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_goldenmantella_idle.png",
+      "frames": 12,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_goldenmantella_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

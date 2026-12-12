@@ -1,0 +1,116 @@
+{
+    "relics": [
+        {
+            "Id": "fang",
+            "Name": "Nanh Sói",
+            "Description": "Cả đội +15% Tấn công",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 15,
+                "Def": 0,
+                "Mag": 0,
+                "Res": 0,
+                "Spd": 0
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "stone",
+            "Name": "Khiên Đá",
+            "Description": "Cả đội +15% Phòng thủ",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 0,
+                "Def": 15,
+                "Mag": 0,
+                "Res": 0,
+                "Spd": 0
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "orb",
+            "Name": "Ngọc Pháp",
+            "Description": "Cả đội +15% Phép",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 0,
+                "Def": 0,
+                "Mag": 15,
+                "Res": 0,
+                "Spd": 0
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "cloak",
+            "Name": "Áo Choàng Bạc",
+            "Description": "Cả đội +15% Kháng phép",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 0,
+                "Def": 0,
+                "Mag": 0,
+                "Res": 15,
+                "Spd": 0
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "feather",
+            "Name": "Lông Vũ Gió",
+            "Description": "Cả đội +10% Tốc độ",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 0,
+                "Def": 0,
+                "Mag": 0,
+                "Res": 0,
+                "Spd": 10
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "heart",
+            "Name": "Tim Rồng",
+            "Description": "Cả đội +15% Máu tối đa",
+            "Bonus": {
+                "Hp": 15,
+                "Atk": 0,
+                "Def": 0,
+                "Mag": 0,
+                "Res": 0,
+                "Spd": 0
+            },
+            "HealAfterWin": 0
+        },
+        {
+            "Id": "spring",
+            "Name": "Suối Nguồn",
+            "Description": "Thắng trận: hồi 15% máu",
+            "Bonus": {
+                "Hp": 0,
+                "Atk": 0,
+                "Def": 0,
+                "Mag": 0,
+                "Res": 0,
+                "Spd": 0
+            },
+            "HealAfterWin": 15
+        },
+        {
+            "Id": "crown",
+            "Name": "Vương Miện Cổ",
+            "Description": "Cả đội +5% mọi chỉ số",
+            "Bonus": {
+                "Hp": 5,
+                "Atk": 5,
+                "Def": 5,
+                "Mag": 5,
+                "Res": 5,
+                "Spd": 5
+            },
+            "HealAfterWin": 0
+        }
+    ]
+}

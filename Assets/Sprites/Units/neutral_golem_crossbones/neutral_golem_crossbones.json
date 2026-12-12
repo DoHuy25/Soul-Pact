@@ -1,0 +1,43 @@
+{
+  "id": "neutral_golem_crossbones",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_golem_crossbones_attack.png",
+      "frames": 21,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_golem_crossbones_breathing.png",
+      "frames": 12,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 7.14,
+      "frame_duration_ms": 140,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_golem_crossbones_death.png",
+      "frames": 21,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_golem_crossbones_idle.png",
+      "frames": 12,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

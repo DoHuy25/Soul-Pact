@@ -1,0 +1,301 @@
+classDiagram
+    direction TB
+
+    %% ===== Tiến trình người chơi =====
+    class SaveSlots {
+        +Count: int = 3$
+        -storage: ISaveStorage
+        -serializer: ISnapshotSerializer
+        +Load(slot: int, isKnown) ArenaRun
+        +Save(slot: int, run: ArenaRun) void
+        +Delete(slot: int) void
+        +Status(slot: int, isKnown, out run) SlotStatus
+    }
+    class ISaveStorage {
+        <<interface>>
+        +Read(name: string) string
+        +Write(name: string, text: string) void
+        +Delete(name: string) void
+    }
+    class FileSaveStorage {
+        -folder: string
+        +Read(name: string) string
+        +Write(name: string, text: string) void
+        +Delete(name: string) void
+    }
+    class ArenaRun {
+        +TeamSize: int = 3$
+        -roster: List~OwnedMonster~
+        -team: List~OwnedMonster~
+        +Gold: int
+        +RankPoints: int
+        +Wins: int
+        +Losses: int
+        +FreeSummonsLeft: int
+        +Difficulty: Difficulty
+        +Summon(species, rng) List~SummonResult~
+        +ToggleTeam(m: OwnedMonster) bool
+        +AddToRoster(r: Recruit) OwnedMonster
+        +NextMatch(species, rng) ArenaMatch
+        +FinishRanked(won: bool, survivors: int) BattleOutcome
+        +StartDungeon(species, seed) DungeonRun
+        +EndDungeon(pick: Recruit) List~ExpGain~
+    }
+    class Difficulty {
+        <<enumeration>>
+        Easy
+        Normal
+        Hard
+    }
+    class OwnedMonster {
+        +Id: string
+        +Level: int
+        +Exp: int
+        +Dead: bool
+        +CanFight: bool
+        +GainExp(amount: int) int
+        +Fall() void
+        +Revive() void
+    }
+    class ArenaMatch {
+        -team: List~Recruit~
+        +Name: string
+        +StatPercent: int
+        +Ai: string
+        ~AddMember(r: Recruit) void
+    }
+    class Recruit {
+        +Id: string
+        +Level: int
+    }
+
+    %% ===== Hầm ngục =====
+    class DungeonRun {
+        +Floors: int = 9$
+        -party: List~DungeonMember~
+        ~map: List~List~DungeonNode~~
+        ~relicIds: List~string~
+        +Level: int
+        +Current: DungeonNode
+        +BankedExp: int
+        +BankedGold: int
+        +Over: bool
+        +Cleared: bool
+        +Create(team, species, seed) DungeonRun$
+        +Choices() List~DungeonNode~
+        +Enter(node: DungeonNode) bool
+        +TakeRelic(id: string) bool
+        +FinishFight(won: bool, hpAfter) DungeonFightResult
+        +Abandon() void
+        -GenerateMap(species) void
+        -Connect(from, to) void
+    }
+    class DungeonNode {
+        ~next: List~int~
+        ~enemies: List~DungeonEnemy~
+        +Floor: int
+        +Index: int
+        +Kind: NodeKind
+        +IsFight: bool
+    }
+    class NodeKind {
+        <<enumeration>>
+        Battle
+        Elite
+        Rest
+        Treasure
+        Boss
+    }
+    class DungeonMember {
+        -hp: double
+        +Hp: double «0 ≤ Hp ≤ 1»
+        +Fainted: bool
+        +Recover(part: double) void
+    }
+    class DungeonEnemy {
+        +Id: string
+        +Level: int
+        +StatPercent: int
+    }
+    class RelicDef {
+        +Id: string
+        +Name: string
+        +Bonus: StatBonus
+        +HealAfterWin: int
+    }
+    class StatBonus {
+        +Hp: int
+        +Atk: int
+        +Def: int
+        +Mag: int
+        +Res: int
+        +Spd: int
+        +Add(other: StatBonus) void
+    }
+
+    %% ===== Trận đấu =====
+    class TurnManager {
+        -chosen: List~BattleAction~
+        +Phase: TurnPhase
+        +Surrendered: bool
+        +CurrentActor: Monster
+        +Choose(skill: SkillDef, target: Monster) void
+        +Resolve() List~ActionResult~
+        +Surrender() void
+    }
+    class TurnPhase {
+        <<enumeration>>
+        Choosing
+        Ready
+        Finished
+    }
+    class Battle {
+        +MaxRounds: int = 50$
+        -teams: List~Monster~[2]
+        -rng: Random
+        +Round: int
+        +Winner: int
+        +ValidTargets(actor, skill) List~Monster~
+        +PreviewDamage(actor, skill, target) int
+        +GetTurnOrder(actions) List~BattleAction~
+        +ResolveRound(order) List~ActionResult~
+    }
+    class Monster {
+        +MaxStage: int = 3$
+        -skills: List~SkillDef~
+        -hp: int
+        +Name: string
+        +Level: int
+        +MaxHp: int
+        +Hp: int «0 ≤ Hp ≤ MaxHp»
+        +Atk: int
+        +Def: int
+        +Mag: int
+        +Res: int
+        +Spd: int
+        +Guarding: bool
+        +Taunt: int
+        +TakeDamage(amount: int) int
+        +Heal(amount: int) int
+        +ChangeStage(stat: StatType, delta: int) int
+        +Effective(stat: StatType) int
+    }
+    class SkillDef {
+        +Name: string
+        +Kind: SkillKind
+        +Target: TargetType
+        +Power: int
+        +Magic: bool
+        +Priority: int
+        +Stat: StatType
+        +Stages: int
+        +Effect: ISkillEffect
+        +NeedsTarget: bool
+    }
+    class SkillKind {
+        <<enumeration>>
+        Damage
+        Heal
+        Guard
+        Taunt
+        Stat
+    }
+    class TargetType {
+        <<enumeration>>
+        OneEnemy
+        AllEnemies
+        Self
+        OneAlly
+        AllAllies
+    }
+    class BattleAction {
+        +Actor: Monster
+        +Skill: SkillDef
+        +Target: Monster
+    }
+    class ActionResult {
+        +Actor: Monster
+        +Skill: SkillDef
+        +Hits: List~Hit~
+    }
+    class Hit {
+        +Target: Monster
+        +Amount: int
+        +HpAfter: int
+        +Fainted: bool
+    }
+    class ISkillEffect {
+        <<interface>>
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class DamageEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class HealEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class GuardEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class TauntEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class StatChangeEffect {
+        +Apply(battle, actor, skill, target) Hit
+    }
+    class IBattleAI {
+        <<interface>>
+        +Choose(battle: Battle, actor: Monster) BattleAction
+    }
+    class RandomAI {
+        +Choose(battle, actor) BattleAction
+    }
+    class AggressiveAI {
+        +Choose(battle, actor) BattleAction
+    }
+    class TacticalAI {
+        +Choose(battle, actor) BattleAction
+    }
+
+    %% ---------- Quan hệ ----------
+    SaveSlots "1" o-- "1" ISaveStorage : ghi qua ▶
+    ISaveStorage <|.. FileSaveStorage
+    SaveSlots ..> ArenaRun : lưu / tải ▶
+
+    ArenaRun "1" *-- "0..*" OwnedMonster : sở hữu ▶
+    ArenaRun "0..1" o-- "0..3" OwnedMonster : xếp vào đội ▶
+    ArenaRun "1" *-- "0..1" ArenaMatch : chờ đấu ▶
+    ArenaMatch "1" o-- "1..3" Recruit : gồm ▶
+    ArenaRun "1" *-- "0..1" DungeonRun : đang khám phá ▶
+    ArenaRun --> "1" Difficulty
+
+    DungeonRun "1" *-- "1..3" DungeonMember : đưa vào ▶
+    DungeonMember "0..1" --> "1" OwnedMonster : là ▶
+    DungeonRun "1" *-- "17..24" DungeonNode : có bản đồ ▶
+    DungeonRun "0..1" --> "0..1" DungeonNode : đang đứng tại ▶
+    DungeonNode "1" *-- "0..3" DungeonEnemy : chứa ▶
+    DungeonNode --> "1" NodeKind
+    DungeonRun ..> RelicDef : tra cổ vật ▶
+    RelicDef "1" *-- "1" StatBonus : cộng ▶
+
+    TurnManager "0..1" --> "1" Battle : điều khiển ▶
+    TurnManager --> "1" TurnPhase
+    TurnManager "1" *-- "0..3" BattleAction : ghi lệnh ▶
+    Battle "0..1" o-- "2..6" Monster : có ▶
+    Battle "0..*" --> "1" IBattleAI : hỏi AI ▶
+    Battle ..> ActionResult : tạo ▶
+    ActionResult "1" *-- "0..*" Hit : gồm ▶
+    BattleAction "0..*" --> "1" Monster : người dùng ▶
+    BattleAction "0..*" --> "1" SkillDef : dùng ▶
+    Monster "1" o-- "1..4" SkillDef : biết ▶
+    SkillDef --> "1" SkillKind
+    SkillDef --> "1" TargetType
+    SkillDef "0..*" --> "1" ISkillEffect : thực hiện bằng ▶
+    ISkillEffect <|.. DamageEffect
+    ISkillEffect <|.. HealEffect
+    ISkillEffect <|.. GuardEffect
+    ISkillEffect <|.. TauntEffect
+    ISkillEffect <|.. StatChangeEffect
+    IBattleAI <|.. RandomAI
+    IBattleAI <|.. AggressiveAI
+    IBattleAI <|.. TacticalAI

@@ -1,0 +1,61 @@
+{
+  "id": "neutral_dagona",
+  "pivot_px": [70, 15],
+  "cell": [140, 140],
+  "animations": {
+    "attack": {
+      "file": "neutral_dagona_attack.png",
+      "frames": 33,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_dagona_breathing.png",
+      "frames": 14,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 11.11,
+      "frame_duration_ms": 90,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_dagona_death.png",
+      "frames": 17,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_dagona_hit.png",
+      "frames": 3,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_dagona_idle.png",
+      "frames": 14,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_dagona_run.png",
+      "frames": 8,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

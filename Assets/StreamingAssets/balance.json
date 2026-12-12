@@ -1,0 +1,36 @@
+{
+    "growthPerLevel": 0.08,
+    "expBase": 60,
+    "expPerLevel": 30,
+    "winExpBase": 30,
+    "winExpPerLevel": 20,
+
+    "freeSummons": 3,
+    "summonCost": 150,
+
+    "pointsPerSurvivor": 10,
+    "lossPoints": 20,
+    "enemyStatBase": 95,
+    "enemyStatMaxBonus": 40,
+    "aiByTier": ["random", "aggressive", "aggressive", "tactical", "tactical", "tactical", "tactical"],
+
+    "restHeal": 0.6,
+    "normalStats": 60,
+    "eliteStats": 80,
+    "bossStats": 85,
+    "growthPerFloor": 2,
+    "bossLeadLevels": 2,
+    "battleWeight": 50,
+    "treasureWeight": 20,
+    "eliteWeight": 15,
+    "restWeight": 25,
+    "eliteExpPercent": 150,
+    "bossExpPercent": 200,
+    "battleGold": 20,
+    "eliteGold": 60,
+    "goldPerFloor": 4,
+    "bossGold": 150,
+    "battleAi": "random",
+    "eliteAi": "aggressive",
+    "bossAi": "tactical"
+}

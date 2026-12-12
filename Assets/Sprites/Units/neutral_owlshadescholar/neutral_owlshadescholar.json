@@ -1,0 +1,61 @@
+{
+  "id": "neutral_owlshadescholar",
+  "pivot_px": [62, 15],
+  "cell": [125, 125],
+  "animations": {
+    "attack": {
+      "file": "neutral_owlshadescholar_attack.png",
+      "frames": 14,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_owlshadescholar_breathing.png",
+      "frames": 14,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 8.33,
+      "frame_duration_ms": 120,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_owlshadescholar_death.png",
+      "frames": 15,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_owlshadescholar_hit.png",
+      "frames": 3,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_owlshadescholar_idle.png",
+      "frames": 15,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_owlshadescholar_run.png",
+      "frames": 8,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

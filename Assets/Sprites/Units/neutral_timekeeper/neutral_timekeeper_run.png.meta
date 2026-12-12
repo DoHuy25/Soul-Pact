@@ -1,0 +1,381 @@
+fileFormatVersion: 2
+guid: af8583074deb7224f89da04f7c818ebe
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 867867737922555674
+    second: neutral_timekeeper_run_0
+  - first:
+      213: -2477079593389180355
+    second: neutral_timekeeper_run_1
+  - first:
+      213: 2101095851002499353
+    second: neutral_timekeeper_run_2
+  - first:
+      213: -4991710863007055928
+    second: neutral_timekeeper_run_3
+  - first:
+      213: -6273588567816676398
+    second: neutral_timekeeper_run_4
+  - first:
+      213: -4993042723690981230
+    second: neutral_timekeeper_run_5
+  - first:
+      213: -4869227482231107738
+    second: neutral_timekeeper_run_6
+  - first:
+      213: 8142757174075347071
+    second: neutral_timekeeper_run_7
+  - first:
+      213: -1915369162192050113
+    second: neutral_timekeeper_run_8
+  - first:
+      213: 5682052785254215882
+    second: neutral_timekeeper_run_9
+  - first:
+      213: 3125977054450311549
+    second: neutral_timekeeper_run_10
+  - first:
+      213: -2278565048241502992
+    second: neutral_timekeeper_run_11
+  - first:
+      213: 2669074334327502723
+    second: neutral_timekeeper_run_12
+  - first:
+      213: -2207620991919448736
+    second: neutral_timekeeper_run_13
+  - first:
+      213: 740066574679766892
+    second: neutral_timekeeper_run_14
+  - first:
+      213: -1529493066785859325
+    second: neutral_timekeeper_run_15
+  - first:
+      213: -6658986517869472686
+    second: neutral_timekeeper_run_16
+  - first:
+      213: -5300971608439999465
+    second: neutral_timekeeper_run_17
+  - first:
+      213: -318800263394187404
+    second: neutral_timekeeper_run_18
+  - first:
+      213: 8483529259299971847
+    second: neutral_timekeeper_run_19
+  - first:
+      213: 7234920878219625405
+    second: neutral_timekeeper_run_20
+  - first:
+      213: 3974060221832350748
+    second: neutral_timekeeper_run_21
+  - first:
+      213: 137382776955318417
+    second: neutral_timekeeper_run_22
+  - first:
+      213: 6157431594417152449
+    second: neutral_timekeeper_run_23
+  - first:
+      213: 5294473653509872149
+    second: neutral_timekeeper_run_24
+  - first:
+      213: 6886315114783934704
+    second: neutral_timekeeper_run_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1f45e60c194b0c00800000000000000
+      internalID: 867867737922555674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3a3ba3eb35af9dd0800000000000000
+      internalID: -2477079593389180355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9111d0e5b87982d10800000000000000
+      internalID: 2101095851002499353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_3
+      rect:
+        serializedVersion: 2
+        x: 300
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8cf7105da61e9bab0800000000000000
+      internalID: -4991710863007055928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_4
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbd55cbf6cbfe8a0800000000000000
+      internalID: -6273588567816676398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_5
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 298dc0ad81625bab0800000000000000
+      internalID: -4993042723690981230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_6
+      rect:
+        serializedVersion: 2
+        x: 600
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f8b0737670d6cb0800000000000000
+      internalID: -4869227482231107738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_timekeeper_run_7
+      rect:
+        serializedVersion: 2
+        x: 700
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f705605f182e00170800000000000000
+      internalID: 8142757174075347071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 77252190ceadda54bbde87b01f48619c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neutral_timekeeper_run_0: 867867737922555674
+      neutral_timekeeper_run_1: -2477079593389180355
+      neutral_timekeeper_run_2: 2101095851002499353
+      neutral_timekeeper_run_3: -4991710863007055928
+      neutral_timekeeper_run_4: -6273588567816676398
+      neutral_timekeeper_run_5: -4993042723690981230
+      neutral_timekeeper_run_6: -4869227482231107738
+      neutral_timekeeper_run_7: 8142757174075347071
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,61 @@
+{
+  "id": "neutral_hsuku",
+  "pivot_px": [55, 13],
+  "cell": [110, 110],
+  "animations": {
+    "attack": {
+      "file": "neutral_hsuku_attack.png",
+      "frames": 24,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_hsuku_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 8.33,
+      "frame_duration_ms": 120,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_hsuku_death.png",
+      "frames": 20,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_hsuku_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_hsuku_idle.png",
+      "frames": 28,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_hsuku_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

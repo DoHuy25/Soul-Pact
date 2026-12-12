@@ -1,0 +1,61 @@
+{
+  "id": "neutral_calculator",
+  "pivot_px": [62, 15],
+  "cell": [125, 125],
+  "animations": {
+    "attack": {
+      "file": "neutral_calculator_attack.png",
+      "frames": 25,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_calculator_breathing.png",
+      "frames": 14,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 11.11,
+      "frame_duration_ms": 90,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_calculator_death.png",
+      "frames": 14,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_calculator_hit.png",
+      "frames": 3,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_calculator_idle.png",
+      "frames": 16,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_calculator_run.png",
+      "frames": 6,
+      "frame_width": 125,
+      "frame_height": 125,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

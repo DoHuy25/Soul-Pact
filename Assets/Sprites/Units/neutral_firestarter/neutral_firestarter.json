@@ -1,0 +1,61 @@
+{
+  "id": "neutral_firestarter",
+  "pivot_px": [70, 15],
+  "cell": [140, 140],
+  "animations": {
+    "attack": {
+      "file": "neutral_firestarter_attack.png",
+      "frames": 31,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_firestarter_breathing.png",
+      "frames": 14,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_firestarter_death.png",
+      "frames": 13,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_firestarter_hit.png",
+      "frames": 3,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_firestarter_idle.png",
+      "frames": 12,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_firestarter_run.png",
+      "frames": 8,
+      "frame_width": 140,
+      "frame_height": 140,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

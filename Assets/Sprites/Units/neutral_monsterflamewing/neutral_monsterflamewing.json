@@ -1,0 +1,52 @@
+{
+  "id": "neutral_monsterflamewing",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_monsterflamewing_attack.png",
+      "frames": 14,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_monsterflamewing_breathing.png",
+      "frames": 15,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 7.14,
+      "frame_duration_ms": 140,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_monsterflamewing_death.png",
+      "frames": 10,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_monsterflamewing_idle.png",
+      "frames": 10,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_monsterflamewing_run.png",
+      "frames": 8,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,12 @@
+stateDiagram-v2
+    direction TB
+    [*] --> Choosing : T1 tạo [Winner < 0]
+    [*] --> Finished : T2 tạo [Winner ≥ 0]
+    Choosing --> Choosing : T3 Choose [còn quái chưa chọn] / chosen.Add
+    Choosing --> Ready : T4 Choose [quái sống cuối cùng] / chosen.Add
+    Ready --> Choosing : T5 Resolve [Winner < 0] / ResolveRound
+    Ready --> Finished : T6 Resolve [Winner ≥ 0] / ResolveRound
+    Ready --> Choosing : T7 Resolve [lượt bị từ chối] / throw
+    Choosing --> Finished : T8 Surrender / Surrendered = true
+    Ready --> Finished : T9 Surrender / Surrendered = true
+    Finished --> [*]

@@ -1,0 +1,61 @@
+{
+  "id": "neutral_tethermancer",
+  "pivot_px": [60, 15],
+  "cell": [120, 120],
+  "animations": {
+    "attack": {
+      "file": "neutral_tethermancer_attack.png",
+      "frames": 27,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_tethermancer_breathing.png",
+      "frames": 14,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_tethermancer_death.png",
+      "frames": 19,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_tethermancer_hit.png",
+      "frames": 3,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_tethermancer_idle.png",
+      "frames": 17,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_tethermancer_run.png",
+      "frames": 8,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

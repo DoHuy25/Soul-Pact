@@ -1,0 +1,61 @@
+{
+  "id": "neutral_arakiheadhunter",
+  "pivot_px": [57, 15],
+  "cell": [115, 115],
+  "animations": {
+    "attack": {
+      "file": "neutral_arakiheadhunter_attack.png",
+      "frames": 30,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_arakiheadhunter_breathing.png",
+      "frames": 14,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_arakiheadhunter_death.png",
+      "frames": 14,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_arakiheadhunter_hit.png",
+      "frames": 3,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_arakiheadhunter_idle.png",
+      "frames": 14,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_arakiheadhunter_run.png",
+      "frames": 8,
+      "frame_width": 115,
+      "frame_height": 115,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

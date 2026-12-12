@@ -1,0 +1,16 @@
+stateDiagram-v2
+    direction LR
+    [*] --> ConSong : M1 vào trận / Hp = MaxHp
+    state ConSong {
+        direction LR
+        [*] --> KhongThu
+        KhongThu --> DangThu : M2 StartGuard
+        DangThu --> KhongThu : M3 BeginRound
+        --
+        [*] --> KhongKhieuKhich
+        KhongKhieuKhich --> KhieuKhich : M4 StartTaunt / Taunt = 2
+        KhieuKhich --> KhieuKhich : M5 EndRound [Taunt > 1] / Taunt--
+        KhieuKhich --> KhongKhieuKhich : M6 EndRound [Taunt = 1] / Taunt = 0
+    }
+    ConSong --> DaNga : M7 TakeDamage(d) [d ≥ Hp] / Hp = 0
+    DaNga --> [*] : hết trận

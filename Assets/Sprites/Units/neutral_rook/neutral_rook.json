@@ -1,0 +1,61 @@
+{
+  "id": "neutral_rook",
+  "pivot_px": [60, 15],
+  "cell": [120, 120],
+  "animations": {
+    "attack": {
+      "file": "neutral_rook_attack.png",
+      "frames": 23,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_rook_breathing.png",
+      "frames": 14,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 9.09,
+      "frame_duration_ms": 110,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_rook_death.png",
+      "frames": 15,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_rook_hit.png",
+      "frames": 3,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_rook_idle.png",
+      "frames": 14,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_rook_run.png",
+      "frames": 8,
+      "frame_width": 120,
+      "frame_height": 120,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

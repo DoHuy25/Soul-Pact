@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 135bddf737dfb5047891803bba8b2a3a, type: 3}
+  m_Name: 05_ky_si_phong
+  m_EditorClassIdentifier: Assembly-CSharp::OpponentData
+  summonerName: "K\u1EF5 s\u0129 Phong"
+  team:
+  - monster: {fileID: 11400000, guid: 29323e15cd4a7be4a894ac3d7b8baa32, type: 2}
+    level: 4
+  - monster: {fileID: 11400000, guid: a2b75f326c9f2e54b91e2b3325b7f76c, type: 2}
+    level: 4
+  - monster: {fileID: 11400000, guid: 678770903600afa409380406c2328ba6, type: 2}
+    level: 4

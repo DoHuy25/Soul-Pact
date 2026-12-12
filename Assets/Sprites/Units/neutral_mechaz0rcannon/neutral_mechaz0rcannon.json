@@ -1,0 +1,61 @@
+{
+  "id": "neutral_mechaz0rcannon",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_mechaz0rcannon_attack.png",
+      "frames": 13,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_mechaz0rcannon_breathing.png",
+      "frames": 14,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 7.69,
+      "frame_duration_ms": 130,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_mechaz0rcannon_death.png",
+      "frames": 10,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_mechaz0rcannon_hit.png",
+      "frames": 3,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_mechaz0rcannon_idle.png",
+      "frames": 11,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_mechaz0rcannon_run.png",
+      "frames": 8,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "neutral_monsterexplodingdemon",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_monsterexplodingdemon_attack.png",
+      "frames": 19,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_monsterexplodingdemon_breathing.png",
+      "frames": 14,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 7.69,
+      "frame_duration_ms": 130,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_monsterexplodingdemon_death.png",
+      "frames": 7,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_monsterexplodingdemon_hit.png",
+      "frames": 3,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_monsterexplodingdemon_idle.png",
+      "frames": 12,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_monsterexplodingdemon_run.png",
+      "frames": 8,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

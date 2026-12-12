@@ -1,0 +1,61 @@
+{
+  "id": "neutral_gauntletmaster",
+  "pivot_px": [50, 15],
+  "cell": [100, 100],
+  "animations": {
+    "attack": {
+      "file": "neutral_gauntletmaster_attack.png",
+      "frames": 17,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_gauntletmaster_breathing.png",
+      "frames": 14,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 7.14,
+      "frame_duration_ms": 140,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_gauntletmaster_death.png",
+      "frames": 18,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_gauntletmaster_hit.png",
+      "frames": 3,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_gauntletmaster_idle.png",
+      "frames": 14,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_gauntletmaster_run.png",
+      "frames": 8,
+      "frame_width": 100,
+      "frame_height": 100,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

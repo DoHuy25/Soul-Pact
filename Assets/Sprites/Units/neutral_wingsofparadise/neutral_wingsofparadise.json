@@ -1,0 +1,61 @@
+{
+  "id": "neutral_wingsofparadise",
+  "pivot_px": [55, 5],
+  "cell": [110, 110],
+  "animations": {
+    "attack": {
+      "file": "neutral_wingsofparadise_attack.png",
+      "frames": 29,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_wingsofparadise_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 10.0,
+      "frame_duration_ms": 100,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_wingsofparadise_death.png",
+      "frames": 22,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_wingsofparadise_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_wingsofparadise_idle.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_wingsofparadise_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

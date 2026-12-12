@@ -1,0 +1,61 @@
+{
+  "id": "neutral_crimsonmystic",
+  "pivot_px": [55, 7],
+  "cell": [110, 110],
+  "animations": {
+    "attack": {
+      "file": "neutral_crimsonmystic_attack.png",
+      "frames": 16,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_crimsonmystic_breathing.png",
+      "frames": 14,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 8.33,
+      "frame_duration_ms": 120,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_crimsonmystic_death.png",
+      "frames": 18,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_crimsonmystic_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_crimsonmystic_idle.png",
+      "frames": 18,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_crimsonmystic_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 110,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

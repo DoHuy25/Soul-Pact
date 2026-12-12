@@ -1,0 +1,198 @@
+classDiagram
+    direction TB
+
+    class ArenaRun {
+        +TeamSize: int = 3$
+        -roster: List~OwnedMonster~
+        -team: List~OwnedMonster~
+        +Roster: IReadOnlyList~OwnedMonster~
+        +Team: IReadOnlyList~OwnedMonster~
+        +RankPoints: int ~internal set~
+        +Gold: int ~internal set~
+        +Difficulty: Difficulty ~internal set~
+        +Match: ArenaMatch
+        +Dungeon: DungeonRun
+        +ArenaRun(starterIds, difficulty)
+        +Summon(species, rng) List~SummonResult~
+        +AddToRoster(r: Recruit) OwnedMonster
+        +ToggleTeam(m: OwnedMonster) bool
+        +NextMatch(species, rng) ArenaMatch
+        +FinishRanked(won, survivors) BattleOutcome
+        +StartDungeon(species, seed) DungeonRun
+        +EndDungeon(pick: Recruit) List~ExpGain~
+        +ToSnapshot() RunSnapshot
+        +FromSnapshot(s, isKnown) ArenaRun$
+        -TidyTeam() void
+    }
+    class OwnedMonster {
+        +Id: string ~internal set~
+        +Level: int
+        +Exp: int
+        +Dead: bool ~internal set~
+        +CanFight: bool
+        +GainExp(amount: int) int
+        +Fall() void
+        +Revive() void
+    }
+    class ArenaMatch {
+        -team: List~Recruit~
+        +Name: string
+        +StatPercent: int
+        +Ai: string
+        +Team: IReadOnlyList~Recruit~
+        ~AddMember(r: Recruit) void
+    }
+    class Recruit {
+        +Id: string
+        +Level: int
+    }
+    class DungeonRun {
+        +Floors: int = 9$
+        -party: List~DungeonMember~
+        ~map: List~List~DungeonNode~~
+        ~relicIds: List~string~
+        -rng: Random
+        +Party: IReadOnlyList~DungeonMember~
+        +Map: IReadOnlyList~IReadOnlyList~
+        +Current: DungeonNode
+        +Resolved: bool
+        +BankedExp: int
+        +BankedGold: int
+        +Create(team, species, seed) DungeonRun$
+        +Choices() List~DungeonNode~
+        +Enter(node: DungeonNode) bool
+        +TakeRelic(id: string) bool
+        +FinishFight(won, hpAfter) DungeonFightResult
+        +TeamBonus() StatBonus
+        -GenerateMap(species) void
+        -Connect(from, to) void
+    }
+    class DungeonNode {
+        ~next: List~int~
+        ~enemies: List~DungeonEnemy~
+        +Floor: int
+        +Index: int
+        +Kind: NodeKind
+        +Next: IReadOnlyList~int~
+        +Enemies: IReadOnlyList~DungeonEnemy~
+        +IsFight: bool
+        +Ai: string
+    }
+    class DungeonMember {
+        -hp: double
+        +Monster: OwnedMonster
+        +Hp: double
+        +Fainted: bool
+        +Recover(part: double) void
+    }
+    class DungeonEnemy {
+        +Id: string
+        +Level: int
+        +StatPercent: int
+    }
+    class RelicDef {
+        +Id: string
+        +Name: string
+        +Bonus: StatBonus
+        +HealAfterWin: int
+    }
+    class StatBonus {
+        +Hp, Atk, Def, Mag, Res, Spd: int
+        +Apply(value, percent) int$
+        +Add(o: StatBonus) void
+    }
+    class Relics {
+        <<static>>
+        +All: IReadOnlyList~RelicDef~$
+        +Use(relics) void$
+        +Find(id: string) RelicDef$
+    }
+    class Ranks {
+        <<static>>
+        +Opponent(points, species, rng) ArenaMatch$
+        +WinGain(survivors: int) int$
+        +TierFloor(points: int) int$
+    }
+    class SaveSlots {
+        +Count: int = 3$
+        -storage: ISaveStorage
+        -serializer: ISnapshotSerializer
+        +SaveSlots(storage, serializer)
+        +Load(slot, isKnown) ArenaRun
+        +Save(slot, run) void
+        +Status(slot, isKnown, out run) SlotStatus
+        +SetAside(slot) void
+    }
+    class ISaveStorage {
+        <<interface>>
+        +Exists(name) bool
+        +Read(name) string
+        +Write(name, text) void
+        +Delete(name) void
+        +Move(from, to) void
+    }
+    class ISnapshotSerializer {
+        <<interface>>
+        +ToText(s: RunSnapshot) string
+        +FromText(text) RunSnapshot
+    }
+    class FileSaveStorage {
+        -folder: string
+        +Exists(name) bool
+        +Read(name) string
+        +Write(name, text) void
+        +Delete(name) void
+        +Move(from, to) void
+    }
+    class UnityJsonSnapshotSerializer {
+        +ToText(s: RunSnapshot) string
+        +FromText(text) RunSnapshot
+    }
+    class RunSnapshot {
+        +CurrentVersion: int = 6$
+        +version: int
+        +roster: List~SavedMonster~
+        +team: List~int~
+    }
+    class GameException {
+        <<abstract>>
+        +PlayerMessage()* string
+    }
+    class SaveCorruptedException {
+        +Slot: int
+        +Reason: string
+        +PlayerMessage() string
+    }
+
+    %% 1. Generalization
+    GameException <|-- SaveCorruptedException
+
+    %% 2. Realization
+    ISaveStorage <|.. FileSaveStorage
+    ISnapshotSerializer <|.. UnityJsonSnapshotSerializer
+
+    %% 3. Composition: tạo bên trong, sống chết cùng
+    ArenaRun "1" *-- "0..*" OwnedMonster : roster
+    ArenaRun "1" *-- "0..1" ArenaMatch : Match
+    ArenaRun "1" *-- "0..1" DungeonRun : Dungeon
+    DungeonRun "1" *-- "17..24" DungeonNode : map
+    DungeonRun "1" *-- "1..3" DungeonMember : party
+    DungeonNode "1" *-- "0..3" DungeonEnemy : enemies
+    RelicDef "1" *-- "1" StatBonus : Bonus
+
+    %% 4. Aggregation: truyền từ ngoài vào / chỉ tham chiếu
+    ArenaRun "1" o-- "1..3" OwnedMonster : team
+    ArenaMatch "1" o-- "1..3" Recruit : team
+    SaveSlots "1" o-- "1" ISaveStorage : storage
+    SaveSlots "1" o-- "1" ISnapshotSerializer : serializer
+
+    %% 5. Association
+    DungeonMember "0..*" --> "1" OwnedMonster : Monster
+    DungeonRun --> "0..1" DungeonNode : Current
+
+    %% 6. Dependency
+    ArenaRun ..> Ranks : Opponent()
+    DungeonRun ..> Relics : Find()
+    ArenaRun ..> RunSnapshot : «create»
+    SaveSlots ..> ArenaRun : FromSnapshot()
+    SaveSlots ..> SaveCorruptedException : «throw»

@@ -1,0 +1,69 @@
+sequenceDiagram
+    autonumber
+    actor P as Người chơi
+    participant V as BattleView
+    participant T as TurnManager
+    participant B as Battle
+    participant A as IBattleAI (TacticalAI)
+    participant E as ISkillEffect (DamageEffect)
+    participant M as Monster (mục tiêu)
+
+    loop while Phase == Choosing (mỗi quái phe ta còn sống)
+        V->>T: CurrentActor
+        T-->>V: m
+        P->>V: kéo icon kỹ năng vào mục tiêu
+        V->>B: ValidTargets(m, skill)
+        B-->>V: các mục tiêu hợp lệ (hiện dấu vàng)
+        V->>T: Choose(skill, target)
+        T->>B: ValidTargets(actor, skill)
+        alt skill ∉ actor.Skills hoặc target không hợp lệ
+            T--xV: throw InvalidActionException
+        else hợp lệ
+            T->>T: chosen.Add(action)
+            opt quái sống cuối cùng đã chọn
+                T->>T: Phase = Ready
+            end
+        end
+    end
+
+    V->>T: Resolve()
+    T->>T: Require(Ready)
+    loop mỗi kẻ địch còn sống
+        T->>B: ChooseAI(enemy)
+        B->>A: Choose(this, enemy)
+        A->>B: ValidTargets / PreviewDamage
+        A-->>B: BattleAction
+        B-->>T: BattleAction
+    end
+    T->>T: chosen.Clear(), Phase = Choosing
+    T->>B: GetTurnOrder(actions)
+    B-->>T: order (ưu tiên → tốc độ → ngẫu nhiên)
+    T->>B: ResolveRound(order)
+    B->>B: Validate(a) cho mọi a (trận đã xong thì throw)
+    B->>M: BeginRound() (mọi quái)
+    loop mỗi hành động a theo order
+        alt Winner ≥ 0
+            Note over B: break (dừng lượt)
+        else a.Actor đã ngã
+            Note over B: continue (bỏ qua)
+        else
+            B->>B: ValidTargets(actor, skill), đổi mục tiêu nếu cần
+            loop mỗi mục tiêu t
+                B->>E: Apply(this, actor, skill, t)
+                E->>B: PreviewDamage(actor, skill, t)
+                B-->>E: dmg
+                E->>M: TakeDamage(dmg)
+                E-->>B: Hit
+            end
+        end
+    end
+    B->>M: EndRound() (mọi quái), Round++
+    B-->>T: results
+    T->>B: Winner
+    opt Winner ≥ 0
+        T->>T: Phase = Finished
+    end
+    T-->>V: results
+    loop mỗi ActionResult
+        V->>V: Play(r) (hoạt ảnh, số sát thương)
+    end

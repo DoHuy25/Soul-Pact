@@ -1,0 +1,61 @@
+{
+  "id": "neutral_monsterdarkharbinger",
+  "pivot_px": [40, 15],
+  "cell": [80, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_monsterdarkharbinger_attack.png",
+      "frames": 11,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_monsterdarkharbinger_breathing.png",
+      "frames": 16,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 7.14,
+      "frame_duration_ms": 140,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_monsterdarkharbinger_death.png",
+      "frames": 10,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_monsterdarkharbinger_hit.png",
+      "frames": 3,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_monsterdarkharbinger_idle.png",
+      "frames": 12,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_monsterdarkharbinger_run.png",
+      "frames": 8,
+      "frame_width": 80,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

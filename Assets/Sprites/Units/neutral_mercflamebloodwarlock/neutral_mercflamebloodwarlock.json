@@ -1,0 +1,61 @@
+{
+  "id": "neutral_mercflamebloodwarlock",
+  "pivot_px": [55, 15],
+  "cell": [110, 80],
+  "animations": {
+    "attack": {
+      "file": "neutral_mercflamebloodwarlock_attack.png",
+      "frames": 22,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "breathing": {
+      "file": "neutral_mercflamebloodwarlock_breathing.png",
+      "frames": 12,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 8.33,
+      "frame_duration_ms": 120,
+      "loop": true
+    },
+    "death": {
+      "file": "neutral_mercflamebloodwarlock_death.png",
+      "frames": 16,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "hit": {
+      "file": "neutral_mercflamebloodwarlock_hit.png",
+      "frames": 3,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": false
+    },
+    "idle": {
+      "file": "neutral_mercflamebloodwarlock_idle.png",
+      "frames": 12,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    },
+    "run": {
+      "file": "neutral_mercflamebloodwarlock_run.png",
+      "frames": 8,
+      "frame_width": 110,
+      "frame_height": 80,
+      "fps": 12.5,
+      "frame_duration_ms": 80,
+      "loop": true
+    }
+  }
+}

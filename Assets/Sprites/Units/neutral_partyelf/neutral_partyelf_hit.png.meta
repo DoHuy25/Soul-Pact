@@ -1,0 +1,248 @@
+fileFormatVersion: 2
+guid: e2fb2c03f1763b24ba90b1d96878ced0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1340404551495525536
+    second: neutral_partyelf_hit_0
+  - first:
+      213: 3141200392538822167
+    second: neutral_partyelf_hit_1
+  - first:
+      213: -3101614729514617682
+    second: neutral_partyelf_hit_2
+  - first:
+      213: 8866564397141979376
+    second: neutral_partyelf_hit_3
+  - first:
+      213: 7935193071372050073
+    second: neutral_partyelf_hit_4
+  - first:
+      213: 3412963157352044385
+    second: neutral_partyelf_hit_5
+  - first:
+      213: 7012067142476731666
+    second: neutral_partyelf_hit_6
+  - first:
+      213: 2675542940877658389
+    second: neutral_partyelf_hit_7
+  - first:
+      213: 6313854973088112463
+    second: neutral_partyelf_hit_8
+  - first:
+      213: -6505910162374798712
+    second: neutral_partyelf_hit_9
+  - first:
+      213: -7886290103616301035
+    second: neutral_partyelf_hit_10
+  - first:
+      213: -8299058109021587909
+    second: neutral_partyelf_hit_11
+  - first:
+      213: 1167830041005107359
+    second: neutral_partyelf_hit_12
+  - first:
+      213: 2320148770861533040
+    second: neutral_partyelf_hit_13
+  - first:
+      213: 931016454815696174
+    second: neutral_partyelf_hit_14
+  - first:
+      213: 8282270265825600334
+    second: neutral_partyelf_hit_15
+  - first:
+      213: 2047783374530973373
+    second: neutral_partyelf_hit_16
+  - first:
+      213: -8082780840449317248
+    second: neutral_partyelf_hit_17
+  - first:
+      213: -3179570585438366659
+    second: neutral_partyelf_hit_18
+  - first:
+      213: 7294816966913043622
+    second: neutral_partyelf_hit_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: neutral_partyelf_hit_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06bdac4892de56de0800000000000000
+      internalID: -1340404551495525536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_partyelf_hit_1
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 716189d3d19c79b20800000000000000
+      internalID: 3141200392538822167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: neutral_partyelf_hit_2
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 0
+        width: 100
+        height: 100
+      alignment: 9
+      pivot: {x: 0.5, y: 0.15}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4792926d9d4f4d0800000000000000
+      internalID: -3101614729514617682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c53c298deac5a214b8f13bb678f7e1e2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      neutral_partyelf_hit_0: -1340404551495525536
+      neutral_partyelf_hit_1: 3141200392538822167
+      neutral_partyelf_hit_2: -3101614729514617682
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
