@@ -54,7 +54,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | **AI đối thủ** | Ba chiến lược: Ngẫu hứng, Hung hăng, Chiến thuật |
 | **Lưu trữ** | 3 ô lưu độc lập, lưu tự động sau mọi thay đổi, phát hiện và cách ly file hỏng |
 | **Tra cứu** | Tháp tàng thư (bách khoa 286 loài, tìm theo tên, sắp xếp), Tháp vinh danh (thành tích) |
-| **Tuỳ chỉnh** | Âm lượng nhạc và hiệu ứng, chọn nhạc nền, chế độ toàn màn hình |
+| **Tuỳ chỉnh** | Âm lượng nhạc và hiệu ứng, chọn nhạc nền và nhạc chiến đấu |
 
 ## Cơ chế chiến đấu
 

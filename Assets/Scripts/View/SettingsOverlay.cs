@@ -111,7 +111,6 @@ public class SettingsOverlay : MonoBehaviour
     }
 
     static readonly Color Gold = new Color32(255, 206, 84, 255);
-    static readonly Color Cream = new Color32(246, 234, 210, 255);
 
     // Positions are pixels of the picture, from its top-left corner.
     void Fill()
@@ -122,14 +121,6 @@ public class SettingsOverlay : MonoBehaviour
         Volume(264f, () => GameAudio.SfxVolume, v => GameAudio.SfxVolume = v);
         Track(420f, () => GameAudio.BackgroundTrack, id => GameAudio.BackgroundTrack = id);
         Track(570f, () => GameAudio.BattleTrack, id => GameAudio.BattleTrack = id);
-        var full = Hit(68f, 672f, 608f, 84f, () =>
-        {
-            Screen.fullScreen = !Screen.fullScreen;
-            Invoke(nameof(Fill), 0.1f);              // the mode changes at the end of the frame
-        });
-        var fullText = Write(full, "TOÀN MÀN HÌNH: " + (Screen.fullScreen ? "<color=#8EE08A>BẬT</color>" : "<color=#F07A5A>TẮT</color>"),
-            Cream, 0f, 0f, 608f, 80f);
-        fullText.supportRichText = true;
         Hit(220f, 780f, 304f, 88f, Close);                                   // ĐÓNG
     }
 

@@ -51,6 +51,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
 ### Loại bỏ
 
 - Dòng ghi công ở màn hình chính.
+- Nút bật/tắt toàn màn hình trong Cài đặt; trò chơi luôn chạy toàn màn hình.
 - Màu đỏ phủ lên quái địch trong trận; quái hiện đúng màu gốc.
 
 ## 1.0.0
