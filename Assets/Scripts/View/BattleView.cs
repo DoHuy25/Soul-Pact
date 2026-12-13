@@ -387,7 +387,7 @@ public class BattleView : MonoBehaviour
                     {
                         targetChoices = battle.ValidTargets(m, skill);
                         // the front row covers the back: dim who it protects, so the rule shows
-                        shielded = skill.FrontOnly
+                        shielded = !Battle.ReachesBackRow(m, skill)
                             ? battle.Alive(1 - m.Team).Where(x => x.BackRow && !targetChoices.Contains(x)).ToList()
                             : new List<Monster>();
                         foreach (var x in shielded) views[x].GetComponent<SpriteRenderer>().color = ShieldedTint;
@@ -401,7 +401,7 @@ public class BattleView : MonoBehaviour
                             pickedSkill = skill;
                         }
                         else if (TargetAt(PointerWorld(), shielded) != null)
-                            hud.SetLog("Đòn vật lý không với tới hàng sau khi hàng trước còn quái đứng. Dùng phép hoặc hạ hàng trước trước.");
+                            hud.SetLog("Quái cận chiến không với tới hàng sau khi hàng trước còn quái đứng. Dùng chiêu đánh xa, quái đánh xa, hoặc hạ hàng trước trước.");
                         foreach (var x in shielded) views[x].GetComponent<SpriteRenderer>().color = Color.white;
                         shielded.Clear();
                         targetChoices = null;

@@ -842,7 +842,8 @@ public class BattleHud : MonoBehaviour
                 break;
         }
         string text = effect + target;
-        if (s.FrontOnly) text += " (đòn vật lý: chỉ đánh hàng trước khi hàng trước còn quái)";
+        if (s.Target == TargetType.OneEnemy)
+            text += s.Ranged ? " (đánh xa: vượt được hàng trước)" : " (quái cận chiến chỉ đánh được hàng trước)";
         if (s.Status != StatusType.None && s.Turns > 0) text += ", " + StatusText(s);
         if (s.Priority != 0) text += $", ưu tiên {s.Priority:+#;-#}";
         return s.Cost > 0 ? $"{text}, tốn {s.Cost} năng lượng" : text;

@@ -90,7 +90,7 @@ public class SkillDef
     public ISkillEffect Effect { get => effect ?? SkillEffects.For(kind); set => effect = value; }
 
     // A plain weapon hit can't reach past the front row; magic can.
-    public bool FrontOnly => Kind == SkillKind.Damage && Target == TargetType.OneEnemy && !Magic;
+    public bool Ranged { get; set; }   // a ranged skill (arrow, bolt...): reaches the back row
 
     // Single-target skills need the player (or the AI) to pick a target; the others hit a whole side or the user.
     public bool NeedsTarget => Target == TargetType.OneEnemy || Target == TargetType.OneAlly;
@@ -143,6 +143,7 @@ public class Monster
     public int Level { get => level; set => level = AtLeastOne(value, nameof(Level)); }
     public int Team { get; internal set; }   // 0 = player, 1 = enemy; set by the Battle
     public bool BackRow { get; internal set; }
+    public bool Ranged { get; set; }    // a ranged attacker: all its skills reach the back row
     Element element;
     public Element Element   // what the species is made of (None = neutral)
     {
@@ -418,6 +419,11 @@ public class Battle
     // side with more HP left, in percent of its max HP, wins; a tie goes to the enemy.
     public const int MaxRounds = 50;
 
+    // A single-target skill on the enemy reaches past their front row only if the attacker or the
+    // skill is ranged; otherwise it must hit the front row while anyone stands there.
+    public static bool ReachesBackRow(Monster actor, SkillDef s) =>
+        s.Target != TargetType.OneEnemy || actor.Ranged || s.Ranged;
+
     // Formation: the first FrontRowSize monsters of a team stand in front, the rest behind.
     public const int FrontRowSize = 2;
     public int Round { get; private set; }   // rounds resolved so far
@@ -477,7 +483,7 @@ public class Battle
                 // Weapon hits reach the back row only once the front row is down; then a taunting
                 // enemy among those it can reach must be the target.
                 var foes = Alive(1 - actor.Team);
-                if (s.FrontOnly && foes.Any(m => !m.BackRow)) foes = foes.Where(m => !m.BackRow).ToList();
+                if (!ReachesBackRow(actor, s) && foes.Any(m => !m.BackRow)) foes = foes.Where(m => !m.BackRow).ToList();
                 var taunters = foes.Where(m => m.Taunt > 0).ToList();
                 return taunters.Count > 0 ? taunters : foes;
             }

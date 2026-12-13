@@ -55,6 +55,7 @@ public class MonsterData : ScriptableObject
             Spd = Mathf.Min(Leveling.MaxSpeed, Mathf.Max(1, StatBonus.Apply(Leveling.Scale(spd, level), b.Spd))),
             Skills = skillDefs,
             Element = element,
+            Ranged = MonsterAttackStyle.IsRanged(id),
         };
         m.Hp = m.MaxHp;
         return m;

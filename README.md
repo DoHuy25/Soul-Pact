@@ -7,7 +7,7 @@
 ![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-9.0-239120?logo=csharp)
 ![Render](https://img.shields.io/badge/URP-2D-4a90d9)
-![Tests](https://img.shields.io/badge/EditMode%20tests-180-success)
+![Tests](https://img.shields.io/badge/EditMode%20tests-182-success)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
 Bài tập lớn học phần **MI4090 – Lập trình hướng đối tượng**
@@ -62,7 +62,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 |---|---|
 | **Năng lượng Hồn** | Mỗi quái có 0–5 năng lượng, +1 mỗi vòng. Chiêu mạnh tốn năng lượng, nên không thể dùng liên tục. Phòng thủ hồi thêm 1. |
 | **Trạng thái có thời hạn** | Bỏng, Độc, Choáng, Lá chắn, Hồi phục và Giải trừ. Hiển thị bằng biểu tượng; di chuột vào để xem chi tiết. |
-| **Đội hình** | 2 quái hàng trước, 1 quái hàng sau. Đòn đánh đơn vật lý chỉ với tới hàng sau khi hàng trước đã gục. |
+| **Đội hình** | 2 quái hàng trước, 1 quái hàng sau. Quái cận chiến chỉ với tới hàng sau khi hàng trước đã gục; quái đánh xa và chiêu đánh xa vượt được hàng. |
 | **Hệ nguyên tố** | Hoả > Mộc > Lôi > Thuỷ > Hoả, Quang ⇄ Ám. Đòn khắc chế gây ×1,5 sát thương kèm hiệu ứng phụ; đòn bị kháng chỉ gây ×0,75. |
 
 Đặc tả đầy đủ, kèm tham số và ánh xạ mã nguồn: [Docs/3.4-CoCheChienDau.md](Docs/3.4-CoCheChienDau.md).
@@ -156,7 +156,7 @@ Soul-Pact/
 
 ## Kiểm thử
 
-Dự án có **180 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
+Dự án có **182 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
 
 **Cách chạy:** Unity → **Window → General → Test Runner** → thẻ **EditMode** → **Run All**.
 

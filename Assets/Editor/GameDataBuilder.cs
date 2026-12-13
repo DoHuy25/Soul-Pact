@@ -144,6 +144,9 @@ public static class GameDataBuilder
         { "shadowbolt", Element.Dark },      { "nightfall", Element.Dark },
     };
 
+    // Skills that shoot from afar, so they reach the back row whoever uses them.
+    static readonly HashSet<string> RangedSkills = new HashSet<string> { "iceshard", "bolt", "shadowbolt", "holylight" };
+
     // Timed states the skills leave on their targets (see StatusType).
     static readonly Dictionary<string, (StatusType status, int turns)> Riders = new Dictionary<string, (StatusType, int)>
     {
@@ -186,6 +189,7 @@ public static class GameDataBuilder
                 Riders.TryGetValue(s.Key, out var rider);
                 asset.status = rider.status;
                 asset.element = SkillElements.TryGetValue(s.Key, out var el) ? el : Element.None;
+                asset.ranged = RangedSkills.Contains(s.Key);
                 asset.turns = rider.turns;
                 EditorUtility.SetDirty(asset);
             }

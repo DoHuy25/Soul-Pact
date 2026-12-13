@@ -16,6 +16,7 @@ public class SkillData : ScriptableObject
     public string anim = "attack";    // animation clip to play ("attack" or "cast")
     [Range(0, Monster.MaxEnergy)] public int cost;   // soul energy it spends
     public Element element;           // damage: element matchup (None = neutral)
+    public bool ranged;               // reaches the back row even from a melee monster
     [Header("Timed state left on targets")]
     public StatusType status;
     [Range(0, Monster.MaxStatusTurns)] public int turns;
@@ -33,6 +34,7 @@ public class SkillData : ScriptableObject
         Anim = anim,
         Cost = cost,
         Element = element,
+        Ranged = ranged,
         Status = status,
         Turns = turns,
     };

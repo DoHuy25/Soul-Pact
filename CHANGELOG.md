@@ -14,7 +14,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
   - Có 6 trạng thái: Bỏng, Độc, Choáng, Lá chắn, Hồi phục, Giải trừ.
   - Gắn vào 8 chiêu sẵn có.
   - Tác dụng cuối mỗi vòng và không cộng dồn.
-- **Đội hình 2 trước – 1 sau.** Đòn đánh đơn vật lý chỉ nhắm được hàng trước khi hàng trước còn quái. Khiêu khích chỉ có tác dụng trong tầm với của đòn.
+- **Đội hình 2 trước – 1 sau.** Khi hàng trước còn quái, chỉ quái đánh xa hoặc chiêu đánh xa mới nhắm được hàng sau. Khiêu khích chỉ có tác dụng trong tầm với của đòn. Khi kéo chiêu, quái hàng sau được che chắn sẽ tối màu và hiện "ĐƯỢC CHE CHẮN".
 - **Hệ nguyên tố.**
   - Có 6 hệ (Hoả, Thuỷ, Mộc, Lôi, Quang, Ám) và nhóm Vô hệ.
   - Đòn khắc chế gây ×1,5 sát thương kèm hiệu ứng phụ; đòn bị kháng gây ×0,75.
