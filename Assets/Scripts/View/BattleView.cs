@@ -594,7 +594,7 @@ public class BattleView : MonoBehaviour
             hud.SetHp(h.Target, h.HpAfter);
             string matchup = h.Factor > 1.0 ? " KHẮC!" : h.Factor < 1.0 ? " KHÁNG" : "";
             hud.ShowPopup(h.Target, (h.Heal ? "+" : "-") + h.Amount + matchup, h.Factor > 1.0 ? UiKit.Gold : h.Heal ? UiKit.HpHigh : UiKit.HpLow);
-            if (!h.Heal) views[h.Target].Play(h.Fainted ? "death" : "hit");
+            if (!h.Heal) { views[h.Target].Play(h.Fainted ? "death" : "hit"); StartCoroutine(Flash(views[h.Target])); }
             if (h.Fainted) turnBar.SetDead(h.Target);
         }
         yield return new WaitForSeconds(d * 0.4f + 0.3f);
@@ -616,7 +616,7 @@ public class BattleView : MonoBehaviour
         {
             hud.SetHp(h.Target, h.HpAfter);
             hud.ShowPopup(h.Target, $"{BattleHud.StatusName(h.Status)} {(h.Heal ? "+" : "-")}{h.Amount}", h.Heal ? UiKit.HpHigh : UiKit.HpLow);
-            if (!h.Heal) views[h.Target].Play(h.Fainted ? "death" : "hit");
+            if (!h.Heal) { views[h.Target].Play(h.Fainted ? "death" : "hit"); StartCoroutine(Flash(views[h.Target])); }
             if (h.Fainted) { turnBar.SetDead(h.Target); GameAudio.Play("faint"); }
         }
         GameAudio.Play(ticks.Any(h => !h.Heal) ? "hit" : "heal");
@@ -626,6 +626,43 @@ public class BattleView : MonoBehaviour
     // Melee run-up and return: quick (MoveSpeed world units a second), the blow itself keeps its pace.
     const float MoveSpeed = 50f;
     const float RangedAnimSpeed = 2f;   // attack/cast animation of ranged attackers, x2
+
+    // Hit flash: a white silhouette of the unit (child "Flash", shader SoulPact/SpriteFlash) drawn over
+    // it, fading out in FlashTime. It follows the unit's current frame while it fades.
+    const float FlashTime = 0.18f;
+    static Material flashMaterial;
+
+    static IEnumerator Flash(UnitSpriteAnimator unit)
+    {
+        if (flashMaterial == null)
+        {
+            var shader = Shader.Find("SoulPact/SpriteFlash");
+            if (shader == null) yield break;   // shader missing from the build: no flash, nothing breaks
+            flashMaterial = new Material(shader);
+        }
+        var body = unit.GetComponent<SpriteRenderer>();
+        var existing = unit.transform.Find("Flash");
+        var fx = existing != null ? existing.GetComponent<SpriteRenderer>() : NewFlash(unit.transform);
+        fx.enabled = true;
+        for (float a = 1f; a > 0f; a -= Time.deltaTime / FlashTime)
+        {
+            fx.sprite = body.sprite;
+            fx.flipX = body.flipX;
+            fx.sortingLayerID = body.sortingLayerID;
+            fx.sortingOrder = body.sortingOrder + 1;
+            fx.color = new Color(1f, 1f, 1f, a * body.color.a);
+            yield return null;
+        }
+        fx.enabled = false;
+    }
+
+    static SpriteRenderer NewFlash(Transform unit)
+    {
+        var fx = new GameObject("Flash").AddComponent<SpriteRenderer>();
+        fx.transform.SetParent(unit, false);
+        fx.sharedMaterial = flashMaterial;
+        return fx;
+    }
 
     static IEnumerator MoveTo(Transform t, Vector3 to)
     {
