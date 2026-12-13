@@ -236,9 +236,21 @@ public class BattleHud : MonoBehaviour
         dragged = null;
     }
 
-    public void ShowTargets(List<Monster> targets)
+    public void ShowTargets(List<Monster> targets, List<Monster> shielded)
     {
         ClearTargets();
+        foreach (var m in shielded)
+        {
+            // where a target gem would be: says why this one can't be hit
+            var root = UiKit.NewRect("Shielded", worldLayer);
+            UiKit.Place(root, UiKit.Center, UiKit.BottomCenter, Vector2.zero, new Vector2(34f, 34f));
+            var label = UiKit.NewText("Label", root, 16, TextAnchor.MiddleCenter, UiKit.HpMid);
+            UiKit.Place(label.rectTransform, UiKit.Center, UiKit.Center, Vector2.zero, new Vector2(240f, 20f));
+            label.text = "ĐƯỢC CHE CHẮN";
+            Rim(label);
+            UiKit.NoRaycast(root);
+            markers[m] = new Marker { Root = root, OverBar = enemyBars.ContainsKey(m) };
+        }
         foreach (var m in targets)
         {
             var root = UiKit.NewRect("Marker", worldLayer);
@@ -830,7 +842,7 @@ public class BattleHud : MonoBehaviour
                 break;
         }
         string text = effect + target;
-        if (s.FrontOnly) text += " (hàng trước)";
+        if (s.FrontOnly) text += " (đòn vật lý: chỉ đánh hàng trước khi hàng trước còn quái)";
         if (s.Status != StatusType.None && s.Turns > 0) text += ", " + StatusText(s);
         if (s.Priority != 0) text += $", ưu tiên {s.Priority:+#;-#}";
         return s.Cost > 0 ? $"{text}, tốn {s.Cost} năng lượng" : text;

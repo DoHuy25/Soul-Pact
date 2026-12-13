@@ -28,6 +28,8 @@ public class BattleView : MonoBehaviour
     Monster pickedTarget;
     List<Monster> targetChoices;     // not null while a skill icon is being dragged
     Monster hoverTarget;             // the valid target under the dragged icon
+    List<Monster> shielded = new List<Monster>();   // back-row enemies a dragged weapon hit can't reach
+    static readonly Color ShieldedTint = new Color(0.45f, 0.45f, 0.5f);
     readonly List<Recruit> enemyRecruits = new List<Recruit>();   // opponent's monsters, for the outcome
     ArenaMatch opponent;
     DungeonRun dungeon;                                  // set when this is a dungeon fight
@@ -384,7 +386,12 @@ public class BattleView : MonoBehaviour
                     skill =>
                     {
                         targetChoices = battle.ValidTargets(m, skill);
-                        hud.ShowTargets(targetChoices);
+                        // the front row covers the back: dim who it protects, so the rule shows
+                        shielded = skill.FrontOnly
+                            ? battle.Alive(1 - m.Team).Where(x => x.BackRow && !targetChoices.Contains(x)).ToList()
+                            : new List<Monster>();
+                        foreach (var x in shielded) views[x].GetComponent<SpriteRenderer>().color = ShieldedTint;
+                        hud.ShowTargets(targetChoices, shielded);
                     },
                     skill =>
                     {
@@ -393,6 +400,10 @@ public class BattleView : MonoBehaviour
                             pickedTarget = hoverTarget;
                             pickedSkill = skill;
                         }
+                        else if (TargetAt(PointerWorld(), shielded) != null)
+                            hud.SetLog("Đòn vật lý không với tới hàng sau khi hàng trước còn quái đứng. Dùng phép hoặc hạ hàng trước trước.");
+                        foreach (var x in shielded) views[x].GetComponent<SpriteRenderer>().color = Color.white;
+                        shielded.Clear();
                         targetChoices = null;
                         hoverTarget = null;
                         hud.ClearTargets();
@@ -482,14 +493,17 @@ public class BattleView : MonoBehaviour
     void Update()
     {
         if (targetChoices == null) return;
+        hoverTarget = TargetAt(PointerWorld(), targetChoices);
+        hud.SetHovered(hoverTarget);
+    }
+
+    static Vector3 PointerWorld()
+    {
         var mouse = Mouse.current;
         var cam = Camera.main;
-        if (mouse == null || cam == null) return;
-
+        if (mouse == null || cam == null) return new Vector3(float.MaxValue, float.MaxValue, 0f);
         Vector2 p = mouse.position.ReadValue();
-        Vector3 world = cam.ScreenToWorldPoint(new Vector3(p.x, p.y, -cam.transform.position.z));
-        hoverTarget = TargetAt(world);
-        hud.SetHovered(hoverTarget);
+        return cam.ScreenToWorldPoint(new Vector3(p.x, p.y, -cam.transform.position.z));
     }
 
     // Swaps the arena picture for Resources/Castle/dungeon_battle_bg and scales it to cover the
@@ -512,12 +526,12 @@ public class BattleView : MonoBehaviour
         t.localScale = new Vector3(scale, scale, 1f);
     }
 
-    // The valid target whose body contains the point; the front-most one if several overlap.
-    Monster TargetAt(Vector3 world)
+    // The monster of `choices` whose body contains the point; the front-most one if several overlap.
+    Monster TargetAt(Vector3 world, List<Monster> choices)
     {
         Monster best = null;
         float bestY = float.MaxValue;
-        foreach (var m in targetChoices)
+        foreach (var m in choices)
         {
             Vector3 feet = views[m].transform.position;
             bool inside = Mathf.Abs(world.x - feet.x) < 1.2f && world.y > feet.y - 0.3f && world.y < feet.y + 3.4f;
