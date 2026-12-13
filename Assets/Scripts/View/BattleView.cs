@@ -34,21 +34,6 @@ public class BattleView : MonoBehaviour
     readonly List<Monster> partyMonsters = new List<Monster>();   // one per dungeon party member, null if fainted
     bool finished;
 
-    // Battle speed x1 / x2 / x4: Time.timeScale speeds up every animation, move and wait of the battle
-    // at once. Remembered between battles; always back to x1 when the battle scene goes away.
-    static readonly int[] Speeds = { 1, 2, 4 };
-    const string SpeedKey = "BattleSpeed";
-
-    int NextSpeed()
-    {
-        int next = Speeds[(System.Array.IndexOf(Speeds, (int)Time.timeScale) + 1) % Speeds.Length];
-        Time.timeScale = next;
-        PlayerPrefs.SetInt(SpeedKey, next);
-        return next;
-    }
-
-    void OnDestroy() => Time.timeScale = 1f;
-
     void Start()
     {
         if (background != null && backgrounds != null && backgrounds.Length > 0)
@@ -81,8 +66,6 @@ public class BattleView : MonoBehaviour
         hud = new GameObject("BattleHud", typeof(RectTransform)).AddComponent<BattleHud>();
         hud.Init(views, portraits, battle.Teams[0]);
         hud.ShowSurrender(Surrender);
-        Time.timeScale = Speeds.Contains(PlayerPrefs.GetInt(SpeedKey, 1)) ? PlayerPrefs.GetInt(SpeedKey, 1) : 1;
-        hud.ShowSpeed((int)Time.timeScale, NextSpeed);
         GameAudio.PlayMusic("music_battle");
         StartCoroutine(Begin());
     }
@@ -587,8 +570,9 @@ public class BattleView : MonoBehaviour
 
         // Not every unit has every clip (e.g. no "cast"): fall back to "attack".
         string clip = actor.Duration(r.Skill.Anim) > 0f ? r.Skill.Anim : "attack";
+        actor.speed = rangedUnits.Contains(r.Actor) ? RangedAnimSpeed : 1f;   // ranged attacks play quicker
         actor.Play(clip);
-        float d = actor.Duration(clip);
+        float d = actor.Duration(clip) / actor.speed;
         yield return new WaitForSeconds(d * 0.6f);   // roughly when the blow lands
 
         // One sound per action (not per target), plus a faint sound if someone goes down.
@@ -614,6 +598,7 @@ public class BattleView : MonoBehaviour
             if (h.Fainted) turnBar.SetDead(h.Target);
         }
         yield return new WaitForSeconds(d * 0.4f + 0.3f);
+        actor.speed = 1f;
         hud.RefreshStatus();   // states the skill just left on its targets
 
         if (melee)
@@ -638,11 +623,15 @@ public class BattleView : MonoBehaviour
         yield return new WaitForSeconds(0.9f);
     }
 
+    // Melee run-up and return: quick (MoveSpeed world units a second), the blow itself keeps its pace.
+    const float MoveSpeed = 50f;
+    const float RangedAnimSpeed = 2f;   // attack/cast animation of ranged attackers, x2
+
     static IEnumerator MoveTo(Transform t, Vector3 to)
     {
         while ((t.position - to).sqrMagnitude > 0.0001f)
         {
-            t.position = Vector3.MoveTowards(t.position, to, 25f * Time.deltaTime);
+            t.position = Vector3.MoveTowards(t.position, to, MoveSpeed * Time.deltaTime);
             yield return null;
         }
     }

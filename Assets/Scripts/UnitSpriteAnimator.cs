@@ -17,6 +17,7 @@ public class UnitSpriteAnimator : MonoBehaviour
 
     public List<Clip> clips = new List<Clip>();
     public string defaultClip = "idle";
+    public float speed = 1f;   // playback rate (2 = twice as fast); Duration() is at speed 1
 
     SpriteRenderer sr;
     Clip current;
@@ -63,14 +64,14 @@ public class UnitSpriteAnimator : MonoBehaviour
     void Update()
     {
         if (current == null) return;
-        time += Time.deltaTime;
+        time += Time.deltaTime * speed;
         int i = (int)(time * current.fps);
         int n = current.frames.Length;
         if (i >= n)
         {
             if (current.loop) i %= n;
             else if (current.name == "death") i = n - 1; // stay down
-            else { Play(defaultClip); return; }
+            else { speed = 1f; Play(defaultClip); return; }   // back to idle at normal pace
         }
         sr.sprite = current.frames[i];
     }

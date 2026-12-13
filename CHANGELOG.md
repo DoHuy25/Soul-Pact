@@ -22,8 +22,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
 - **Giao diện trận đấu:**
   - thanh năng lượng 5 ô dưới thanh máu;
   - biểu tượng trạng thái có ô gợi ý khi di chuột;
-  - chữ bật lên "KHẮC!", "KHÁNG";
-  - nút tốc độ trận x1 / x2 / x4, ghi nhớ giữa các trận.
+  - chữ bật lên "KHẮC!", "KHÁNG".
 - **Tìm kiếm và sắp xếp** trong mọi danh sách quái: tìm theo tên, không phân biệt dấu; sắp xếp bằng danh sách thả xuống, mặc định theo cấp từ cao xuống thấp. Mỗi hàng tối đa 4 quái.
 - Giao diện mới cho thông báo thắng, thua, kết quả trận và hộp thoại đầu hàng.
 - Bộ sinh số ngẫu nhiên tiêm được (`IRandom`) cho phép kiểm thử mọi lần tung xúc xắc.
@@ -38,6 +37,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
 - Thanh máu quái địch gọn lại: chỉ còn tên và thanh mỏng, nằm sát trên đầu quái.
 - Cửa sổ quái sở hữu và thanh tìm kiếm được thiết kế lại cho đồng bộ với bách khoa quái.
 - Ô chân dung quái địch trong cột thứ tự lượt dùng cùng màu nền với quái ta.
+- Quái cận chiến chạy lên đánh và chạy về nhanh gấp đôi.
 - Độ sắc nét đồ hoạ:
   - font pixel lọc Point;
   - Canvas khớp điểm ảnh nguyên;

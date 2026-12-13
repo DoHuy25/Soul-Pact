@@ -374,19 +374,6 @@ public class BattleHud : MonoBehaviour
         surrender = image.gameObject;
     }
 
-    // The speed button left of the surrender plate: each click goes x1 -> x2 -> x4 -> x1.
-    public void ShowSpeed(int speed, Func<int> next)
-    {
-        Text label = null;
-        var button = UiKit.NewButton("Speed", transform, () => label.text = "x" + next());
-        UiKit.Place(button.Root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-Margin - 64f - 270f - 12f, -Margin - 17f), new Vector2(96f, 56f));
-        label = UiKit.NewText("Label", button.Root, 32, TextAnchor.MiddleCenter, UiKit.Gold);
-        UiKit.Stretch(label.rectTransform, 0f);
-        label.raycastTarget = false;
-        Rim(label);
-        label.text = "x" + speed;
-    }
-
     void AskSurrender(Action onConfirm)
     {
         if (surrenderAsk != null) return;

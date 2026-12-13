@@ -46,7 +46,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | Nhóm | Nội dung |
 |---|---|
 | **Chiến đấu** | 3 đấu 3 theo lượt; kéo thả chiêu vào mục tiêu; thứ tự theo ưu tiên → tốc độ → ngẫu nhiên; giới hạn 50 vòng |
-| **Chiều sâu chiến thuật** | Năng lượng Hồn, 6 trạng thái có thời hạn, đội hình hàng trước/hàng sau, 6 hệ nguyên tố, tăng tốc trận x2 / x4 |
+| **Chiều sâu chiến thuật** | Năng lượng Hồn, 6 trạng thái có thời hạn, đội hình hàng trước/hàng sau, 6 hệ nguyên tố |
 | **Đấu trường xếp hạng** | 6 bậc từ Đồng tới Cao Thủ, mỗi bậc 3 phân hạng, đỉnh là Huyền Thoại; đối thủ mạnh dần theo hạng; thắng được chiêu mộ quái của đối thủ |
 | **Hầm ngục** | Bản đồ 9 tầng rẽ nhánh, các ô Chiến đấu, Tinh anh, Kho báu, Nghỉ và Trùm; máu giữ nguyên giữa các trận; cổ vật tăng chỉ số cả đội |
 | **Triệu hồi** | 3 lượt miễn phí, sau đó tốn vàng; trúng loài đã có được đổi thành kinh nghiệm |
@@ -64,7 +64,6 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | **Trạng thái có thời hạn** | Bỏng, Độc, Choáng, Lá chắn, Hồi phục và Giải trừ. Hiển thị bằng biểu tượng; di chuột vào để xem chi tiết. |
 | **Đội hình** | 2 quái hàng trước, 1 quái hàng sau. Đòn đánh đơn vật lý chỉ với tới hàng sau khi hàng trước đã gục. |
 | **Hệ nguyên tố** | Hoả > Mộc > Lôi > Thuỷ > Hoả, Quang ⇄ Ám. Đòn khắc chế gây ×1,5 sát thương kèm hiệu ứng phụ; đòn bị kháng chỉ gây ×0,75. |
-| **Tốc độ trận** | Nút x1 / x2 / x4 tăng tốc mọi hoạt ảnh trong trận; lựa chọn được ghi nhớ giữa các trận. |
 
 Đặc tả đầy đủ, kèm tham số và ánh xạ mã nguồn: [Docs/3.4-CoCheChienDau.md](Docs/3.4-CoCheChienDau.md).
 
