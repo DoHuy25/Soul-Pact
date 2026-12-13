@@ -43,8 +43,8 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
   - Canvas khớp điểm ảnh nguyên;
   - thẻ quái vẽ đúng 100% kích thước ảnh gốc;
   - kích thước quái được làm tròn theo điểm ảnh màn hình.
+- Ảnh giao diện và nền trận đấu không còn bị nén (trước đây BC7/DXT1 làm nhoè cạnh pixel); nền hầm ngục được dựng lại thành 1920 × 1080 trên lưới pixel nguyên và vẽ đúng 1:1.
 - Tối ưu đồ hoạ:
-  - nén BC7 cho ảnh lớn;
   - Sprite dùng lưới Tight;
   - tách Canvas con cho các hiệu ứng chuyển động.
 

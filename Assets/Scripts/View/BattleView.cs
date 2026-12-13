@@ -515,7 +515,8 @@ public class BattleView : MonoBehaviour
         if (background == null || cam == null || tex == null) return;
 
         tex.filterMode = FilterMode.Point;
-        const float PixelsPerUnit = 100f;
+        // the picture is 1920 x 1080: one texture pixel = one screen pixel at 1080p (nothing resampled)
+        float PixelsPerUnit = tex.height / (cam.orthographicSize * 2f);
         background.sprite = Sprite.Create(tex, new Rect(0, 0, tex.width, tex.height), new Vector2(0.5f, 0.5f), PixelsPerUnit);
         background.color = Color.white;
 

@@ -21,8 +21,7 @@ class CastleArtImport : AssetPostprocessor
                     var importer = AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid)) as TextureImporter;
                     if (importer == null) continue;
                     importer.GetSourceTextureWidthAndHeight(out int w, out int h);
-                    var wanted = w * h >= 256 * 256 && w % 4 == 0 && h % 4 == 0
-                        ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
+                    var wanted = TextureImporterCompression.Uncompressed;
                     if (importer.textureType != TextureImporterType.Sprite || importer.filterMode != FilterMode.Point
                         || importer.textureCompression != wanted)
                         importer.SaveAndReimport();
@@ -38,11 +37,10 @@ class CastleArtImport : AssetPostprocessor
         importer.textureType = TextureImporterType.Sprite;
         importer.spriteImportMode = SpriteImportMode.Single;
         importer.filterMode = FilterMode.Point;
-        // Big pictures (backdrops, windows, frames) are BC7 on PC: about 4x less memory than raw RGBA and
-        // no visible change in pixel art. BC needs sides that are multiples of 4; small sprites stay raw.
-        importer.GetSourceTextureWidthAndHeight(out int width, out int height);
-        bool compress = width * height >= 256 * 256 && width % 4 == 0 && height % 4 == 0;
-        importer.textureCompression = compress ? TextureImporterCompression.CompressedHQ : TextureImporterCompression.Uncompressed;
+        // Raw RGBA: block compression (BC7/DXT) leaves faint smears on hard pixel edges; on PC the extra
+        // memory (a few MB a picture) is worth pictures exactly as drawn.
+        importer.textureCompression = TextureImporterCompression.Uncompressed;
+        importer.maxTextureSize = 4096;   // never shrink a picture on import
         // Tight sprite meshes let Image.useSpriteMesh skip the transparent parts of full-screen layers.
         var settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
@@ -52,6 +50,5 @@ class CastleArtImport : AssetPostprocessor
         importer.alphaIsTransparency = true;
         importer.wrapMode = TextureWrapMode.Clamp;
         importer.npotScale = TextureImporterNPOTScale.None;
-        importer.maxTextureSize = 2048;
     }
 }
