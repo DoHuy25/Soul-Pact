@@ -138,7 +138,6 @@ public class BattleHud : MonoBehaviour
         for (int i = 0; i < party.Count; i++)
             cards[party[i]] = BuildCard(party[i], portraits[party[i]], i, party.Count);
         BuildTip();
-        BuildPact();
         foreach (var kv in views)
             if (kv.Key.Team == 1) enemyBars[kv.Key] = BuildEnemyBar(kv.Key);
         RefreshEnergy();
@@ -178,37 +177,8 @@ public class BattleHud : MonoBehaviour
         SetLog($"{who.Name}: kéo một chiêu vào mục tiêu");
     }
 
-    // ---------- Pact (Khế Ước) ----------
-    // The button above the cards that appears when the gauge (on the turn bar) is full.
-    UiKit.Frame pactButton;
-    Text pactButtonText;
-    Action onPact;
-
-    void BuildPact()
-    {
-        var root = UiKit.NewRect("Pact", transform);
-        UiKit.Place(root, UiKit.BottomCenter, UiKit.BottomCenter, new Vector2(0f, Margin + CardH * Px + 40f), new Vector2(296f, 40f));
-        pactButton = UiKit.NewButton("PactButton", root, () => onPact?.Invoke());
-        UiKit.Place(pactButton.Root, UiKit.TopLeft, UiKit.TopLeft, Vector2.zero, new Vector2(296f, 40f));
-        pactButtonText = UiKit.NewText("Label", pactButton.Root, 16, TextAnchor.MiddleCenter, UiKit.Gold);
-        UiKit.Stretch(pactButtonText.rectTransform, 4f);
-        pactButtonText.raycastTarget = false;
-        UiKit.NoRaycast(root);
-        pactButton.Fill.raycastTarget = true;   // NoRaycast took the button's own click target too
-        pactButton.Root.gameObject.SetActive(false);
-    }
-
-    // Shows the button for the monster picking now; null hides it.
-    public void ShowPact(SkillDef pact, Action pick)
-    {
-        onPact = pick;
-        pactButton.Root.gameObject.SetActive(pact != null);
-        if (pact != null) pactButtonText.text = pact.Name;
-    }
-
     public void HideCommands()
     {
-        ShowPact(null, null);
         CancelDrag();
         chooser = null;
         onDragStart = onDrop = null;
@@ -402,6 +372,19 @@ public class BattleHud : MonoBehaviour
         UiKit.Place(image.rectTransform, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-Margin - 64f, -Margin), new Vector2(270f, 90f));   // left of the settings gear
         UiKit.MakeButton(image, image, UiKit.Tint(), () => AskSurrender(onConfirm));
         surrender = image.gameObject;
+    }
+
+    // The speed button left of the surrender plate: each click goes x1 -> x2 -> x4 -> x1.
+    public void ShowSpeed(int speed, Func<int> next)
+    {
+        Text label = null;
+        var button = UiKit.NewButton("Speed", transform, () => label.text = "x" + next());
+        UiKit.Place(button.Root, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-Margin - 64f - 270f - 12f, -Margin - 17f), new Vector2(96f, 56f));
+        label = UiKit.NewText("Label", button.Root, 32, TextAnchor.MiddleCenter, UiKit.Gold);
+        UiKit.Stretch(label.rectTransform, 0f);
+        label.raycastTarget = false;
+        Rim(label);
+        label.text = "x" + speed;
     }
 
     void AskSurrender(Action onConfirm)

@@ -51,11 +51,8 @@ public class TurnManager
     {
         Require(TurnPhase.Choosing, "choose an action");
         var actor = CurrentActor;
-        bool pact = skill != null && skill == actor.PactSkill;
-        if (skill == null || !(actor.Skills.Contains(skill) || skill == Monster.Rest || pact))
+        if (skill == null || !(actor.Skills.Contains(skill) || skill == Monster.Rest))
             throw new InvalidActionException($"{actor.Name} does not know that skill.");
-        if (pact && !CanPactNow)
-            throw new InvalidActionException("The Pact is not ready, or another monster already uses it this round.");
         if (!actor.CanUse(skill))
             throw new InvalidActionException($"{actor.Name} needs {skill.Cost} energy for {skill.Name} (has {actor.Energy}).");
         if (skill.NeedsTarget)
@@ -69,23 +66,13 @@ public class TurnManager
         if (CurrentActor == null) Phase = TurnPhase.Ready;
     }
 
-    // The player's pact gauge is full, unused, and no monster has picked it yet this round.
-    public bool CanPactNow => Battle.CanPact(0) && !chosen.Any(Battle.IsPact);
-
     // Apply + Resolve one round: the enemies choose (AI), every action runs in turn order, then the
     // winner is checked. Returns what happened, in order.
     public List<ActionResult> Resolve()
     {
         Require(TurnPhase.Ready, "resolve the round");
         var actions = new List<BattleAction>(chosen);
-        // the enemy spends a full pact gauge right away, with its first monster that can act
-        var pactUser = Battle.CanPact(1)
-            ? Battle.Alive(1).FirstOrDefault(m => m.PactSkill != null && !m.Has(StatusType.Stun))
-            : null;
-        foreach (var enemy in Battle.Alive(1))
-            actions.Add(enemy == pactUser
-                ? new BattleAction { Actor = enemy, Skill = enemy.PactSkill }
-                : Battle.ChooseAI(enemy));
+        foreach (var enemy in Battle.Alive(1)) actions.Add(Battle.ChooseAI(enemy));
         chosen.Clear();
         Phase = TurnPhase.Choosing;   // if the round is refused below, it is picked again
 

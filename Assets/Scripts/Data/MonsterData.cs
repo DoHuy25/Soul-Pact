@@ -57,7 +57,6 @@ public class MonsterData : ScriptableObject
             Element = element,
         };
         m.Hp = m.MaxHp;
-        m.PactSkill = PactSkills.For(element, m.Mag >= m.Atk);
         return m;
     }
 }

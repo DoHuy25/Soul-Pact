@@ -7,7 +7,7 @@
 ![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-9.0-239120?logo=csharp)
 ![Render](https://img.shields.io/badge/URP-2D-4a90d9)
-![Tests](https://img.shields.io/badge/EditMode%20tests-185-success)
+![Tests](https://img.shields.io/badge/EditMode%20tests-180-success)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
 Bài tập lớn học phần **MI4090 – Lập trình hướng đối tượng**
@@ -46,7 +46,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | Nhóm | Nội dung |
 |---|---|
 | **Chiến đấu** | 3 đấu 3 theo lượt; kéo thả chiêu vào mục tiêu; thứ tự theo ưu tiên → tốc độ → ngẫu nhiên; giới hạn 50 vòng |
-| **Chiều sâu chiến thuật** | Năng lượng Hồn, 6 trạng thái có thời hạn, đội hình hàng trước/hàng sau, 6 hệ nguyên tố, chiêu bùng nổ Khế Ước |
+| **Chiều sâu chiến thuật** | Năng lượng Hồn, 6 trạng thái có thời hạn, đội hình hàng trước/hàng sau, 6 hệ nguyên tố, tăng tốc trận x2 / x4 |
 | **Đấu trường xếp hạng** | 6 bậc từ Đồng tới Cao Thủ, mỗi bậc 3 phân hạng, đỉnh là Huyền Thoại; đối thủ mạnh dần theo hạng; thắng được chiêu mộ quái của đối thủ |
 | **Hầm ngục** | Bản đồ 9 tầng rẽ nhánh, các ô Chiến đấu, Tinh anh, Kho báu, Nghỉ và Trùm; máu giữ nguyên giữa các trận; cổ vật tăng chỉ số cả đội |
 | **Triệu hồi** | 3 lượt miễn phí, sau đó tốn vàng; trúng loài đã có được đổi thành kinh nghiệm |
@@ -64,7 +64,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | **Trạng thái có thời hạn** | Bỏng, Độc, Choáng, Lá chắn, Hồi phục và Giải trừ. Hiển thị bằng biểu tượng; di chuột vào để xem chi tiết. |
 | **Đội hình** | 2 quái hàng trước, 1 quái hàng sau. Đòn đánh đơn vật lý chỉ với tới hàng sau khi hàng trước đã gục. |
 | **Hệ nguyên tố** | Hoả > Mộc > Lôi > Thuỷ > Hoả, Quang ⇄ Ám. Đòn khắc chế gây ×1,5 sát thương kèm hiệu ứng phụ; đòn bị kháng chỉ gây ×0,75. |
-| **Khế Ước** | Quả cầu nạp khi phe mình trúng đòn (nhanh hơn khi đang thua). Đầy thì một quái được tung chiêu bùng nổ theo hệ, một lần mỗi trận. |
+| **Tốc độ trận** | Nút x1 / x2 / x4 tăng tốc mọi hoạt ảnh trong trận; lựa chọn được ghi nhớ giữa các trận. |
 
 Đặc tả đầy đủ, kèm tham số và ánh xạ mã nguồn: [Docs/3.4-CoCheChienDau.md](Docs/3.4-CoCheChienDau.md).
 
@@ -121,7 +121,7 @@ flowchart TD
 - `Game.Core`, `Game.Battle` và `Game.Meta` đặt `noEngineReferences: true`: trình biên dịch không cho các tầng này gọi tới Unity, nên toàn bộ luật chạy được trong kiểm thử EditMode.
 - **Mẫu thiết kế:**
   - **Strategy:** hiệu ứng chiêu (`ISkillEffect`) và AI đối thủ (`IBattleAI`).
-  - **Simple Factory:** `BattleAIs.Create`, `PactSkills.For`.
+  - **Simple Factory:** `BattleAIs.Create`.
   - **State:** vòng lặp lượt (`TurnManager`).
   - **Observer:** sự kiện báo lỗi của `GameSession`.
   - **Adapter:** lưu file (`ISaveStorage`, `ISnapshotSerializer`).
@@ -157,7 +157,7 @@ Soul-Pact/
 
 ## Kiểm thử
 
-Dự án có **185 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
+Dự án có **180 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
 
 **Cách chạy:** Unity → **Window → General → Test Runner** → thẻ **EditMode** → **Run All**.
 
@@ -165,7 +165,7 @@ Dự án có **185 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra tr
 |---|---|
 | `BattleTests`, `TurnManagerTests` | Công thức sát thương, thứ tự lượt, khiêu khích, thắng/thua, máy trạng thái lượt |
 | `SkillEffectTests` | Từng chiến lược hiệu ứng chiêu |
-| `EnergyTests`, `StatusTests`, `RowTests`, `ElementTests`, `PactTests` | Năm cơ chế chiến đấu mở rộng |
+| `EnergyTests`, `StatusTests`, `RowTests`, `ElementTests` | Bốn cơ chế chiến đấu mở rộng |
 | `AITests` | Ba chiến lược AI |
 | `MetaTests`, `DungeonTests`, `BalanceTests` | Đấu trường, xếp hạng, hầm ngục, cấu hình cân bằng |
 | `DomainModelTests`, `EncapsulationTests` | Bất biến của mô hình miền, tính đóng gói |

@@ -36,18 +36,10 @@ public class TurnOrderBar : MonoBehaviour
     const float CenterX = Left / Px + CapW / 2f;                // column centre, from the left edge
 
     static readonly Color WindowBack = new Color32(30, 48, 84, 255);   // same for both teams
-    const float OrbSize = 64f;   // art px: the 128 px orb art drawn 1:1
     static readonly Color DeadTint = new Color(0.35f, 0.35f, 0.35f);
 
     readonly List<Slot> slots = new List<Slot>();
-    RectTransform column, tail, orb;
-    RectTransform waveBack, waveFront;
-    Text orbValue, orbLabel;
-    float pactLevel, pactShown;   // 0..1: the target level and the one drawn (it rises smoothly)
-
-    // The liquid: two wave strips (256 px wide, repeating every 64 px) slide past each other inside
-    // the orb's round mask; the surface sits WaveTop px under each strip's top edge.
-    const float WaveTop = 8f, LiquidBottom = 8f, LiquidHeight = 111f;
+    RectTransform column, tail;
     Text roundNumber;
     object current;
 
@@ -67,71 +59,12 @@ public class TurnOrderBar : MonoBehaviour
 
         tail = Art("Tail", "turn_tail", CenterX, 0f, TailW, TailH, centered: true).rectTransform;
 
-        // the player's Pact (Khế Ước) gauge: a glass orb that fills with red from the bottom
-        orb = UiKit.NewRect("Pact", column);
-        var shell = UiKit.NewImage("Orb", orb, Color.white);
-        shell.sprite = UiKit.CastleArt("pact_orb");
-        var inside = UiKit.NewImage("Liquid", orb, Color.white);   // round mask: the orb's inside
-        inside.sprite = UiKit.CastleArt("pact_orb_fill");
-        inside.gameObject.AddComponent<Mask>().showMaskGraphic = false;
-        waveBack = Wave(inside.transform, "pact_wave_back");
-        waveFront = Wave(inside.transform, "pact_wave_front");
-        var shade = UiKit.NewImage("Shade", orb, Color.white);
-        shade.sprite = UiKit.CastleArt("pact_orb_shade");
-        var shine = UiKit.NewImage("Shine", orb, Color.white);
-        shine.sprite = UiKit.CastleArt("pact_orb_shine");
-        foreach (var layer in new Graphic[] { shell, inside, shade, shine }) UiKit.Stretch(layer.rectTransform, 0f);
-        orbValue = UiKit.NewText("Value", orb, 32, TextAnchor.MiddleCenter, Color.white);
-        UiKit.Stretch(orbValue.rectTransform, 0f);
-        orbValue.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
-        orbLabel = UiKit.NewText("Label", orb, 16, TextAnchor.UpperCenter, UiKit.Gold);
-        UiKit.Place(orbLabel.rectTransform, UiKit.BottomCenter, UiKit.TopCenter, new Vector2(0f, -2f), new Vector2(160f, 20f));
-        orbLabel.gameObject.AddComponent<Outline>().effectColor = new Color(0f, 0f, 0f, 0.9f);
-        UiKit.NoRaycast(orb);
-        SetPact(0, false);
         SetRound(1);
         Layout();
     }
 
     public void SetRound(int round) => roundNumber.text = round.ToString();
 
-    static RectTransform Wave(Transform parent, string art)
-    {
-        var image = UiKit.NewImage(art, parent, Color.white);
-        image.sprite = UiKit.CastleArt(art);
-        image.raycastTarget = false;
-        var rt = image.rectTransform;
-        rt.anchorMin = rt.anchorMax = Vector2.zero;
-        rt.pivot = new Vector2(0f, 1f);
-        rt.sizeDelta = new Vector2(256f, 128f);
-        return rt;
-    }
-
-    // The liquid sloshes: the back wave drifts left, the front one right, both bob a little.
-    void Update()
-    {
-        if (waveFront == null) return;
-        pactShown = Mathf.MoveTowards(pactShown, pactLevel, Time.deltaTime * 0.6f);
-        bool any = pactShown > 0.005f;
-        waveBack.gameObject.SetActive(any);
-        waveFront.gameObject.SetActive(any);
-        if (!any) return;
-        float t = Time.time, level = LiquidBottom + pactShown * LiquidHeight;
-        PlaceWave(waveBack, -(t * 16f % 64f), level + 3f + Mathf.Sin(t * 1.7f + 1f) * 1.5f);
-        PlaceWave(waveFront, -64f + (t * 24f % 64f), level + Mathf.Sin(t * 2.2f) * 1.5f);
-    }
-
-    // x: strip offset (-64..0), surface: height of the surface above the orb's bottom; whole pixels only.
-    static void PlaceWave(RectTransform wave, float x, float surface) =>
-        wave.anchoredPosition = new Vector2(Mathf.Round(x), Mathf.Round(surface + WaveTop));
-
-    // Pact gauge, 0..Battle.PactMax; used: spent this battle (the orb stays empty).
-    public void SetPact(int value, bool used)
-    {
-        pactLevel = used ? 0f : Mathf.Clamp01(value / (float)Battle.PactMax);
-        orbValue.text = used ? "" : value.ToString();
-        orbLabel.text = used ? "KHẾ ƯỚC ĐÃ DÙNG" : "KHẾ ƯỚC";
-    }
 
     public void Show(List<Entry> entries)
     {
@@ -205,7 +138,6 @@ public class TurnOrderBar : MonoBehaviour
             y += h + Gap;
         }
         Place(tail, CenterX, y - 2f, TailW, TailH, true);
-        Place(orb, CenterX, y - 2f + TailH + 4f, OrbSize, OrbSize, true);
     }
 
     Image Art(string name, string art, float x, float y, float w, float h, bool centered)

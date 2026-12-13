@@ -51,29 +51,6 @@ public static class Elements
     }
 }
 
-// The Pact (Khế Ước) skill of each element: the once-a-battle burst a team can use when its pact
-// gauge is full. Hits the whole enemy team (Light heals the whole own team instead).
-public static class PactSkills
-{
-    public static SkillDef For(Element e, bool magic)
-    {
-        var s = new SkillDef { Target = TargetType.AllEnemies, Priority = 1, Anim = "cast", Magic = magic, Element = e, Power = 70 };
-        switch (e)
-        {
-            case Element.Fire: s.Name = "Khế Ước: Hoả Ngục"; s.Status = StatusType.Burn; s.Turns = 3; break;
-            case Element.Water: s.Name = "Khế Ước: Băng Phong"; s.Status = StatusType.Stun; s.Turns = 1; break;
-            case Element.Wood: s.Name = "Khế Ước: Rừng Gai"; s.Status = StatusType.Poison; s.Turns = 4; break;
-            case Element.Lightning: s.Name = "Khế Ước: Thiên Lôi"; s.Power = 85; break;
-            case Element.Dark: s.Name = "Khế Ước: Hư Vô"; s.Power = 80; break;
-            case Element.Light:
-                s.Name = "Khế Ước: Thánh Ân"; s.Kind = SkillKind.Heal; s.Target = TargetType.AllAllies;
-                s.Power = 60; s.Magic = true; s.Status = StatusType.Regen; s.Turns = 3; break;
-            default: s.Name = "Khế Ước: Cuồng Nộ"; s.Power = 80; break;
-        }
-        return s;
-    }
-}
-
 // What a skill does. A value object: made once from the game data (SkillData) and not changed
 // after that. Every setter checks its value, so a skill can't hold a kind, target or stat that
 // does not exist, a negative power, or a priority/stage outside -3..+3.
@@ -166,7 +143,6 @@ public class Monster
     public int Level { get => level; set => level = AtLeastOne(value, nameof(Level)); }
     public int Team { get; internal set; }   // 0 = player, 1 = enemy; set by the Battle
     public bool BackRow { get; internal set; }
-    public SkillDef PactSkill { get; set; }   // its once-a-battle Pact skill (null: none)
     Element element;
     public Element Element   // what the species is made of (None = neutral)
     {
@@ -442,23 +418,6 @@ public class Battle
     // side with more HP left, in percent of its max HP, wins; a tie goes to the enemy.
     public const int MaxRounds = 50;
 
-    // Pact gauge (Khế Ước), one per team: +PactPerHit each time one of its monsters is hit, more while
-    // the team is behind on HP. Full at PactMax: one monster may use its PactSkill, once a battle.
-    public const int PactMax = 100, PactPerHit = 10, PactUnderdogBonus = 5;
-    readonly int[] pact = new int[2];
-    readonly bool[] pactUsed = new bool[2];
-    public int Pact(int team) => pact[team];
-    public bool PactUsed(int team) => pactUsed[team];
-    public bool CanPact(int team) => !pactUsed[team] && pact[team] >= PactMax;
-    public static bool IsPact(BattleAction a) => a.Skill != null && a.Skill == a.Actor.PactSkill;
-
-    void ChargePact(int team)
-    {
-        if (pactUsed[team]) return;
-        int gain = PactPerHit + (HpShare(team) < HpShare(1 - team) ? PactUnderdogBonus : 0);
-        pact[team] = Math.Min(PactMax, pact[team] + gain);
-    }
-
     // Formation: the first FrontRowSize monsters of a team stand in front, the rest behind.
     public const int FrontRowSize = 2;
     public int Round { get; private set; }   // rounds resolved so far
@@ -500,8 +459,6 @@ public class Battle
             throw new InvalidActionException($"{a.Actor.Name} is not in this battle.");
         if (!a.Actor.CanUse(a.Skill))
             throw new InvalidActionException($"{a.Actor.Name} needs {a.Skill.Cost} energy for {a.Skill.Name} (has {a.Actor.Energy}).");
-        if (IsPact(a) && !CanPact(a.Actor.Team))
-            throw new InvalidActionException($"{a.Actor.Name}'s team can't use its Pact now.");
         if (a.Target == null) return;
         if (!InBattle(a.Target))
             throw new InvalidActionException($"{a.Target.Name} is not in this battle.");
@@ -574,8 +531,6 @@ public class Battle
         if (order == null) throw new InvalidActionException("No actions for the round.");
         if (Winner >= 0) throw new InvalidActionException("The battle is already over.");
         foreach (var a in order) Validate(a);
-        if (order.Where(IsPact).GroupBy(a => a.Actor.Team).Any(g => g.Count() > 1))
-            throw new InvalidActionException("Only one monster of a team can use the Pact.");
 
         foreach (var team in teams)
             foreach (var m in team) m.BeginRound();
@@ -606,7 +561,6 @@ public class Battle
             // Apply: the skill's effect (Strategy) on each target, in order. Dynamic binding picks
             // DamageEffect, HealEffect... - the battle does not know which one it is.
             a.Actor.SpendEnergy(a.Skill.Cost);
-            if (IsPact(a)) { pact[a.Actor.Team] = 0; pactUsed[a.Actor.Team] = true; }
             var r = new ActionResult { Actor = a.Actor, Skill = a.Skill };
             var effect = a.Skill.Effect;
             foreach (var t in targets)
@@ -614,7 +568,6 @@ public class Battle
                 var hit = effect.Apply(this, a.Actor, a.Skill, t);
                 if (hit != null) r.Hits.Add(hit);
                 if (hit != null && hit.Factor > 1.0 && t.Alive) Elements.React(a.Skill.Element, t);
-                if (hit != null && !hit.Heal && !hit.IsStat && hit.Amount > 0) ChargePact(t.Team);
                 if (a.Skill.Status != StatusType.None && a.Skill.Turns > 0 && t.Alive) t.AddStatus(a.Skill.Status, a.Skill.Turns);
             }
             results.Add(r);

@@ -19,19 +19,15 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
   - Có 6 hệ (Hoả, Thuỷ, Mộc, Lôi, Quang, Ám) và nhóm Vô hệ.
   - Đòn khắc chế gây ×1,5 sát thương kèm hiệu ứng phụ; đòn bị kháng gây ×0,75.
   - 167 trong 286 loài được gán hệ tự động.
-- **Khế Ước.**
-  - Mỗi phe có một quả cầu nạp khi bị trúng đòn, nạp nhanh hơn khi đang thua.
-  - Khi đầy, một quái được dùng chiêu bùng nổ theo hệ, một lần mỗi trận. Có 7 chiêu Khế Ước.
-  - Phe địch tự dùng khi đầy.
 - **Giao diện trận đấu:**
   - thanh năng lượng 5 ô dưới thanh máu;
   - biểu tượng trạng thái có ô gợi ý khi di chuột;
-  - quả cầu Khế Ước dưới cột thứ tự lượt và nút dùng chiêu Khế Ước;
-  - chữ bật lên "KHẮC!", "KHÁNG", "KHẾ ƯỚC!".
+  - chữ bật lên "KHẮC!", "KHÁNG";
+  - nút tốc độ trận x1 / x2 / x4, ghi nhớ giữa các trận.
 - **Tìm kiếm và sắp xếp** trong mọi danh sách quái: tìm theo tên, không phân biệt dấu; sắp xếp bằng danh sách thả xuống, mặc định theo cấp từ cao xuống thấp. Mỗi hàng tối đa 4 quái.
 - Giao diện mới cho thông báo thắng, thua, kết quả trận và hộp thoại đầu hàng.
 - Bộ sinh số ngẫu nhiên tiêm được (`IRandom`) cho phép kiểm thử mọi lần tung xúc xắc.
-- 37 ca kiểm thử EditMode mới: `EnergyTests`, `StatusTests`, `RowTests`, `ElementTests`, `PactTests`, `RandomInjectionTests`.
+- 32 ca kiểm thử EditMode mới: `EnergyTests`, `StatusTests`, `RowTests`, `ElementTests`, `RandomInjectionTests`.
 - Tài liệu [3.4 Đặc tả cơ chế chiến đấu](Docs/3.4-CoCheChienDau.md), [4.3 Kiến trúc phân tầng](Docs/4.3-KienTrucPhanTang.md), [4.5 SOLID và DI](Docs/4.5-SOLID-DI.md), [5.1–5.3 Kiểm thử](Docs/5.1-5.3-KiemThu.md); bổ sung mục Factory vào [4.6](Docs/4.6-DesignPattern.md).
 
 ### Thay đổi
@@ -55,6 +51,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
 ### Loại bỏ
 
 - Dòng ghi công ở màn hình chính.
+- Màu đỏ phủ lên quái địch trong trận; quái hiện đúng màu gốc.
 
 ## 1.0.0
 

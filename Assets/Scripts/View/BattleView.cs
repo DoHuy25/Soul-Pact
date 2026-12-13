@@ -34,6 +34,21 @@ public class BattleView : MonoBehaviour
     readonly List<Monster> partyMonsters = new List<Monster>();   // one per dungeon party member, null if fainted
     bool finished;
 
+    // Battle speed x1 / x2 / x4: Time.timeScale speeds up every animation, move and wait of the battle
+    // at once. Remembered between battles; always back to x1 when the battle scene goes away.
+    static readonly int[] Speeds = { 1, 2, 4 };
+    const string SpeedKey = "BattleSpeed";
+
+    int NextSpeed()
+    {
+        int next = Speeds[(System.Array.IndexOf(Speeds, (int)Time.timeScale) + 1) % Speeds.Length];
+        Time.timeScale = next;
+        PlayerPrefs.SetInt(SpeedKey, next);
+        return next;
+    }
+
+    void OnDestroy() => Time.timeScale = 1f;
+
     void Start()
     {
         if (background != null && backgrounds != null && backgrounds.Length > 0)
@@ -66,6 +81,8 @@ public class BattleView : MonoBehaviour
         hud = new GameObject("BattleHud", typeof(RectTransform)).AddComponent<BattleHud>();
         hud.Init(views, portraits, battle.Teams[0]);
         hud.ShowSurrender(Surrender);
+        Time.timeScale = Speeds.Contains(PlayerPrefs.GetInt(SpeedKey, 1)) ? PlayerPrefs.GetInt(SpeedKey, 1) : 1;
+        hud.ShowSpeed((int)Time.timeScale, NextSpeed);
         GameAudio.PlayMusic("music_battle");
         StartCoroutine(Begin());
     }
@@ -397,10 +414,7 @@ public class BattleView : MonoBehaviour
                         hoverTarget = null;
                         hud.ClearTargets();
                     });
-                // full pact gauge: a button uses this monster's Pact skill (it needs no target)
-                hud.ShowPact(turn.CanPactNow ? m.PactSkill : null, () => { pickedSkill = m.PactSkill; pickedTarget = null; });
                 yield return new WaitUntil(() => pickedSkill != null);
-                hud.ShowPact(null, null);
                 turn.Choose(pickedSkill, pickedSkill.NeedsTarget ? pickedTarget : null);
             }
             hud.HideCommands();
@@ -550,11 +564,6 @@ public class BattleView : MonoBehaviour
             yield break;
         }
         hud.SetLog($"{r.Actor.Name} dùng {r.Skill.Name}");
-        if (Battle.IsPact(new BattleAction { Actor = r.Actor, Skill = r.Skill }))
-        {
-            hud.ShowPopup(r.Actor, "KHẾ ƯỚC!", UiKit.Gold);
-            GameAudio.Play("buff");
-        }
         if (r.Skill.Kind == SkillKind.Guard)
         {
             hud.ShowPopup(r.Actor, "Phòng thủ", UiKit.Accent);
@@ -606,7 +615,6 @@ public class BattleView : MonoBehaviour
         }
         yield return new WaitForSeconds(d * 0.4f + 0.3f);
         hud.RefreshStatus();   // states the skill just left on its targets
-        turnBar.SetPact(battle.Pact(0), battle.PactUsed(0));
 
         if (melee)
         {
