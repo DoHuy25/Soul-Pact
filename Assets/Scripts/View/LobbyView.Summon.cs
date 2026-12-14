@@ -140,8 +140,8 @@ public partial class LobbyView
     {
         const float W = 1376f, H = 768f;
         const float CardW = 143f, CardH = 190f, ViewW = 960f, ViewH = 575f;
-        const float CardScale = ViewW / 4f / 156f, StepX = 156f * CardScale, StepY = 200f * CardScale;
-        const int Columns = 4;
+        const float CardScale = 2f, StepX = 156f * CardScale, StepY = 200f * CardScale;   // whole-number scale keeps the pixel art sharp
+        const int Columns = 3;
         var run = GameSession.Run;
 
         var dim = UiKit.NewImage("Dim", panelRoot, new Color(0f, 0f, 0f, 0.7f));
@@ -168,22 +168,21 @@ public partial class LobbyView
         for (int i = 0; i < ArenaRun.TeamSize; i++)
         {
             var card = UiKit.NewImage("TeamCard", w, Color.white);
-            UiKit.Place(card.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(87f, -(160f + i * 192f)), new Vector2(180f, 207f));
-            card.rectTransform.localScale = Vector3.one * 0.88f;
+            UiKit.Place(card.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(87f, -(160f + i * 192f)), new Vector2(158f, 182f));   // team_card at 0.88: sized, not scaled, so the text stays 16 px
             card.sprite = HallSprite("team_card");
             if (i >= run.Team.Count)
             {
                 card.raycastTarget = false;
-                MonsterCard.Label(card.transform, "(trống)", 16, UiKit.Muted, TextAnchor.MiddleCenter, 0f, 92f, 180f, 24f);
+                MonsterCard.Label(card.transform, "(trống)", 16, UiKit.Muted, TextAnchor.MiddleCenter, 0f, 79f, 158f, 24f);
                 continue;
             }
             var owned = run.Team[i];
             UiKit.MakeButton(card, card, UiKit.Tint(1.2f), () => ShowMonster(owned));
             var data = GameSession.Db.Find(owned.Id);
-            if (data != null) MonsterInBox(card.transform, data, false, new Vector2(90f, 146f), 118f, 118f);
-            var name = MonsterCard.Label(card.transform, GameSession.NameOf(owned.Id), 16, Color.white, TextAnchor.MiddleCenter, 4f, 150f, 172f, 22f);
+            if (data != null) MonsterInBox(card.transform, data, false, new Vector2(79f, 128f), 104f, 104f);
+            var name = MonsterCard.Label(card.transform, GameSession.NameOf(owned.Id), 16, Color.white, TextAnchor.MiddleCenter, 4f, 131f, 150f, 22f);
             name.horizontalOverflow = HorizontalWrapMode.Overflow;
-            MonsterCard.Label(card.transform, "Lv" + owned.Level, 16, UiKit.Gold, TextAnchor.MiddleCenter, 4f, 172f, 172f, 22f);
+            MonsterCard.Label(card.transform, "Lv" + owned.Level, 16, UiKit.Gold, TextAnchor.MiddleCenter, 4f, 151f, 150f, 22f);
         }
 
         // Every owned monster: search / sort, then the grid of arch cards
@@ -220,26 +219,9 @@ public partial class LobbyView
         for (int i = 0; i < listed.Count; i++)
         {
             var owned = listed[i];
-            var data = GameSession.Db.Find(owned.Id);
             bool inTeam = run.Team.Contains(owned);
             float x = (ViewW - (Columns - 1) * StepX - CardW * CardScale) / 2f + (i % Columns) * StepX, y = (i / Columns) * StepY;
-            var card = UiKit.NewImage("Monster", content, Color.white);
-            UiKit.Place(card.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(x, -y), new Vector2(CardW, CardH));
-            card.rectTransform.localScale = Vector3.one * CardScale;
-            card.sprite = MonsterCard.Art("codex_card");
-            UiKit.MakeButton(card, card, UiKit.Tint(1.2f), () => ShowMonster(owned));
-            if (data != null) CodexMonster(card.transform, data, owned.Dead);
-            var name = MonsterCard.Label(card.transform, GameSession.NameOf(owned.Id), 16, Color.white, TextAnchor.MiddleCenter, 5f, 133f, CardW - 10f, 24f);
-            name.horizontalOverflow = HorizontalWrapMode.Overflow;
-            var badge = UiKit.NewImage("Badge", card.transform, Color.white);
-            UiKit.Place(badge.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(31f, -158f), new Vector2(80f, 24f));
-            badge.sprite = MonsterCard.Art(owned.Dead ? "codex_badge_red" : "codex_badge_teal", 6, 6, 6, 6);
-            badge.type = Image.Type.Sliced;
-            badge.raycastTarget = false;
-            MonsterCard.Label(badge.transform, owned.Dead ? "ĐÃ GỤC" : "Lv" + owned.Level, 16,
-                owned.Dead ? new Color32(235, 140, 140, 255) : new Color32(190, 255, 240, 255), TextAnchor.MiddleCenter, 0f, 0f, 80f, 24f);
-            if (inTeam)
-                MonsterCard.Label(card.transform, "TRONG ĐỘI", 13, UiKit.Gold, TextAnchor.MiddleCenter, 0f, 2f, CardW, 18f);
+            RosterCard(content, owned, inTeam, new Vector2(x, -y), () => ShowMonster(owned));
         }
 
         Canvas.ForceUpdateCanvases();
@@ -247,6 +229,32 @@ public partial class LobbyView
         scroll.onValueChanged.AddListener(v => rosterScroll = v.y);
         if (content.sizeDelta.y > ViewH)
             ChainScrollbar.Create(w, scroll, 1306f, 155f, 573f, StepY);
+    }
+
+    // An owned monster as a codex-style card (Summon roster, Arena): arch, name, level badge, TRONG ĐỘI mark.
+    // Drawn at 2x (whole-number scale keeps the pixel art and the 16 px font sharp); top-left at pos.
+    const float RosterCardW = 143f, RosterCardH = 190f, RosterCardScale = 2f;
+    static void RosterCard(Transform content, OwnedMonster owned, bool inTeam, Vector2 pos, System.Action onClick, bool clickSound = true)
+    {
+        const float CardW = RosterCardW, CardH = RosterCardH;
+        var data = GameSession.Db.Find(owned.Id);
+        var card = UiKit.NewImage("Monster", content, Color.white);
+        UiKit.Place(card.rectTransform, UiKit.TopLeft, UiKit.TopLeft, pos, new Vector2(CardW, CardH));
+        card.rectTransform.localScale = Vector3.one * RosterCardScale;
+        card.sprite = MonsterCard.Art("codex_card");
+        UiKit.MakeButton(card, card, UiKit.Tint(1.2f), onClick, clickSound: clickSound);
+        if (data != null) CodexMonster(card.transform, data, owned.Dead);
+        var name = MonsterCard.Label(card.transform, GameSession.NameOf(owned.Id), 16, Color.white, TextAnchor.MiddleCenter, 5f, 133f, CardW - 10f, 24f);
+        name.horizontalOverflow = HorizontalWrapMode.Overflow;
+        var badge = UiKit.NewImage("Badge", card.transform, Color.white);
+        UiKit.Place(badge.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(31f, -158f), new Vector2(80f, 24f));
+        badge.sprite = MonsterCard.Art(owned.Dead ? "codex_badge_red" : "codex_badge_teal", 6, 6, 6, 6);
+        badge.type = Image.Type.Sliced;
+        badge.raycastTarget = false;
+        MonsterCard.Label(badge.transform, owned.Dead ? "ĐÃ GỤC" : "Lv" + owned.Level, 16,
+            owned.Dead ? new Color32(235, 140, 140, 255) : new Color32(190, 255, 240, 255), TextAnchor.MiddleCenter, 0f, 0f, 80f, 24f);
+        if (inTeam)
+            MonsterCard.Label(card.transform, "TRONG ĐỘI", 16, UiKit.Gold, TextAnchor.MiddleCenter, 0f, 1f, CardW, 20f);
     }
 
     void ShowMonster(OwnedMonster m) => ShowMonster(m, panel == Panel.Codex || panel == Panel.CodexInfo ? Panel.Codex

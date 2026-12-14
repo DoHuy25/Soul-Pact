@@ -32,9 +32,7 @@ public partial class LobbyView
             UiKit.Place(row.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(60f, -130f - i * 96f), new Vector2(880f, 80f));
             MonsterCard.Label(row.transform, rows[i].Item1, 32, new Color32(200, 210, 214, 255), TextAnchor.MiddleLeft, 40f, 18f, 440f, 44f);
             var value = MonsterCard.Label(row.transform, rows[i].Item2, 32, UiKit.Gold, TextAnchor.MiddleRight, 400f, 18f, 440f, 44f);
-            value.resizeTextForBestFit = true;
-            value.resizeTextMinSize = 16;
-            value.resizeTextMaxSize = 32;
+            UiKit.FitSharp(value, 32);
         }
     }
 }

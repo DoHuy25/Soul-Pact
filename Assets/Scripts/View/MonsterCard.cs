@@ -31,8 +31,9 @@ public class MonsterCard : MonoBehaviour
         if (art.TryGetValue(key, out var cached) && cached != null) return cached;
         var source = Resources.Load<Sprite>("Card/card_" + name);
         if (source == null) return null;
-        var sprite = Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
-            new Vector4(left, bottom, right, top));
+        // borders are given in original pixels; upscaled pictures import at a higher PPU (Tools/upscale)
+        var sprite = Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect,
+            new Vector4(left, bottom, right, top) * (source.pixelsPerUnit / 100f));
         art[key] = sprite;
         return sprite;
     }
@@ -113,8 +114,8 @@ public class MonsterCard : MonoBehaviour
         Rect body = UnitArt.Body(idleFrames);
         const float MaxW = 215f, MaxH = 225f;
         float fit = Mathf.Min(MaxW / body.width, MaxH / body.height);
-        float scale = fit >= 1f ? Mathf.Floor(fit) : fit;
-        if (fit >= 1f && fit - Mathf.Floor(fit) > 0.75f && Mathf.Floor(fit) < 2f) scale = fit;   // 1.9x: don't drop to 1x
+        // whole number (round up when the body overflows by at most 20%), so every art pixel is the same size
+        float scale = fit < 1f ? fit : Mathf.Round(fit) <= fit * 1.2f ? Mathf.Round(fit) : Mathf.Floor(fit);
         idle = UiKit.NewImage("Monster", Root, Color.white);
         idle.raycastTarget = false;
         idle.sprite = first;

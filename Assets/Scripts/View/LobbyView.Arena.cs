@@ -24,9 +24,9 @@ public partial class LobbyView
     // Positions are mockup pixels from the window's top-left corner.
     void BuildArena()
     {
-        const float CardW = 142f, CardH = 198f;      // roster card sprite incl. glow (drawn at CardScale)
-        const float CardScale = 1.98f, StepX = 131f * CardScale, StepY = 204f * CardScale;   // 4 cards fill the width, one row the height
-        const int Columns = 4;                       // at most 4 monsters in a row
+        const float CardW = RosterCardW, CardH = RosterCardH, CardScale = RosterCardScale;   // the Summon / Codex card
+        const float StepX = 156f * CardScale, StepY = 200f * CardScale;   // 3 cards fill the width, one row the height
+        const int Columns = 3;
         const float ViewX = 62f, ViewY = 594f, ViewW = 1064f, ViewH = 396f;   // the whole painted well
         var run = GameSession.Run;
         var dim = UiKit.NewImage("Dim", panelRoot, new Color(0f, 0f, 0f, 0.65f));
@@ -65,9 +65,7 @@ public partial class LobbyView
             if (data != null) MonsterInBox(root, data, false, new Vector2(sx + 70f, 476f), 120f, 112f);
             var name = MonsterCard.Label(root, GameSession.NameOf(owned.Id), 32, new Color32(214, 226, 226, 255), TextAnchor.MiddleLeft,
                 sx + 134f, 376f, 214f, 40f);
-            name.resizeTextForBestFit = true;
-            name.resizeTextMinSize = 16;
-            name.resizeTextMaxSize = 32;
+            UiKit.FitSharp(name, 32);
             MonsterCard.Label(root, "Lv" + owned.Level, 32, UiKit.Gold, TextAnchor.MiddleLeft, sx + 134f, 420f, 200f, 40f);
         }
 
@@ -121,21 +119,8 @@ public partial class LobbyView
             for (int i = 0; i < listed.Count; i++)
             {
                 var owned = listed[i];
-                var card = UiKit.NewImage("Card", content, Color.white);
-                card.sprite = HallSprite("arena_card");
-                UiKit.Place(card.rectTransform, UiKit.TopLeft, UiKit.TopLeft,
-                    new Vector2(left + (i % Columns) * StepX, -(i / Columns) * StepY), new Vector2(CardW, CardH));
-                card.rectTransform.localScale = Vector3.one * CardScale;   // pivot top-left: grows right and down
-                UiKit.MakeButton(card, card, UiKit.Tint(), () => ArenaToggle(owned), clickSound: false);
-                var data = GameSession.Db.Find(owned.Id);
-                if (data != null) MonsterInBox(card.transform, data, owned.Dead, new Vector2(74f, 122f), 70f, 66f);
-                if (owned.Dead) card.color = new Color(0.55f, 0.55f, 0.55f);
-                var name = MonsterCard.Label(card.transform, GameSession.NameOf(owned.Id), 13, new Color32(214, 226, 226, 255),
-                    TextAnchor.MiddleCenter, 18f, 125f, 106f, 20f);
-                name.resizeTextForBestFit = true;
-                name.resizeTextMinSize = 8;
-                name.resizeTextMaxSize = 13;
-                MonsterCard.Label(card.transform, "Lv" + owned.Level, 13, UiKit.Gold, TextAnchor.MiddleCenter, 18f, 149f, 106f, 20f);
+                RosterCard(content, owned, run.Team.Contains(owned),
+                    new Vector2(left + (i % Columns) * StepX, -(i / Columns) * StepY), () => ArenaToggle(owned), clickSound: false);
             }
             Canvas.ForceUpdateCanvases();
             scroll.verticalNormalizedPosition = Mathf.Clamp01(arenaScroll);
@@ -254,9 +239,7 @@ public partial class LobbyView
             if (monster != null) monster.rectTransform.localScale = new Vector3(-1f, 1f, 1f);   // facing the player
             var name = MonsterCard.Label(card.transform, GameSession.NameOf(member.Id), 32, new Color32(230, 236, 236, 255),
                 TextAnchor.MiddleCenter, 40f, 284f, 222f, 44f);
-            name.resizeTextForBestFit = true;
-            name.resizeTextMinSize = 16;
-            name.resizeTextMaxSize = 32;
+            UiKit.FitSharp(name, 32);
             MonsterCard.Label(card.transform, "Lv" + member.Level, 32, UiKit.Gold, TextAnchor.MiddleCenter, 40f, 336f, 222f, 44f);
         }
         MonsterCard.Label(w, "Đối thủ được giữ lại cho tới khi bạn đấu xong.", 16, UiKit.Muted, TextAnchor.MiddleCenter, 30f, 726f, 900f, 24f);
@@ -294,9 +277,7 @@ public partial class LobbyView
                     : $"{rp}  ·  {Ranks.Name(o.PointsAfter)}. Quái vẫn giữ cấp (nhận một nửa EXP).";
         Color infoColor = promoted ? RankColor(o.PointsAfter) : o.Won ? (Color)new Color32(240, 206, 140, 255) : new Color32(200, 198, 204, 255);
         var info = MonsterCard.Label(w, text, 32, infoColor, TextAnchor.MiddleCenter, 60f, infoY, w.sizeDelta.x - 120f, 40f);
-        info.resizeTextForBestFit = true;
-        info.resizeTextMinSize = 16;
-        info.resizeTextMaxSize = 32;
+        UiKit.FitSharp(info, 32);
 
         for (int i = 0; i < o.Exp.Count && i < 3; i++)
         {
@@ -306,9 +287,7 @@ public partial class LobbyView
             if (data != null) MonsterInBox(w, data, false, new Vector2(iconX, y + 22f), 46f, 44f);
             var name = MonsterCard.Label(w, $"{GameSession.NameOf(gain.Monster.Id)}:  +{gain.Amount} EXP", 32, Color.white,
                 TextAnchor.MiddleLeft, nameX, y - 22f, levelX - nameX - 16f, 44f);
-            name.resizeTextForBestFit = true;
-            name.resizeTextMinSize = 16;
-            name.resizeTextMaxSize = 32;
+            UiKit.FitSharp(name, 32);
             bool up = gain.LevelsGained > 0;
             MonsterCard.Label(w, up ? $"LÊN CẤP {gain.Monster.Level}!" : $"(Lv{gain.Monster.Level})", 32, up ? UiKit.Gold : Color.white,
                 TextAnchor.MiddleLeft, levelX, y - 22f, 260f, 44f);

@@ -1,8 +1,8 @@
-// The scenery of one fight: a prefab under Resources/BattleMaps/<Arena|Dungeon> built from Tilemaps
-// (water, ground, plateau, cliffs) and sprite props. BattleView puts one at the camera, picked at random
-// from the mode's folder, and stands the monsters on its slots.
-// To edit a map, open its prefab: paint the Tilemaps with a TinySwords palette (Window > 2D > Tile Palette),
-// move or add props, and drag the P1-P3 / E1-E3 markers to change where the monsters stand.
+// The scenery of one fight: a prefab under Resources/BattleMaps/<Arena|Dungeon> built from a floor Tilemap,
+// tiled wall strips and sprite props. BattleView puts one at the camera, picked at random from the mode's
+// folder, and stands the monsters on its slots.
+// To edit a map, open its prefab: move or add props, repaint the Floor tilemap, and drag the P1-P3 / E1-E3
+// markers to change where the monsters stand.
 // Tools > Battle Maps > Build Default Maps rebuilds the two shipped maps (and overwrites edits to them).
 using UnityEngine;
 

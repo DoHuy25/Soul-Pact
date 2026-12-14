@@ -117,6 +117,54 @@ public static class UiKit
         return image;
     }
 
+    // Resizes a pixel-art image placed in a box (point anchors) to the largest whole-number scale on screen that
+    // fits (rounding up when it overflows by at most 20%), centred in the box: every art pixel the same size.
+    public static void FitWhole(Image image)
+    {
+        if (image.sprite == null) return;
+        var rt = image.rectTransform;
+        Vector2 box = rt.sizeDelta, art = image.sprite.rect.size * (100f / image.sprite.pixelsPerUnit);
+        var canvas = image.canvas;
+        float k = canvas != null ? rt.lossyScale.y / canvas.rootCanvas.transform.lossyScale.y : 1f;
+        float fit = Mathf.Min(box.x / art.x, box.y / art.y) * k;
+        if (fit >= 1f) fit = Mathf.Round(fit) <= fit * 1.2f ? Mathf.Round(fit) : Mathf.Floor(fit);
+        image.preserveAspect = false;
+        var centre = rt.anchoredPosition + (new Vector2(0.5f, 0.5f) - rt.pivot) * box;
+        rt.sizeDelta = art * (fit / k);
+        rt.anchoredPosition = centre - (new Vector2(0.5f, 0.5f) - rt.pivot) * rt.sizeDelta;
+    }
+
+    // Shrinks a text to fit its box like best fit, but only to multiples of 16 px (64, 48, 32, 16): the pixel
+    // font is drawn on a 16 px grid, so any other size smears its letters. Follows later text changes.
+    public static void FitSharp(Text text, int maxSize)
+    {
+        text.resizeTextForBestFit = false;
+        text.gameObject.AddComponent<SharpFit>().MaxSize = maxSize;
+    }
+
+    class SharpFit : MonoBehaviour
+    {
+        public int MaxSize;
+        Text text;
+        string fitted;
+        Vector2 fittedSize;
+
+        void LateUpdate()
+        {
+            if (text == null) text = GetComponent<Text>();
+            var size = text.rectTransform.rect.size;
+            if (text.text == fitted && size == fittedSize) return;
+            fitted = text.text;
+            fittedSize = size;
+            bool wrap = text.horizontalOverflow == HorizontalWrapMode.Wrap;
+            for (int s = MaxSize; s >= 16; s -= 16)
+            {
+                text.fontSize = s;
+                if (s == 16 || (wrap ? text.preferredHeight <= size.y : text.preferredWidth <= size.x)) break;
+            }
+        }
+    }
+
     public static Text NewText(string name, Transform parent, int size, TextAnchor align, Color color)
     {
         var text = NewRect(name, parent).gameObject.AddComponent<Text>();

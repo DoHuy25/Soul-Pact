@@ -36,9 +36,7 @@ public class Notice : MonoBehaviour
         label = UiKit.NewText("Text", box, 32, TextAnchor.MiddleCenter, Color.white);
         UiKit.Stretch(label.rectTransform, 12f);
         label.horizontalOverflow = HorizontalWrapMode.Wrap;
-        label.resizeTextForBestFit = true;
-        label.resizeTextMinSize = 16;
-        label.resizeTextMaxSize = 32;
+        UiKit.FitSharp(label, 32);
         box.gameObject.SetActive(false);
         GameSession.ProblemReported += Show;
     }

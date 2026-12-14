@@ -425,7 +425,7 @@ public class DungeonView : MonoBehaviour
         var iconSprite = Art(IconName(node.Kind));
         if (iconSprite != null)
         {
-            var size = iconSprite.rect.size * k;
+            var size = iconSprite.rect.size * (100f / iconSprite.pixelsPerUnit) * k;   // upscaled art has PPU 200
             var icon = Img(root, "Icon", Color.white, iconSprite, UiKit.Center, UiKit.Center, new Vector2(0f, 4f * k), size);
             icon.raycastTarget = false;
         }
@@ -442,7 +442,7 @@ public class DungeonView : MonoBehaviour
             inner.raycastTarget = false;
             var face = Img(token.transform, "Face", Color.white, UnitArt.Portrait(GameSession.Db.Find(leader.Monster.Id)?.IdleFrame),
                 UiKit.Center, UiKit.Center, Vector2.zero, new Vector2(52f, 52f));
-            face.preserveAspect = true;
+            UiKit.FitWhole(face);
             face.raycastTarget = false;
             if (face.sprite == null) face.color = Color.clear;
         }
@@ -483,7 +483,7 @@ public class DungeonView : MonoBehaviour
 
             var face = OnStage("Face", data != null ? UnitArt.Portrait(data.IdleFrame) : null,
                 member.Fainted ? new Color(0.4f, 0.4f, 0.4f) : Color.white, 106f, top + 22f, 123f, 110f);
-            face.preserveAspect = true;
+            UiKit.FitWhole(face);
             if (face.sprite == null) face.color = Color.clear;
             StageText(stage, "Lv" + owned.Level, 16, new Color32(240, 226, 170, 255), 104f, top + 18f, 80f, 22f, TextAnchor.MiddleLeft);
             if (member.Fainted) StageText(stage, "NGẤT", 32, new Color32(230, 80, 70, 255), 98f, top + 60f, 140f, 40f);
@@ -541,9 +541,7 @@ public class DungeonView : MonoBehaviour
                 W - icon - 8f, row, TextAnchor.MiddleLeft);
             t.supportRichText = true;
             t.horizontalOverflow = HorizontalWrapMode.Wrap;
-            t.resizeTextForBestFit = true;
-            t.resizeTextMinSize = 10;
-            t.resizeTextMaxSize = 16;
+            UiKit.FitSharp(t, 16);
         }
     }
 
@@ -670,7 +668,7 @@ public class DungeonView : MonoBehaviour
             var art = Art(RelicArt(relic));
             if (art != null)
             {
-                var size = art.rect.size;
+                var size = art.rect.size * (100f / art.pixelsPerUnit);   // upscaled art has PPU 200
                 float fit = Mathf.Min(1f, 200f / size.x, 170f / size.y);
                 if (size.x < 100f) fit = 2f;              // the small chest icon
                 var icon = UiKit.NewImage("Icon", card.transform, Color.white);
@@ -679,14 +677,10 @@ public class DungeonView : MonoBehaviour
                 UiKit.Place(icon.rectTransform, UiKit.TopLeft, UiKit.Center, new Vector2(218f, -128f), size * fit);
             }
             var name = StageText(card.transform, relic.Name, 48, Ember, 20f, 262f, 397f, 56f);
-            name.resizeTextForBestFit = true;
-            name.resizeTextMinSize = 24;
-            name.resizeTextMaxSize = 48;
+            UiKit.FitSharp(name, 48);
             var desc = StageText(card.transform, Highlight(relic.Description), 32, Soft, 20f, 346f, 397f, 44f);
             desc.supportRichText = true;
-            desc.resizeTextForBestFit = true;
-            desc.resizeTextMinSize = 16;
-            desc.resizeTextMaxSize = 32;
+            UiKit.FitSharp(desc, 32);
         }
         DlgButton(w, "dlg_btn", "Bỏ qua", 960f, 914f, 470f, Cream, () =>
         {
@@ -762,11 +756,9 @@ public class DungeonView : MonoBehaviour
                 face.preserveAspect = true;
                 face.raycastTarget = false;
                 if (face.sprite == null) face.color = Color.clear;
-                UiKit.Place(face.rectTransform, UiKit.TopLeft, UiKit.Center, new Vector2(CardW / 2f, -110f), new Vector2(150f, 150f));
+                UiKit.Place(face.rectTransform, UiKit.TopLeft, UiKit.Center, new Vector2(CardW / 2f, -110f), new Vector2(150f, 150f)); UiKit.FitWhole(face);
                 var name = StageText(card.transform, GameSession.NameOf(recruit.Id), 32, Ember, 14f, 196f, CardW - 28f, 40f);
-                name.resizeTextForBestFit = true;
-                name.resizeTextMinSize = 16;
-                name.resizeTextMaxSize = 32;
+                UiKit.FitSharp(name, 32);
                 StageText(card.transform, "Lv" + recruit.Level, 32, Gold, 14f, 238f, CardW - 28f, 40f);
             }
             DlgButton(w, "dlg_btn", "Bỏ qua", 960f, 914f, 470f, Cream, () => EndRun(null));

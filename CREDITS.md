@@ -10,13 +10,11 @@
 
 ## Battle maps
 
-- **Tiny Swords (Free Pack)** by Pixel Frog — https://pixelfrog-assets.itch.io/tiny-swords
-  Terrain tiles, trees, bushes, rocks, clouds, buildings and the sheep in `Assets/Sprites/TinySwords`
-  (copied from the pack as PNGs; `.aseprite` sources, UI and units left out). Used to build the arena
-  map in `Assets/Resources/BattleMaps` (`Tools > Battle Maps`).
-- **EPIC RPG World Pack – Ancient Ruins (Free Demo)** — the dungeon map. Terrain and wall tilesets, props
-  atlas, altar and particles in `Assets/Sprites/AncientRuins` (renamed from the pack's files). The dark-grass
-  shading of the dungeon map is copied from the pack's example Tiled map.
+- **Pixel Art Top Down - Basic** by Cainos — https://cainos.itch.io/pixel-art-top-down-basic
+  Stone walls, arches, floor tiles and props in `Assets/Sprites/TopDown` (sheets renamed). Both battle
+  maps in `Assets/Resources/BattleMaps` are built from it (`Tools > Battle Maps`).
+- **Free Pixel Art Spell Effects** — the "spirit flame" (blue and inferno) on the maps' lanterns,
+  `Assets/Sprites/TopDown/Fx/Flame*.png` (vfx part, MIT). Sky, light and vignette pictures there are ours.
 
 ## Music
 

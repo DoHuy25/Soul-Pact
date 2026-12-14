@@ -136,9 +136,7 @@ public class SettingsOverlay : MonoBehaviour
     void Track(float y, Func<string> get, Action<string> set)
     {
         var title = Write(window, "", Gold, 152f, y + 16f, 440f, 40f);
-        title.resizeTextForBestFit = true;
-        title.resizeTextMinSize = 16;
-        title.resizeTextMaxSize = 32;
+        UiKit.FitSharp(title, 32);
         void Show() => title.text = GameAudio.Find(get()).Title;
         Show();
         Hit(68f, y, 76f, 72f, () => { set(GameAudio.Step(get(), -1)); Show(); });

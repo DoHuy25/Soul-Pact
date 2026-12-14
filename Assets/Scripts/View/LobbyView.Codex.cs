@@ -31,7 +31,7 @@ public partial class LobbyView
     void BuildCodex()
     {
         const float W = 1376f, H = 768f;
-        const float CardW = 143f, CardH = 190f, CardScale = 1240f / 4f / 156f, StepX = 156f * CardScale, StepY = 200f * CardScale;   // 4 cards fill the width   // drawn at CardScale
+        const float CardW = 143f, CardH = 190f, CardScale = 2f, StepX = 156f * CardScale, StepY = 200f * CardScale;   // 4 cards fill the width   // drawn at CardScale
         var db = GameSession.Db;
         int total = db.monsters.Count(m => m != null && !string.IsNullOrEmpty(m.id));
         int ownedCount = db.monsters.Count(m => m != null && OwnedOf(m.id) != null);
@@ -134,7 +134,13 @@ public partial class LobbyView
         Vector2 size = first.rect.size;
         Rect body = UnitArt.Body(clip.frames);
         float fit = Mathf.Min(maxW / body.width, maxH / body.height);
-        float scale = fit >= 2f ? Mathf.Floor(fit) : fit;
+        // whole-number scale on screen (the card may itself be scaled), so every art pixel is the same size;
+        // round up when the body overflows its box by at most 20%, else down
+        var canvas = parent.GetComponentInParent<Canvas>();
+        float k = canvas != null ? parent.lossyScale.y / canvas.rootCanvas.transform.lossyScale.y : 1f;
+        float screen = fit * k;
+        if (screen >= 1f) screen = Mathf.Round(screen) <= screen * 1.2f ? Mathf.Round(screen) : Mathf.Floor(screen);
+        float scale = screen / k;
         var image = UiKit.NewImage("Monster", parent, Color.white);
         image.raycastTarget = false;
         image.sprite = first;
@@ -159,8 +165,9 @@ public partial class LobbyView
         if (hallSprites.TryGetValue(key, out var cached) && cached != null) return cached;
         var source = Art(name);
         if (source == null) return null;
-        var sprite = Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect,
-            new Vector4(left, bottom, right, top));
+        // borders are given in original pixels; upscaled pictures import at a higher PPU (Tools/upscale)
+        var sprite = Sprite.Create(source.texture, source.rect, new Vector2(0.5f, 0.5f), source.pixelsPerUnit, 0, SpriteMeshType.FullRect,
+            new Vector4(left, bottom, right, top) * (source.pixelsPerUnit / 100f));
         hallSprites[key] = sprite;
         return sprite;
     }
