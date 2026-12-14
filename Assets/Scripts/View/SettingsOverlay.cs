@@ -122,6 +122,19 @@ public class SettingsOverlay : MonoBehaviour
         Track(420f, () => GameAudio.BackgroundTrack, id => GameAudio.BackgroundTrack = id);
         Track(570f, () => GameAudio.BattleTrack, id => GameAudio.BattleTrack = id);
         Hit(220f, 780f, 304f, 88f, Close);                                   // ĐÓNG
+        // not in a fight: leaving there would dodge a loss (the fight has its own BỎ CUỘC)
+        if (SceneManager.GetActiveScene().name != GameSession.ArenaScene) MenuButton();
+    }
+
+    // A codex tab plate over the empty space above ĐÓNG; the run is already saved after every change.
+    void MenuButton()
+    {
+        var plate = UiKit.NewImage("ToMenu", window, Color.white);
+        plate.sprite = MonsterCard.Art("codex_tab_off", 16, 12, 16, 12);
+        plate.type = Image.Type.Sliced;
+        UiKit.Place(plate.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(156f, -672f), new Vector2(430f, 64f));
+        UiKit.MakeButton(plate, plate, UiKit.Tint(), () => { GameSession.Save(); GameSession.GoToMenu(); });
+        Write(plate.transform, "VỀ MÀN HÌNH CHÍNH", Color.white, 0f, 12f, 430f, 40f);
     }
 
     // "-" and "+" are painted; the value sits between them.

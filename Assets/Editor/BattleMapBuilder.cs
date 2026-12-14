@@ -235,8 +235,6 @@ public static class BattleMapBuilder
     static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath($"{Art}/Fx/{name}.png").OfType<Sprite>()
         .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
 
-    static Tile FloorTile(string piece) => TileOf(piece, Piece(piece));
-
     static Tile GroundTile(string name) => TileOf(name, Named("Ruins/Terrain", name));
 
     static Tile TileOf(string name, Sprite sprite)
@@ -259,117 +257,10 @@ public static class BattleMapBuilder
     public static void BuildDefaultMaps()
     {
         ImportArt();
-        BuildCrypt();
-        BuildColosseum();
         BuildSanctuary();
         BuildRuinsArena();
         AssetDatabase.SaveAssets();
-        Debug.Log("[BattleMapBuilder] Built Dungeon/Dungeon_Crypt, Dungeon/Dungeon_Sanctuary, Arena/Arena_Colosseum and Arena/Arena_Ruins.");
-    }
-
-    // A crypt under the ground: a high brick wall with burial niches, the sarcophagus between two statues,
-    // lanterns burning with a cold spirit flame, a ritual circle on the flagstones between the two teams.
-    // Everything but the flames is dimmed, and the corners fall into darkness.
-    static void BuildCrypt()
-    {
-        var m = new MapBuild("Dungeon_Crypt");
-        var stone = new Color(0.42f, 0.45f, 0.56f);
-        var prop = new Color(0.58f, 0.6f, 0.7f);
-        var spirit = new Color(0.25f, 0.85f, 0.8f);
-
-        m.Box(-16, 140, 672, 230, -1040, new Color(0.08f, 0.08f, 0.11f));   // mortar between the rounded slabs
-        m.Floor(FloorTile("floor_slab"), new Color(0.46f, 0.49f, 0.6f), 0.08f, 1);
-        m.Strip(Piece("wall_bricks"), -16, -2, 672, 136, -1008, stone);
-        m.Strip(Piece("wall_foot"), -16, 134, 672, 27, -1008, stone);
-
-        // burial niches with urns
-        foreach (int x in new[] { 52, 172, 468, 588 })
-        {
-            Arch(m, x, 161, -1006, stone, new Color(0.03f, 0.03f, 0.06f));
-            m.Put(x % 3 == 0 ? "urn" : "urn_tall", x, 160, -1005, prop * 0.7f);
-        }
-        m.Put("sarcophagus", 320, 186, null, prop);
-        m.Put("statue", 262, 178, null, prop);
-        m.Put("statue", 378, 178, null, prop, flip: true);
-        foreach (int x in new[] { 112, 528 }) m.Lantern(x, 176, "FlameSpirit", spirit, prop);
-
-        // the floor: the ritual circle between the teams, rubble, the crypt's leftovers along the walls
-        m.Put("ring", 320, 268, -985, new Color(0.5f, 0.6f, 0.68f));
-        m.Glow(320, 268, 150, new Color(0.1f, 0.35f, 0.35f));
-        m.Put("coffin", 22, 214, null, prop * 0.9f);
-        m.Put("barrel", 54, 200, null, prop);
-        m.Put("pot", 78, 206, null, prop);
-        m.Put("cross", 236, 196, null, prop * 0.9f);
-        m.Put("gravestone", 404, 197, null, prop * 0.9f);
-        m.Put("chest", 588, 206, null, prop);
-        m.Put("crate_small", 618, 214, null, prop * 0.9f);
-        m.Put("obelisk", 604, 262, null, prop * 0.85f);
-        m.Put("rock_a", 300, 214, null, prop);
-        m.Put("pebble", 342, 222, null, prop);
-        m.Put("rock_c", 214, 312, null, prop);
-        m.Put("pebble", 430, 318, null, prop);
-
-        // in front of the monsters
-        m.Put("pillar_broken", 24, 356, null, prop * 0.75f);
-        m.Put("rock_b", 104, 352, null, prop * 0.75f);
-        m.Put("ring_broken", 604, 358, null, prop * 0.75f);
-        m.Put("rock_a", 520, 354, null, prop * 0.75f);
-
-        m.Vignette(0.95f);
-        m.Slots(700f, 890f);
-        m.Save("Dungeon");
-    }
-
-    // A colosseum: two storeys of arcades for the crowd under an open sky, the podium wall with the
-    // gladiators' gate between two statues and two braziers, a sand floor with the stone seal in the middle.
-    static void BuildColosseum()
-    {
-        var m = new MapBuild("Arena_Colosseum");
-        var far = new Color(0.8f, 0.74f, 0.66f);
-        var near = new Color(0.95f, 0.88f, 0.78f);
-        var wall = new Color(1f, 0.93f, 0.84f);
-        var prop = new Color(1f, 0.96f, 0.9f);
-        var fire = new Color(1f, 0.55f, 0.2f);
-
-        m.Stretch(Fx("Sky"), -16, -2, 672, 40, -1025);
-        // upper arcade (brick between the arches, dark inside them), a cornice over its foot
-        m.Strip(Piece("wall_bricks"), -16, 20, 672, 66, -1022, far);
-        for (int x = -20; x < 680; x += 80) Arch(m, x, 86, -1018, far, new Color(0.2f, 0.15f, 0.13f));
-        m.Strip(Piece("wall_foot"), -16, 76, 672, 27, -1016, far);
-        // lower arcade
-        m.Strip(Piece("wall_bricks"), -16, 84, 672, 64, -1017, near);
-        for (int x = 20; x < 680; x += 80) Arch(m, x, 148, -1014, near, new Color(0.24f, 0.18f, 0.15f));
-        // podium wall around the sand, the gate in the middle
-        m.Strip(Piece("wall_top"), -16, 134, 672, 27, -1011, wall);
-        m.Strip(Piece("wall_foot"), -16, 158, 672, 27, -1011, wall);
-        m.Box(300, 140, 40, 46, -1010, new Color(0.12f, 0.08f, 0.06f));
-        m.Put("door", 320, 186, -1009, wall);
-        m.Put("arch", 320, 187, -1008, wall);
-        m.Put("statue", 252, 196, null, prop);
-        m.Put("statue", 388, 196, null, prop, flip: true);
-        foreach (int x in new[] { 168, 472 }) m.Lantern(x, 194, "FlameInferno", fire, prop);
-
-        m.Floor(FloorTile("floor_plain"), new Color(0.98f, 0.82f, 0.6f), 0.015f, 2);
-        m.Put("ring", 320, 268, -985, new Color(1f, 0.9f, 0.76f));
-
-        // the arena's gear along the podium, stones on the sand
-        m.Put("crate", 30, 220, null, prop);
-        m.Put("barrel", 62, 214, null, prop);
-        m.Put("crate_small", 92, 210, null, prop);
-        m.Put("bench", 586, 212, null, prop);
-        m.Put("barrel", 628, 226, null, prop);
-        foreach (var (name, x, y) in new[] { ("pebble", 286, 222), ("rock_c", 362, 214), ("pebble", 120, 318),
-                                             ("rock_c", 470, 322), ("pebble", 560, 276), ("pebble", 244, 300) })
-            m.Put(name, x, y, null, new Color(1f, 0.92f, 0.8f));
-
-        // in front of the monsters
-        m.Put("crate", 16, 358, null, prop * 0.85f);
-        m.Put("crate_small", 46, 358, null, prop * 0.85f);
-        m.Put("rock_big", 616, 360, null, prop * 0.85f);
-
-        m.Vignette(0.45f);
-        m.Slots(705f, 895f);
-        m.Save("Arena");
+        Debug.Log("[BattleMapBuilder] Built Dungeon/Dungeon_Sanctuary and Arena/Arena_Ruins.");
     }
 
     [MenuItem("Tools/Battle Maps/Build Sanctuary Map")]
@@ -477,13 +368,6 @@ public static class BattleMapBuilder
         m.Save("Dungeon");
     }
 
-    // An arch standing at (x, y) with the dark inside its opening drawn just behind it.
-    static void Arch(MapBuild m, float x, float y, int order, Color tint, Color inside)
-    {
-        m.Box(x - 20, y - 46, 40, 46, order - 1, inside);
-        m.Put("arch", x, y, order, tint);
-    }
-
     class MapBuild
     {
         readonly GameObject root;
@@ -535,13 +419,6 @@ public static class BattleMapBuilder
 
         public void Box(float ax, float ay, float w, float h, int order, Color color) => Strip(Fx("White"), ax, ay, w, h, order, color);
 
-        // A smooth picture (the sky) stretched over a w x h area whose top-left is (ax, ay).
-        public void Stretch(Sprite sprite, float ax, float ay, float w, float h, int order)
-        {
-            var sr = Renderer(sprite.name, sprite, ax + w / 2f, ay + h / 2f, order, Color.white);
-            sr.transform.localScale = new Vector3(w * ArtPixel / ScreenPerUnit / sprite.bounds.size.x, h * ArtPixel / ScreenPerUnit / sprite.bounds.size.y, 1f);
-        }
-
         // Soft light added over the scenery (under the monsters and props), `size` art pixels across.
         public void Glow(float ax, float ay, float size, Color color)
         {
@@ -563,26 +440,6 @@ public static class BattleMapBuilder
             loop.fps = 30f;
             Glow(ax, ay - 60f, 150f, light * 0.55f);
             Glow(ax, ay - 60f, 60f, light * 0.5f);
-        }
-
-        // The floor tilemap under everything, from behind the wall's foot to below the screen; every cell
-        // is shaded a little differently (`seed` keeps the pattern between rebuilds).
-        public void Floor(Tile tile, Color tint, float spread, int seed)
-        {
-            var go = new GameObject("Floor");
-            go.transform.SetParent(root.transform, false);
-            var tm = go.AddComponent<Tilemap>();
-            go.AddComponent<TilemapRenderer>().sortingOrder = -1030;
-            var random = new System.Random(seed);
-            // cell (i, j) covers art x 320+32i .. +32 and y 180-32(j+1) .. 180-32j
-            for (int i = -11; i < 11; i++)
-            for (int j = -7; j < 1; j++)
-            {
-                var at = new Vector3Int(i, j, 0);
-                tm.SetTile(at, tile);
-                float k = 1f + ((float)random.NextDouble() * 2f - 1f) * spread;
-                tm.SetColor(at, new Color(tint.r * k, tint.g * k, tint.b * k));
-            }
         }
 
         // A tilemap of `tiles` picked at random, `cols` x `rows` cells of 32 art pixels from cell (col, row) of
