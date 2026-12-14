@@ -186,7 +186,7 @@ public partial class LobbyView
         }
 
         // Every owned monster: search / sort, then the grid of arch cards
-        SearchBar(w, 590f, 88f, 580f);
+        SearchBar(w, 590f, 94f, 580f);
         var well = UiKit.NewImage("Well", w, new Color32(13, 21, 23, 220));
         UiKit.Place(well.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(306f, -152f), new Vector2(990f, 586f));
         well.raycastTarget = false;

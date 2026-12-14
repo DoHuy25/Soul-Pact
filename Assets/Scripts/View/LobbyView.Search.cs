@@ -11,62 +11,62 @@ using UnityEngine.UI;
 public partial class LobbyView
 {
     enum MonsterSort { LevelHigh, LevelLow, NameAZ, NameZA, Original }
-    static readonly string[] SortNames = { "CẤP CAO NHẤT", "CẤP THẤP NHẤT", "TÊN A-Z", "TÊN Z-A", "THỨ TỰ GỐC" };
+    static readonly string[] SortNames = { "Cấp cao nhất", "Cấp thấp nhất", "Tên A - Z", "Tên Z - A", "Thứ tự gốc" };
 
     string monsterQuery = "";
     MonsterSort monsterSort = MonsterSort.LevelHigh;   // until the player picks another
     bool sortMenuOpen;
 
     // Search box (filters on Enter or when it loses focus) and a sort button that drops down the
-    // list of orders; the list is only re-sorted when the player picks one.
-    // x, y: top-left in the parent's pixels; width: both together.
+    // list of orders; the list is only re-sorted when the player picks one. Both are the stone plates of
+    // the codex tabs, 49 high like them; a plate gets the gold rim while its choice is in effect (a query
+    // typed, the menu open). x, y: top-left in the parent's pixels; width: both together.
     void SearchBar(Transform parent, float x, float y, float width)
     {
-        // Stone plates from the mockup (Resources/Castle/search_box 864x253, sort_box 494x248): the ends
-        // with the corners and chains keep their shape, the plain middle stretches to the width.
-        const float H = 60f, SortW = 260f, Gap = 10f;
-        var box = UiKit.NewImage("Search", parent, Color.white);
-        box.sprite = HallSprite("search_box", 300, 0, 300, 0);
-        box.type = Image.Type.Sliced;
-        box.pixelsPerUnitMultiplier = 253f / H;
-        UiKit.Place(box.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(x, -y), new Vector2(width - SortW - Gap, H));
-        // the text sits in the dark field, right of the painted magnifier
-        var text = UiKit.NewText("Text", box.rectTransform, 16, TextAnchor.MiddleLeft, Color.white);
-        Inset(text.rectTransform, 42f, 18f);
+        const float H = 49f, SortW = 250f, Gap = 12f, Row = 44f;
+        float searchW = width - SortW - Gap;
+        var box = Plate(parent, monsterQuery.Length > 0, x, y, searchW, H);
+        var icon = UiKit.NewImage("Icon", box.transform, Color.white);
+        icon.sprite = MonsterCard.Art("icon_search");
+        icon.raycastTarget = false;
+        UiKit.Place(icon.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(14f, -10f), new Vector2(29f, 29f));
+        var text = MonsterCard.Label(box.transform, "", 24, Color.white, TextAnchor.MiddleLeft, 52f, 0f, searchW - 100f, H);
         text.supportRichText = false;
-        var hint = UiKit.NewText("Hint", box.rectTransform, 16, TextAnchor.MiddleLeft, new Color32(170, 178, 186, 255));
-        Inset(hint.rectTransform, 42f, 18f);
-        hint.text = "Tìm theo tên... (Enter)";
+        var hint = MonsterCard.Label(box.transform, "Tìm theo tên...", 24, new Color32(150, 178, 176, 255), TextAnchor.MiddleLeft,
+            52f, 0f, searchW - 100f, H);
         var input = box.gameObject.AddComponent<InputField>();
         input.targetGraphic = box;
+        input.colors = UiKit.Tint(1.1f);
         input.textComponent = text;
         input.placeholder = hint;
         input.lineType = InputField.LineType.SingleLine;
         input.characterLimit = 30;
+        input.caretWidth = 2;
+        input.customCaretColor = true;
+        input.caretColor = UiKit.Gold;
+        input.selectionColor = new Color32(255, 214, 64, 90);
         input.text = monsterQuery;
-        input.onEndEdit.AddListener(v =>
+        input.onEndEdit.AddListener(v => SetQuery(v.Trim()));
+        if (monsterQuery.Length > 0)
         {
-            v = v.Trim();
-            if (v == monsterQuery) return;
-            monsterQuery = v;
-            arenaScroll = codexScroll = rosterScroll = 1f;   // back to the top of the new list
-            Refresh();
-        });
+            // clears the query: a hit area as tall as the plate, so it is easy to click
+            var clear = UiKit.HitArea(box.transform, searchW - 48f, 0f, 48f, H, () => SetQuery(""));
+            MonsterCard.Label(clear.transform, "X", 24, UiKit.Gold, TextAnchor.MiddleCenter, 0f, 0f, 48f, H).raycastTarget = false;
+        }
 
         float sx = x + width - SortW;
-        var sort = UiKit.NewImage("Sort", parent, Color.white);
-        sort.sprite = HallSprite("sort_box", 140, 0, 210, 0);
-        sort.type = Image.Type.Sliced;
-        sort.pixelsPerUnitMultiplier = 248f / H;
-        UiKit.Place(sort.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(sx, -y), new Vector2(SortW, H));
-        UiKit.MakeButton(sort, sort, UiKit.Tint(), () => { sortMenuOpen = !sortMenuOpen; Refresh(); });
-        var label = UiKit.NewText("Label", sort.rectTransform, 16, TextAnchor.MiddleCenter, new Color32(255, 196, 110, 255));
-        Inset(label.rectTransform, 20f, 22f);
-        label.text = "XẾP: " + SortNames[(int)monsterSort];
+        var sort = Plate(parent, sortMenuOpen, sx, y, SortW, H);
+        UiKit.MakeButton(sort, sort, Warm(), () => { sortMenuOpen = !sortMenuOpen; Refresh(); });
+        var label = MonsterCard.Label(sort.transform, SortNames[(int)monsterSort], 24, Color.white, TextAnchor.MiddleLeft, 18f, 0f, SortW - 56f, H);
+        UiKit.FitSharp(label, 24);
+        var arrow = UiKit.NewImage("Arrow", sort.transform, Color.white);
+        arrow.sprite = MonsterCard.Art(sortMenuOpen ? "codex_arrow_up" : "codex_arrow_down");
+        arrow.raycastTarget = false;
+        UiKit.Place(arrow.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(SortW - 44f, -14f), new Vector2(26f, 22f));
         if (!sortMenuOpen) return;
 
         // The open list: its own canvas so it draws over the cards built after it; a click anywhere
-        // else closes it without changing the order.
+        // else closes it without changing the order. The chosen order is gold with a gem beside it.
         var menu = UiKit.NewRect("SortMenu", parent);
         UiKit.Stretch(menu, 0f);
         var canvas = menu.gameObject.AddComponent<Canvas>();
@@ -76,18 +76,60 @@ public partial class LobbyView
         var blocker = UiKit.NewImage("Outside", menu, new Color(0f, 0f, 0f, 0f));
         UiKit.Place(blocker.rectTransform, UiKit.Center, UiKit.Center, Vector2.zero, new Vector2(8000f, 8000f));
         UiKit.MakeButton(blocker, blocker, UiKit.Tint(), () => { sortMenuOpen = false; Refresh(); }, clickSound: false);
+        const float Pad = 14f;
+        var panel = UiKit.NewImage("Panel", menu, Color.white);
+        panel.sprite = MonsterCard.Art("panel", 40, 40, 40, 40);
+        panel.type = Image.Type.Sliced;
+        panel.pixelsPerUnitMultiplier = 1.6f;   // slimmer corners: the list is small
+        UiKit.Place(panel.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(sx, -(y + H + 6f)), new Vector2(SortW, SortNames.Length * Row + Pad * 2f));
         for (int i = 0; i < SortNames.Length; i++)
         {
             var pick = (MonsterSort)i;
-            var option = TextButton(menu, (pick == monsterSort ? "> " : "") + SortNames[i], 16, () =>
+            bool chosen = pick == monsterSort;
+            var row = UiKit.NewImage("Option", panel.transform, Color.white);
+            UiKit.Place(row.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(10f, -(Pad + i * Row)), new Vector2(SortW - 20f, Row));
+            UiKit.MakeButton(row, row, UiKit.Colors(new Color(1f, 1f, 1f, chosen ? 0.06f : 0f), new Color32(64, 224, 230, 40), new Color32(64, 224, 230, 70)), () =>
             {
                 sortMenuOpen = false;
                 monsterSort = pick;
                 arenaScroll = codexScroll = rosterScroll = 1f;
                 Refresh();
             });
-            UiKit.Place(option.Root, UiKit.TopLeft, UiKit.TopLeft, new Vector2(sx, -(y + H + 4f + i * 46f)), new Vector2(SortW, 44f));
+            if (chosen)
+            {
+                var gem = UiKit.NewImage("Gem", row.transform, Color.white);
+                gem.sprite = MonsterCard.Art("codex_gem");
+                gem.preserveAspect = true;
+                gem.raycastTarget = false;
+                UiKit.Place(gem.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(8f, -9f), new Vector2(16f, 26f));
+            }
+            MonsterCard.Label(row.transform, SortNames[i], 24, chosen ? UiKit.Gold : new Color32(214, 226, 226, 255), TextAnchor.MiddleLeft,
+                34f, 0f, SortW - 54f, Row).raycastTarget = false;
+            if (i > 0)
+            {
+                var line = UiKit.NewImage("Line", row.transform, new Color32(120, 150, 150, 50));
+                line.raycastTarget = false;
+                UiKit.Place(line.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(8f, 0f), new Vector2(SortW - 36f, 1f));
+            }
         }
+    }
+
+    // A codex tab plate as a box: gold rim when `on`.
+    static Image Plate(Transform parent, bool on, float x, float y, float w, float h)
+    {
+        var image = UiKit.NewImage("Plate", parent, Color.white);
+        image.sprite = MonsterCard.Art(on ? "codex_tab_on" : "codex_tab_off", 16, 12, 16, 12);
+        image.type = Image.Type.Sliced;
+        UiKit.Place(image.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(x, -y), new Vector2(w, h));
+        return image;
+    }
+
+    void SetQuery(string v)
+    {
+        if (v == monsterQuery) return;
+        monsterQuery = v;
+        arenaScroll = codexScroll = rosterScroll = 1f;   // back to the top of the new list
+        Refresh();
     }
 
     // Fills the parent minus 'left' on the left and 'right' on the right (full height).

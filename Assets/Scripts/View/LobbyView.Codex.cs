@@ -58,7 +58,7 @@ public partial class LobbyView
             CodexButton(w, t.name, on ? "codex_tab_on" : "codex_tab_off", 50f + i * 181f, 94f, i == 0 ? 172f : 170f, 49f,
                 () => { codexFilter = t.filter; codexScroll = 1f; Refresh(); });
         }
-        SearchBar(w, 590f, 88f, 580f);
+        SearchBar(w, 590f, 94f, 580f);
 
         var well = UiKit.NewImage("Well", w, new Color32(13, 21, 23, 220));
         UiKit.Place(well.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(36f, -152f), new Vector2(1260f, 586f));

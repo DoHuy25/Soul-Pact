@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 38d8648df5329d5409ad4385658cc92d
+guid: 522171e4163fef7498df93fd5552feee
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2623872425098224632
-    second: search_box_0
+      213: -6114279015042397613
+    second: card_icon_search_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -51,7 +51,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 200
+  spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -102,13 +102,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: search_box_0
+      name: card_icon_search_0
       rect:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 864
-        height: 253
+        width: 125
+        height: 126
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -117,8 +117,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 80cd3166ee1269bd0800000000000000
-      internalID: -2623872425098224632
+      spriteID: 35ac5c271a7b52ba0800000000000000
+      internalID: -6114279015042397613
       vertices: []
       indices: 
       edges: []

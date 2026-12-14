@@ -73,7 +73,7 @@ public partial class LobbyView
         var listed = Arrange(run.Roster);
         MonsterCard.Label(root, listed.Count == run.Roster.Count ? $"({run.Roster.Count})" : $"({listed.Count}/{run.Roster.Count})",
             32, UiKit.Gold, TextAnchor.MiddleLeft, 262f, 528f, 160f, 44f);
-        SearchBar(root, 430f, 522f, 500f);
+        SearchBar(root, 430f, 528f, 500f);
 
         if (listed.Count == 0)
         {
