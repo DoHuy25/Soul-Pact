@@ -14,7 +14,7 @@ public class BattleView : MonoBehaviour
     public UnitSpriteAnimator[] playerUnits = new UnitSpriteAnimator[3];
     public UnitSpriteAnimator[] enemyUnits = new UnitSpriteAnimator[3];
     public SpriteRenderer background;
-    public Sprite[] backgrounds = new Sprite[0];   // one is picked at random each battle
+    public Sprite[] backgrounds = new Sprite[0];   // one is picked at random each battle (when no map)
 
     Battle battle;
     TurnManager turn;                // the turn loop's state machine for this battle
@@ -35,6 +35,7 @@ public class BattleView : MonoBehaviour
     DungeonRun dungeon;                                  // set when this is a dungeon fight
     readonly List<Monster> partyMonsters = new List<Monster>();   // one per dungeon party member, null if fainted
     bool finished;
+    BattleMap map;                                       // the built scenery, null when the picture is used
 
     void Start()
     {
@@ -54,13 +55,14 @@ public class BattleView : MonoBehaviour
         }
         GameSession.Mode = GameSession.BattleMode.Arena;
         turn = new TurnManager(battle);
+        UseScenery(dungeon != null);
 
         foreach (var kv in views)
         {
             var idle = kv.Value.clips.Find(c => c.name == "idle");
             portraits[kv.Key] = UnitArt.Portrait(idle != null && idle.frames.Length > 0 ? idle.frames[0] : null);
         }
-        PlaceTeams(dungeon != null);
+        PlaceTeams();
         var shadow = ShadowSprite();
         foreach (var unit in views.Values) AddShadow(unit, shadow);
 
@@ -222,7 +224,6 @@ public class BattleView : MonoBehaviour
     void SetupFromDungeon(DungeonRun d)
     {
         dungeon = d;
-        UseDungeonBackground();
         var bonus = d.TeamBonus();
 
         var players = new List<Monster>();
@@ -265,31 +266,61 @@ public class BattleView : MonoBehaviour
         return monster;
     }
 
-    // Where the monsters stand, as the feet in 1920x1080 screen pixels: two in front (towards the
-    // middle) one above the other, one behind, halfway between them. The feet stay on the floor of the
-    // picture (arena sand y 690-905, dungeon grass y 650-870), never on the walls behind it.
+    // The fight's scenery: a built map from Resources/BattleMaps/<Arena|Dungeon> when there is one
+    // (the picture is then hidden), else the old picture.
+    void UseScenery(bool inDungeon)
+    {
+        var cam = Camera.main;
+        if (cam != null) map = BattleMap.Spawn(inDungeon ? "Dungeon" : "Arena", cam.transform.position);
+        if (map != null) { if (background != null) background.gameObject.SetActive(false); }
+        else if (inDungeon) UseDungeonBackground();
+    }
+
+    // Where the monsters stand without a map, as the feet in 1920x1080 screen pixels: two in front
+    // (towards the middle) one above the other, one behind, halfway between them. The feet stay on the
+    // floor of the picture (arena sand y 690-905, dungeon grass y 650-870), never on the walls behind it.
     static readonly Vector2[] PlayerFeet = { new Vector2(640f, 0f), new Vector2(640f, 1f), new Vector2(380f, 0.5f) };
     const float ArenaTop = 705f, ArenaBottom = 895f, DungeonTop = 680f, DungeonBottom = 860f;
 
-    void PlaceTeams(bool inDungeon)
+    void PlaceTeams()
     {
         var cam = Camera.main;
         if (cam == null) return;
-        float top = inDungeon ? DungeonTop : ArenaTop, bottom = inDungeon ? DungeonBottom : ArenaBottom;
+        var player = new Vector3[PlayerFeet.Length];
+        var enemy = new Vector3[PlayerFeet.Length];
         for (int i = 0; i < PlayerFeet.Length; i++)
         {
+            if (map != null && i < map.playerSlots.Length && i < map.enemySlots.Length
+                && map.playerSlots[i] != null && map.enemySlots[i] != null)
+            {
+                player[i] = map.playerSlots[i].position;
+                enemy[i] = map.enemySlots[i].position;
+                continue;
+            }
+            bool inDungeon = dungeon != null;
+            float top = inDungeon ? DungeonTop : ArenaTop, bottom = inDungeon ? DungeonBottom : ArenaBottom;
             float y = Mathf.Lerp(top, bottom, PlayerFeet[i].y);
-            Place(playerUnits[i], PlayerFeet[i].x, y, top, bottom);
-            Place(enemyUnits[i], 1920f - PlayerFeet[i].x, y, top, bottom);   // mirrored
+            player[i] = ScreenPoint(PlayerFeet[i].x, y);
+            enemy[i] = ScreenPoint(1920f - PlayerFeet[i].x, y);   // mirrored
+        }
+        // a little bigger the nearer (lower) it stands, from the farthest slot to the nearest
+        float far = Mathf.Max(player.Max(p => p.y), enemy.Max(p => p.y));
+        float near = Mathf.Min(player.Min(p => p.y), enemy.Min(p => p.y));
+        for (int i = 0; i < PlayerFeet.Length; i++)
+        {
+            Place(playerUnits[i], player[i]);
+            Place(enemyUnits[i], enemy[i]);
         }
 
-        void Place(UnitSpriteAnimator unit, float x, float y, float yTop, float yBottom)
+        Vector3 ScreenPoint(float x, float y) =>
+            cam.ViewportToWorldPoint(new Vector3(x / 1920f, 1f - y / 1080f, -cam.transform.position.z));
+
+        void Place(UnitSpriteAnimator unit, Vector3 feet)
         {
             if (unit == null) return;
-            var feet = cam.ViewportToWorldPoint(new Vector3(x / 1920f, 1f - y / 1080f, -cam.transform.position.z));
             unit.transform.position = new Vector3(feet.x, feet.y, unit.transform.position.z);
-            // a little bigger the nearer it stands (3.4x far .. 3.7x near; the scene used 3x)
-            float s = Mathf.Lerp(3.4f, 3.7f, Mathf.InverseLerp(yTop, yBottom, y));
+            // 3.4x far .. 3.7x near (the scene used 3x)
+            float s = Mathf.Lerp(3.4f, 3.7f, Mathf.InverseLerp(far, near, feet.y));
             // round so one art pixel covers a whole number of screen pixels: no uneven, smeared pixels
             var sprite = unit.GetComponent<SpriteRenderer>().sprite;
             if (sprite != null)
@@ -299,12 +330,13 @@ public class BattleView : MonoBehaviour
             }
             var old = unit.transform.localScale;
             unit.transform.localScale = new Vector3(Mathf.Sign(old.x) * s, s, old.z);
-            // nearer (lower) units are drawn over farther ones
-            unit.GetComponent<SpriteRenderer>().sortingOrder = Mathf.RoundToInt(y / 10f);
+            // nearer (lower) units are drawn over farther ones: the order is the feet's 1080p screen y / 10,
+            // which is also how map props are sorted
+            float screenY = (1f - cam.WorldToViewportPoint(feet).y) * 1080f;
+            unit.GetComponent<SpriteRenderer>().sortingOrder = Mathf.RoundToInt(screenY / 10f);
         }
     }
 
-    // Hard-edged pixel ellipse, 48x12 px at the same pixel size as the characters.
     static Sprite ShadowSprite()
     {
         const int w = 48, h = 12;

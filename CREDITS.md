@@ -8,6 +8,16 @@
   Modified: Vietnamese letters (tone marks, ă â ê ô ơ ư đ) were added by composing pixel diacritics onto
   the original letters with `Tools/font/build_vn.py`. The result is `Assets/Resources/Fonts/PixelPurl-VN.ttf`.
 
+## Battle maps
+
+- **Tiny Swords (Free Pack)** by Pixel Frog — https://pixelfrog-assets.itch.io/tiny-swords
+  Terrain tiles, trees, bushes, rocks, clouds, buildings and the sheep in `Assets/Sprites/TinySwords`
+  (copied from the pack as PNGs; `.aseprite` sources, UI and units left out). Used to build the arena
+  map in `Assets/Resources/BattleMaps` (`Tools > Battle Maps`).
+- **EPIC RPG World Pack – Ancient Ruins (Free Demo)** — the dungeon map. Terrain and wall tilesets, props
+  atlas, altar and particles in `Assets/Sprites/AncientRuins` (renamed from the pack's files). The dark-grass
+  shading of the dungeon map is copied from the pack's example Tiled map.
+
 ## Music
 
 Background music in `Assets/Resources/Music` (the list is also kept next to the files in `CREDITS.txt`).
