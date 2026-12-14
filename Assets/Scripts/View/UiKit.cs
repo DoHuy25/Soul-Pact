@@ -119,7 +119,7 @@ public static class UiKit
 
     // Resizes a pixel-art image placed in a box (point anchors) to the largest whole-number scale on screen that
     // fits (rounding up when it overflows by at most 20%), centred in the box: every art pixel the same size.
-    public static void FitWhole(Image image)
+    public static void FitWhole(Image image, float minScale = 0f)
     {
         if (image.sprite == null) return;
         var rt = image.rectTransform;
@@ -128,8 +128,11 @@ public static class UiKit
         float k = canvas != null ? rt.lossyScale.y / canvas.rootCanvas.transform.lossyScale.y : 1f;
         float fit = Mathf.Min(box.x / art.x, box.y / art.y) * k;
         if (fit >= 1f) fit = Mathf.Round(fit) <= fit * 1.2f ? Mathf.Round(fit) : Mathf.Floor(fit);
+        fit = Mathf.Max(fit, minScale);   // bigger than the box: the caller masks it; the top (the head) stays in
         image.preserveAspect = false;
         var centre = rt.anchoredPosition + (new Vector2(0.5f, 0.5f) - rt.pivot) * box;
+        float over = art.y * (fit / k) - box.y;
+        if (over > 0f) centre.y -= over / 2f;
         rt.sizeDelta = art * (fit / k);
         rt.anchoredPosition = centre - (new Vector2(0.5f, 0.5f) - rt.pivot) * rt.sizeDelta;
     }

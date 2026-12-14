@@ -52,12 +52,14 @@ public static class UnitArt
     {
         if (frame == null) return null;
         if (portraits.TryGetValue(frame, out var cached) && cached != null) return cached;
-        // A square around the body. Some frames are wider than tall (e.g. 110 x 80), so the square
-        // is kept inside the frame - a crop outside it makes Sprite.Create throw.
+        // A square around the painted body (callers pass an idle clip's first frame, so Body gives the
+        // whole clip's body), kept inside the frame - a crop outside it makes Sprite.Create throw.
         Rect r = frame.rect;
-        float size = Mathf.Min(r.width * 0.75f, r.height);
-        float lift = Mathf.Min(r.height * 0.12f, r.height - size);
-        var crop = new Rect(r.x + (r.width - size) / 2f, r.y + lift, size, size);
+        Rect body = Body(new[] { frame });
+        float size = Mathf.Min(Mathf.Max(body.width, body.height) + 4f, Mathf.Min(r.width, r.height));
+        float x = Mathf.Clamp(body.center.x - size / 2f, 0f, r.width - size);
+        float y = Mathf.Clamp(body.center.y - size / 2f, 0f, r.height - size);
+        var crop = new Rect(r.x + Mathf.Round(x), r.y + Mathf.Round(y), Mathf.Round(size), Mathf.Round(size));
         var sprite = Sprite.Create(frame.texture, crop, new Vector2(0.5f, 0.5f), frame.pixelsPerUnit, 0, SpriteMeshType.FullRect);
         portraits[frame] = sprite;
         return sprite;

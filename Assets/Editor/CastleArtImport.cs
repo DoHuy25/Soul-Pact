@@ -30,14 +30,8 @@ class CastleArtImport : AssetPostprocessor
         };
     }
 
-    // Smooth (painted, not pixel) art is bilinear: pictures upscaled with Tools/upscale (PPU 200), and the dungeon
-    // map icons and glow, which pulse and shrink to non-whole sizes.
-    static FilterMode Filter(TextureImporter importer)
-    {
-        string file = System.IO.Path.GetFileName(importer.assetPath);
-        bool smooth = importer.spritePixelsPerUnit > 100f || file.StartsWith("dungeon_i_") || file == "dungeon_glow.png";
-        return smooth ? FilterMode.Bilinear : FilterMode.Point;
-    }
+    // Pictures upscaled with Tools/upscale import at PPU 200 (2x pixels): they are smooth art, so bilinear.
+    static FilterMode Filter(TextureImporter importer) => importer.spritePixelsPerUnit > 100f ? FilterMode.Bilinear : FilterMode.Point;
 
     void OnPreprocessTexture()
     {

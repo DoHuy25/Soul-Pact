@@ -481,9 +481,14 @@ public class DungeonView : MonoBehaviour
             var data = GameSession.Db.Find(owned.Id);
             float top = 47f + i * 216.3f;
 
-            var face = OnStage("Face", data != null ? UnitArt.Portrait(data.IdleFrame) : null,
-                member.Fainted ? new Color(0.4f, 0.4f, 0.4f) : Color.white, 106f, top + 22f, 123f, 110f);
-            UiKit.FitWhole(face);
+            // the portrait at 2x at least, so small monsters read; the box clips what overflows
+            var faceBox = OnStage("FaceBox", null, Color.clear, 106f, top + 22f, 123f, 110f);
+            faceBox.gameObject.AddComponent<RectMask2D>();
+            var face = UiKit.NewImage("Face", faceBox.transform, member.Fainted ? new Color(0.4f, 0.4f, 0.4f) : Color.white);
+            face.sprite = data != null ? UnitArt.Portrait(data.IdleFrame) : null;
+            face.raycastTarget = false;
+            UiKit.Place(face.rectTransform, UiKit.TopLeft, UiKit.TopLeft, Vector2.zero, new Vector2(123f, 110f));
+            UiKit.FitWhole(face, 2f);
             if (face.sprite == null) face.color = Color.clear;
             StageText(stage, "Lv" + owned.Level, 16, new Color32(240, 226, 170, 255), 104f, top + 18f, 80f, 22f, TextAnchor.MiddleLeft);
             if (member.Fainted) StageText(stage, "NGẤT", 32, new Color32(230, 80, 70, 255), 98f, top + 60f, 140f, 40f);
