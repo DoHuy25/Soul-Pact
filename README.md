@@ -54,6 +54,7 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | **AI đối thủ** | Ba chiến lược: Ngẫu hứng, Hung hăng, Chiến thuật |
 | **Lưu trữ** | 3 ô lưu độc lập, lưu tự động sau mọi thay đổi, phát hiện và cách ly file hỏng |
 | **Tra cứu** | Tháp tàng thư (bách khoa 286 loài, tìm theo tên, sắp xếp), Tháp vinh danh (thành tích) |
+| **Bản đồ trận đấu** | 4 bản đồ dựng bằng Tilemap (2 đấu trường, 2 hầm ngục), chọn ngẫu nhiên mỗi trận; chỗ đứng của quái đặt trực tiếp trên bản đồ |
 | **Tuỳ chỉnh** | Âm lượng nhạc và hiệu ứng, chọn nhạc nền và nhạc chiến đấu |
 
 ## Cơ chế chiến đấu
@@ -204,6 +205,7 @@ Mã nguồn được viết cho mục đích học tập trong khuôn khổ họ
 | Tài nguyên | Nguồn |
 |---|---|
 | Font **PixelPurl** | Igor Ovsyannykov (HipFonts), bản miễn phí dùng cho mục đích cá nhân; dự án bổ sung dấu tiếng Việt thành `PixelPurl-VN.ttf` |
+| Ô và đồ vật của bản đồ trận đấu | *Pixel Art Top Down – Basic* (Cainos), *EPIC RPG World – Ancient Ruins (Free Demo)* (RafaelMatos), *Free Pixel Art Spell Effects*; chi tiết trong [CREDITS.md](CREDITS.md#battle-maps) |
 | Nhạc nền | 16 bản nhạc của các tác giả Kaazoom, Guilherme Bernardes, Andorios, Nick Panek, RubyZephyr, Vespidaze, Toby Lane, Alex Morgan…; danh sách đầy đủ trong [CREDITS.md](CREDITS.md#music) |
 | Hiệu ứng âm thanh, nhạc chiptune | Tạo riêng cho trò chơi bằng thủ tục sinh âm, không dùng mẫu âm thanh của bên thứ ba |
 | Hình ảnh quái vật và giao diện | Thuộc về các tác giả tương ứng, chỉ dùng trong dự án với mục đích học tập, phi thương mại |

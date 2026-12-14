@@ -23,6 +23,7 @@ Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò c
   - thanh năng lượng 5 ô dưới thanh máu;
   - biểu tượng trạng thái có ô gợi ý khi di chuột;
   - chữ bật lên "KHẮC!", "KHÁNG".
+- **Bản đồ trận đấu dựng bằng Tilemap.** 4 bản đồ (Đấu trường Colosseum, Đấu trường Tàn tích, Hầm mộ, Thánh địa) thay cho ảnh nền, chọn ngẫu nhiên mỗi trận; chỗ đứng của 6 quái là các điểm đặt trên bản đồ. Công cụ `Tools > Battle Maps` dựng lại bản đồ mặc định. Ảnh nền cũ chỉ còn dùng khi thiếu bản đồ.
 - **Tìm kiếm và sắp xếp** trong mọi danh sách quái: tìm theo tên, không phân biệt dấu; sắp xếp bằng danh sách thả xuống, mặc định theo cấp từ cao xuống thấp. Mỗi hàng tối đa 4 quái.
 - Giao diện mới cho thông báo thắng, thua, kết quả trận và hộp thoại đầu hàng.
 - Bộ sinh số ngẫu nhiên tiêm được (`IRandom`) cho phép kiểm thử mọi lần tung xúc xắc.
