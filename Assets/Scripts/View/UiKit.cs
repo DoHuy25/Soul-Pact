@@ -280,14 +280,14 @@ public static class UiKit
     }
     static readonly System.Collections.Generic.Dictionary<string, Sprite> madeSprites = new System.Collections.Generic.Dictionary<string, Sprite>();
 
-    // The gold coin icon (Resources/Castle/gold, 42 x 39 px) at a whole-number scale, its top-left
+    // The gold coin icon (Resources/Castle/gold: 22 x 20 pixel art drawn at 2x, 44 x 40) at a whole-number scale, its top-left
     // corner at 'position' from the parent's top-left.
     public static Image Coin(Transform parent, Vector2 position, int scale = 1)
     {
         var image = NewImage("Coin", parent, Color.white);
         image.sprite = CastleArt("gold");
         image.raycastTarget = false;
-        Place(image.rectTransform, TopLeft, TopLeft, position, new Vector2(42f, 39f) * scale);
+        Place(image.rectTransform, TopLeft, TopLeft, position, new Vector2(44f, 40f) * scale);
         return image;
     }
 

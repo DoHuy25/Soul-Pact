@@ -790,7 +790,7 @@ public class DungeonView : MonoBehaviour
         var coin = UiKit.NewImage("Coin", w, Color.white);
         coin.sprite = Art("gold");
         coin.raycastTarget = false;
-        UiKit.Place(coin.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(572f, -433f), new Vector2(126f, 117f));
+        UiKit.Place(coin.rectTransform, UiKit.TopLeft, UiKit.TopLeft, new Vector2(572f, -433f), new Vector2(132f, 120f));
         var gold = StageText(w, $"+{endGold} vàng   <color=#BEC4C4>(đang có {GameSession.Run.Gold} vàng)</color>", 32, Cream, 712f, 470f, 900f, 44f,
             TextAnchor.MiddleLeft);
         gold.supportRichText = true;

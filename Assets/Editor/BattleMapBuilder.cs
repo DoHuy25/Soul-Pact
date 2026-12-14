@@ -1,6 +1,7 @@
-// Tools > Battle Maps > Build Default Maps: builds the two battle maps as prefabs in
+// Tools > Battle Maps > Build Default Maps: builds the battle maps as prefabs in
 //   Resources/BattleMaps/<Arena|Dungeon> from the Top Down pack (Assets/Sprites/TopDown: stone walls, arches,
-//   floor tiles and props) and the flame effect (TopDown/Fx). A rebuild overwrites hand edits to those
+//   floor tiles, plants and props), the Ancient Ruins pack (Assets/Sprites/Ruins: grass, flagstones, the
+//   terrace wall, ruins, trees and the fountain) and the flame effect (TopDown/Fx). A rebuild overwrites hand edits to those
 //   prefabs; to keep a hand-made map, duplicate the prefab under another name in the same folder (every
 //   prefab there is used).
 //
@@ -62,19 +63,83 @@ public static class BattleMapBuilder
         { "rock_b",      ("Props", new RectInt(130, 484, 27, 22), Feet) },
         { "rock_c",      ("Props", new RectInt(231, 489, 18, 16), Feet) },
         { "pebble",      ("Props", new RectInt(10, 492, 11, 10), Feet) },
+
+        // Top Down plants and their shadows
+        { "tree_a",      ("Plant", new RectInt(24, 14, 113, 139), Feet) },
+        { "tree_b",      ("Plant", new RectInt(161, 17, 97, 136), Feet) },
+        { "tree_c",      ("Plant", new RectInt(295, 31, 79, 120), Feet) },
+        { "bush_3",      ("Plant", new RectInt(156, 190, 38, 32), Feet) },
+        { "bush_4",      ("Plant", new RectInt(216, 185, 47, 42), Feet) },
+        { "bush_5",      ("Plant", new RectInt(282, 186, 39, 45), Feet) },
+        { "bush_6",      ("Plant", new RectInt(346, 190, 40, 35), Feet) },
+        { "tuft_1",      ("Plant", new RectInt(8, 394, 17, 9), Feet) },
+        { "tuft_2",      ("Plant", new RectInt(41, 394, 16, 10), Feet) },
+        { "tuft_3",      ("Plant", new RectInt(73, 394, 15, 10), Feet) },
+        { "tuft_4",      ("Plant", new RectInt(102, 394, 15, 11), Feet) },
+        { "tuft_5",      ("Plant", new RectInt(43, 427, 13, 9), Feet) },
+        { "tuft_6",      ("Plant", new RectInt(71, 459, 14, 10), Feet) },
+
+        // Ancient Ruins: the terrace wall (repeats sideways), the stairs, ruins and trees
+        { "terrace",     ("Ruins/Wall", new RectInt(64, 128, 32, 64), TopLeft) },
+        { "stairs",      ("Ruins/Terrain", new RectInt(352, 143, 96, 65), Feet) },
+        { "tree_gold",   ("Ruins/Props", new RectInt(10, 2, 101, 182), Feet) },
+        { "tree_brown",  ("Ruins/Props", new RectInt(138, 2, 101, 182), Feet) },
+        { "bush_tall",   ("Ruins/Props", new RectInt(256, 0, 32, 64), Feet) },
+        { "bush_gold",   ("Ruins/Props", new RectInt(265, 65, 50, 30), Feet) },
+        { "fern_a",      ("Ruins/Props", new RectInt(324, 70, 18, 22), Feet) },
+        { "fern_b",      ("Ruins/Props", new RectInt(356, 67, 27, 29), Feet) },
+        { "pedestal_big",   ("Ruins/Props", new RectInt(263, 114, 53, 76), Feet) },
+        { "pedestal_small", ("Ruins/Props", new RectInt(327, 129, 51, 60), Feet) },
+        { "tower",       ("Ruins/Props", new RectInt(359, 194, 144, 189), Feet) },
+        { "pillar_ruin", ("Ruins/Props", new RectInt(205, 209, 36, 71), Feet) },
+        { "blockwall",   ("Ruins/Props", new RectInt(259, 235, 90, 48), Feet) },
+        { "slab",        ("Ruins/Props", new RectInt(141, 200, 41, 21), Feet) },
+        { "stone_a",     ("Ruins/Props", new RectInt(42, 199, 17, 10), Feet) },
+        { "stone_b",     ("Ruins/Props", new RectInt(71, 232, 18, 12), Feet) },
+        { "stone_c",     ("Ruins/Props", new RectInt(104, 234, 13, 8), Feet) },
     };
 
+    // Ancient Ruins ground tiles (32 x 32, rects from the sheet's top-left): 15 grasses, 10 flagstones, and the
+    // 5 x 5 block of loose pavers whose outer ring is the ragged rim of a paved area.
+    static IEnumerable<(string, RectInt)> GroundTiles()
+    {
+        for (int i = 0; i < 15; i++) yield return ($"grass_{i}", new RectInt(576 + i % 5 * 32, 160 + i / 5 * 32, 32, 32));
+        for (int i = 0; i < 10; i++) yield return ($"flag_{i}", new RectInt(736 + i % 5 * 32, 384 + i / 5 * 32, 32, 32));
+        for (int i = 0; i < 25; i++) yield return ($"paver_{i % 5}_{i / 5}", new RectInt(576 + i % 5 * 32, 256 + i / 5 * 32, 32, 32));
+    }
+
     // ---------- Import ----------
+
+    // "Wall" is TopDown/Wall.png, "Ruins/Wall" is Assets/Sprites/Ruins/Wall.png.
+    static string SheetPath(string sheet) => sheet.Contains('/') ? $"Assets/Sprites/{sheet}.png" : $"{Art}/{sheet}.png";
 
     [MenuItem("Tools/Battle Maps/Import Map Art")]
     public static void ImportArt()
     {
         foreach (var sheet in Pieces.Values.Select(p => p.sheet).Distinct())
         {
-            var path = $"{Art}/{sheet}.png";
-            Slice(path, Pieces.Where(kv => kv.Value.sheet == sheet)
-                .Select(kv => (kv.Key, kv.Value.rect, Pivot(path, kv.Value.rect, kv.Value.pivot))).ToList(), FilterMode.Point);
+            var path = SheetPath(sheet);
+            var cells = Pieces.Where(kv => kv.Value.sheet == sheet)
+                .Select(kv => (kv.Key, kv.Value.rect, Pivot(path, kv.Value.rect, kv.Value.pivot))).ToList();
+            if (sheet == "Ruins/Terrain") cells.AddRange(GroundTiles().Select(t => (t.Item1, t.Item2, Middle)));
+            Slice(path, cells, FilterMode.Point);
         }
+        // tree shadows, lying under the trunk: the shadow sheet matches the plant sheet cell for cell
+        Slice(SheetPath("PlantShadow"), new List<(string, RectInt, Vector2)>
+        {
+            ("shadow_tree_a", new RectInt(48, 100, 86, 52), new Vector2(0.45f, 0.75f)),
+            ("shadow_tree_c", new RectInt(304, 111, 74, 40), new Vector2(0.45f, 0.75f)),
+        }, FilterMode.Point);
+        // the fountain (8 frames of 160 x 128, standing on its lowest row) and the drifting motes (16 of 64 x 64)
+        Slice(SheetPath("Ruins/Shrine"), Enumerable.Range(0, 8).Select(i => ($"Shrine_{i}", new RectInt(i * 160, 0, 160, 128),
+            Pivot(SheetPath("Ruins/Shrine"), new RectInt(0, 0, 160, 128), Feet))).ToList(), FilterMode.Point);
+        Slice(SheetPath("Ruins/Leaves"), new List<(string, RectInt, Vector2)> { ("Leaves", new RectInt(0, 0, 640, 360), TopLeft) }, FilterMode.Point);   // ours: fallen leaves
+        // flowing water (8 frames of one 32 x 32 tile) and the golden chalice with its spirits (8 of 64 x 64)
+        Slice(SheetPath("Ruins/Water"), Enumerable.Range(0, 8).Select(i => ($"Water_{i}", new RectInt(i * 32, 0, 32, 32), TopLeft)).ToList(), FilterMode.Point);
+        Slice(SheetPath("Ruins/Chalice"), Enumerable.Range(0, 8).Select(i => ($"Chalice_{i}", new RectInt(i * 64, 0, 64, 64),
+            Pivot(SheetPath("Ruins/Chalice"), new RectInt(0, 0, 64, 64), Feet))).ToList(), FilterMode.Point);
+        Slice(SheetPath("Ruins/Inlay"), new List<(string, RectInt, Vector2)> { ("Inlay", new RectInt(0, 0, 640, 360), TopLeft) }, FilterMode.Point);   // ours: Tools/arena_inlay.py
+        Slice(SheetPath("Ruins/Motes"), Enumerable.Range(0, 16).Select(i => ($"Motes_{i}", new RectInt(i * 64, 0, 64, 64), TopLeft)).ToList(), FilterMode.Point);
         // flame: 90 frames of 80 x 124 in rows of 12, burning from (40, 94) of the frame
         foreach (var flame in new[] { "FlameSpirit", "FlameInferno" })
         {
@@ -157,22 +222,31 @@ public static class BattleMapBuilder
         return feet;
     }
 
-    static Sprite Piece(string name) =>
-        AssetDatabase.LoadAllAssetsAtPath($"{Art}/{Pieces[name].sheet}.png").OfType<Sprite>().First(s => s.name == name);
+    static Sprite Piece(string name) => Named(Pieces[name].sheet, name);
+
+    static Sprite Named(string sheet, string name) =>
+        AssetDatabase.LoadAllAssetsAtPath(SheetPath(sheet)).OfType<Sprite>().First(s => s.name == name);
+
+    static Sprite[] Sheet(string sheet, string prefix) => AssetDatabase.LoadAllAssetsAtPath(SheetPath(sheet)).OfType<Sprite>()
+        .Where(s => s.name.StartsWith(prefix + "_")).OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
 
     static Sprite Fx(string name) => AssetDatabase.LoadAllAssetsAtPath($"{Art}/Fx/{name}.png").OfType<Sprite>().First();
 
     static Sprite[] Frames(string name) => AssetDatabase.LoadAllAssetsAtPath($"{Art}/Fx/{name}.png").OfType<Sprite>()
         .OrderBy(s => int.Parse(s.name.Substring(s.name.LastIndexOf('_') + 1))).ToArray();
 
-    static Tile FloorTile(string piece)
+    static Tile FloorTile(string piece) => TileOf(piece, Piece(piece));
+
+    static Tile GroundTile(string name) => TileOf(name, Named("Ruins/Terrain", name));
+
+    static Tile TileOf(string name, Sprite sprite)
     {
         Directory.CreateDirectory($"{Art}/Tiles");
         AssetDatabase.Refresh();
-        var path = $"{Art}/Tiles/{piece}.asset";
+        var path = $"{Art}/Tiles/{name}.asset";
         var tile = AssetDatabase.LoadAssetAtPath<Tile>(path);
         if (tile == null) { tile = ScriptableObject.CreateInstance<Tile>(); AssetDatabase.CreateAsset(tile, path); }
-        tile.sprite = Piece(piece);
+        tile.sprite = sprite;
         tile.colliderType = Tile.ColliderType.None;
         tile.flags = TileFlags.None;   // each cell keeps its own shade
         EditorUtility.SetDirty(tile);
@@ -187,8 +261,10 @@ public static class BattleMapBuilder
         ImportArt();
         BuildCrypt();
         BuildColosseum();
+        BuildSanctuary();
+        BuildRuinsArena();
         AssetDatabase.SaveAssets();
-        Debug.Log("[BattleMapBuilder] Built Resources/BattleMaps/Dungeon/Dungeon_Crypt and Arena/Arena_Colosseum.");
+        Debug.Log("[BattleMapBuilder] Built Dungeon/Dungeon_Crypt, Dungeon/Dungeon_Sanctuary, Arena/Arena_Colosseum and Arena/Arena_Ruins.");
     }
 
     // A crypt under the ground: a high brick wall with burial niches, the sarcophagus between two statues,
@@ -294,6 +370,111 @@ public static class BattleMapBuilder
         m.Vignette(0.45f);
         m.Slots(705f, 895f);
         m.Save("Arena");
+    }
+
+    [MenuItem("Tools/Battle Maps/Build Sanctuary Map")]
+    public static void BuildSanctuaryOnly()
+    {
+        ImportArt();
+        BuildSanctuary();
+        AssetDatabase.SaveAssets();
+    }
+
+    [MenuItem("Tools/Battle Maps/Build Ruins Arena Map")]
+    public static void BuildRuinsArenaOnly()
+    {
+        ImportArt();
+        BuildRuinsArena();
+        AssetDatabase.SaveAssets();
+    }
+
+    // An arena in the old ruins in the late sun: two tiers of stone stands at the back with the champions'
+    // golden chalice on a pedestal, a moat of flowing water at their foot crossed by stairs, two braziers; the
+    // fighters stand in a circle inlaid in a flagstone court that the grass and the trees are taking back.
+    static void BuildRuinsArena()
+    {
+        var m = new MapBuild("Arena_Ruins");
+        var grass = Enumerable.Range(0, 15).Select(i => GroundTile($"grass_{i}")).ToArray();
+        var flags = Enumerable.Range(0, 8).Select(i => GroundTile($"flag_{i}")).ToArray();
+        m.Ground("Grass", grass, 0, 0, 20, 12, -1034, new Color(0.86f, 0.92f, 0.84f), 0.03f, 5);
+        m.Strip(Piece("terrace"), 0, -4, 640, 64, -1033, new Color(0.9f, 0.9f, 0.9f));   // the upper tier
+        m.Ground("Tier", flags, 0, 2, 20, 3, -1032, new Color(0.92f, 0.9f, 0.85f), 0.02f, 8);
+        m.TiledLoop("Moat", Sheet("Ruins/Water", "Water"), 0, 140, 640, 32, -1029, Color.white, 8f);
+        m.Box(0, 168, 640, 2, -1028, new Color32(214, 196, 146, 255));   // the moat's stone lip
+        m.Box(0, 170, 640, 2, -1028, new Color32(150, 124, 84, 255));
+        m.Plaza(1, 5, 18, 7, 7, new Color(0.95f, 0.93f, 0.88f), 12f);
+        m.Decal(Named("Ruins/Inlay", "Inlay"), -1024);
+        m.Strip(Piece("terrace"), 0, 76, 640, 64, -1008, Color.white);                     // the lower tier
+        m.Put("stairs", 320, 178, -1007, Color.white);                                     // down over the moat
+
+        m.Shade(320, 142, 1400, 14, 0.45f);   // the wall's shade on the water and on the court
+        m.Shade(320, 176, 640, 20, 0.3f);
+        foreach (var (x, y, w) in new[] { (165, 206, 36), (475, 206, 36), (36, 112, 80), (604, 112, 80), (120, 96, 60), (530, 90, 50),
+                                          (30, 250, 70), (612, 262, 70), (96, 214, 24), (560, 214, 36), (320, 100, 50) })
+            m.Shade(x + 6, y - 2, w, w * 0.3f, 0.45f);
+
+        m.Put("pedestal_big", 320, 100, null, Color.white);
+        m.Loop(Sheet("Ruins/Chalice", "Chalice"), 320, 46, 8f, 31);   // on the pedestal (its order is 30, from its feet)
+        foreach (var (name, x, y, flip) in new[] {
+            ("tree_gold", 36, 112, false), ("tree_brown", 604, 112, true), ("tree_a", 120, 96, false), ("tree_c", 530, 90, true),
+            ("pillar_ruin", 236, 100, false), ("pillar_ruin", 404, 100, true), ("pedestal_small", 182, 100, false), ("pedestal_small", 458, 100, true),
+            ("tree_b", 30, 250, false), ("tree_a", 612, 262, true), ("bush_tall", 96, 214, false), ("bush_gold", 560, 214, false),
+            ("bush_3", 70, 300, false), ("fern_b", 584, 300, false), ("tuft_2", 540, 250, false), ("stone_c", 380, 320, false), ("stone_b", 150, 240, false),
+            // in front of the monsters
+            ("bush_5", 10, 360, false), ("tree_c", 630, 372, true), ("fern_a", 108, 352, false) })
+            m.Put(name, x, y, null, Color.white, flip);
+        foreach (int x in new[] { 168, 472 }) m.Lantern(x, 206, "FlameInferno", new Color(1f, 0.55f, 0.2f), Color.white);
+
+        m.Beam(320, 30, 70, 70, 0f, new Color(1f, 0.85f, 0.4f) * 0.45f);   // the chalice's glow
+        m.Beam(100, 30, 560, 380, 0f, new Color(1f, 0.7f, 0.35f) * 0.15f);
+        m.Motes(Sheet("Ruins/Motes", "Motes"), new Color(1f, 0.9f, 0.7f, 0.8f));
+        m.Vignette(0.4f);
+        m.Slots(705f, 895f);
+        m.Save("Arena");
+    }
+
+    // A sunny sanctuary in old ruins: a grass terrace at the back with the fountain between two pedestals and
+    // autumn trees, its stone wall cut by stairs down to a worn flagstone court where the teams fight; the
+    // ruined tower and a broken wall on the sides, bushes in front. Sunbeams fall slanting from the upper
+    // left, motes drift in the light.
+    static void BuildSanctuary()
+    {
+        var m = new MapBuild("Dungeon_Sanctuary");
+        var grass = Enumerable.Range(0, 15).Select(i => GroundTile($"grass_{i}")).ToArray();
+        m.Ground("Terrace", grass, 0, 0, 20, 5, -1032, new Color(0.84f, 0.9f, 0.84f), 0.025f, 5);
+        m.Ground("Grass", grass, 0, 5, 20, 7, -1031, Color.white, 0.025f, 6);
+        m.Strip(Piece("terrace"), 0, 116, 640, 64, -1008, Color.white);
+        m.Plaza(2, 6, 16, 5, 7, new Color(0.9f, 0.89f, 0.85f));
+        m.Decal(Named("Ruins/Leaves", "Leaves"), -1022);
+        m.Put("stairs", 320, 197, -1007, Color.white);
+
+        // shade under everything standing, then the light
+        foreach (var (x, y, w) in new[] { (150, 112, 70), (470, 118, 70), (590, 110, 56), (40, 96, 70), (90, 205, 120), (225, 126, 44),
+                                          (415, 126, 44), (560, 208, 30), (612, 214, 70), (320, 130, 120), (22, 372, 40), (616, 374, 40), (560, 366, 50) })
+            m.Shade(x + 6, y - 2, w, w * 0.32f, 0.45f);
+        m.Put("ring", 320, 268, -1006, new Color(1f, 0.92f, 0.72f));   // the Top Down circle, warmed to the sandstone
+
+        m.Loop(Sheet("Ruins/Shrine", "Shrine"), 320, 128, 6f, null);
+        foreach (var (name, x, y) in new[] {
+            ("tree_a", 150, 112), ("tree_gold", 470, 118), ("tree_c", 590, 110), ("tree_brown", 40, 96),
+            ("pedestal_big", 225, 126), ("pedestal_small", 415, 126), ("bush_tall", 262, 120), ("bush_gold", 385, 126),
+            ("tower", 90, 205), ("pillar_ruin", 560, 208), ("blockwall", 612, 214),
+            ("slab", 250, 214), ("stone_a", 392, 212), ("fern_b", 210, 206), ("fern_a", 448, 210),
+            ("stone_c", 120, 300), ("stone_b", 540, 320), ("stone_a", 280, 330), ("tuft_5", 180, 232), ("tuft_6", 470, 318),
+            ("tuft_1", 380, 236), ("tuft_2", 36, 250), ("tuft_4", 604, 256), ("tuft_5", 22, 300), ("tuft_6", 624, 300),
+            // in front of the monsters
+            ("bush_4", 22, 372), ("bush_6", 58, 366), ("bush_gold", 96, 370), ("bush_5", 616, 374), ("bush_3", 586, 368),
+            ("rock_big", 560, 366), ("tuft_1", 150, 346), ("tuft_3", 500, 348), ("tuft_2", 120, 352) })
+            m.Put(name, x, y, null, Color.white);
+
+        foreach (var (x, w) in new[] { (120, 46), (230, 30), (420, 54), (540, 26) })
+            m.Beam(x, 150, w, 520, 28f, new Color(1f, 0.86f, 0.55f) * 0.16f);
+        m.Beam(80, 40, 520, 380, 0f, new Color(1f, 0.8f, 0.45f) * 0.22f);
+        m.Beam(320, 90, 200, 120, 0f, new Color(0.6f, 1f, 0.95f) * 0.12f);   // the fountain's glint
+        m.Motes(Sheet("Ruins/Motes", "Motes"), new Color(1f, 0.95f, 0.8f, 0.8f));
+        m.Vignette(0.4f);
+        m.Slots(705f, 895f);
+        m.Save("Dungeon");
     }
 
     // An arch standing at (x, y) with the dark inside its opening drawn just behind it.
@@ -402,6 +583,110 @@ public static class BattleMapBuilder
                 float k = 1f + ((float)random.NextDouble() * 2f - 1f) * spread;
                 tm.SetColor(at, new Color(tint.r * k, tint.g * k, tint.b * k));
             }
+        }
+
+        // A tilemap of `tiles` picked at random, `cols` x `rows` cells of 32 art pixels from cell (col, row) of
+        // the screen's top-left; every cell shaded a little differently (`seed` keeps it between rebuilds).
+        public Tilemap Ground(string name, Tile[] tiles, int col, int row, int cols, int rows, int order, Color tint, float spread, int seed)
+        {
+            var tm = NewTilemap(name, order);
+            var random = new System.Random(seed);
+            for (int r = row; r < row + rows; r++)
+            for (int c = col; c < col + cols; c++)
+                Set(tm, c, r, tiles[random.Next(tiles.Length)], tint * (1f + ((float)random.NextDouble() * 2f - 1f) * spread), random);
+            return tm;
+        }
+
+        // A paved court: flagstones inside a rounded outline (a superellipse with a ragged rim), loose pavers
+        // around its edge and here and there inside.
+        public void Plaza(int col, int row, int cols, int rows, int seed, Color tint, float down = 0f)
+        {
+            var tm = NewTilemap("Plaza", -1025, down);
+            var random = new System.Random(seed);
+            var inside = new bool[cols + 2, rows + 2];
+            for (int j = 0; j < rows; j++)
+            for (int i = 0; i < cols; i++)
+            {
+                float u = (i + 0.5f) / cols * 2f - 1f, v = (j + 0.5f) / rows * 2f - 1f;
+                inside[i + 1, j + 1] = Mathf.Pow(Mathf.Abs(u), 3.2f) + Mathf.Pow(Mathf.Abs(v), 3.2f) <= 1f + (float)random.NextDouble() * 0.3f - 0.18f;
+            }
+            var flags = Enumerable.Range(0, 10).Select(i => GroundTile($"flag_{i}")).ToArray();
+            Tile Paver(int a, int b) => GroundTile($"paver_{a}_{b}");
+            int Mid() => 1 + random.Next(3);
+            for (int j = 0; j < rows; j++)
+            for (int i = 0; i < cols; i++)
+            {
+                if (!inside[i + 1, j + 1]) continue;
+                bool l = inside[i, j + 1], r = inside[i + 2, j + 1], u = inside[i + 1, j], d = inside[i + 1, j + 2];
+                Tile tile;
+                if (l && r && u && d)
+                    tile = random.NextDouble() < 0.8 ? flags[random.Next(8)] : flags[random.Next(10)];
+                else
+                    tile = Paver(!l && r ? 0 : !r && l ? 4 : Mid(), !u ? 0 : !d ? 4 : Mid());
+                Set(tm, col + i, row + j, tile, tint, random);
+            }
+        }
+
+        Tilemap NewTilemap(string name, int order, float down = 0f)
+        {
+            var go = new GameObject(name);
+            go.transform.SetParent(root.transform, false);
+            go.transform.localPosition = Local(0f, down);   // cell (c, -1 - r) is column c, row r from the screen's top-left
+            var tm = go.AddComponent<Tilemap>();
+            go.AddComponent<TilemapRenderer>().sortingOrder = order;
+            return tm;
+        }
+
+        static void Set(Tilemap tm, int c, int r, Tile tile, Color tint, System.Random random)
+        {
+            var at = new Vector3Int(c, -1 - r, 0);
+            tm.SetTile(at, tile);
+            tm.SetColor(at, new Color(tint.r, tint.g, tint.b, 1f));
+        }
+
+        // A full-screen picture laid over the ground (fallen leaves).
+        public void Decal(Sprite sprite, int order) => Renderer(sprite.name, sprite, 0f, 0f, order, Color.white);
+
+        // Soft shade on the ground, w x h art pixels around (ax, ay).
+        public void Shade(float ax, float ay, float w, float h, float alpha)
+        {
+            var sprite = Fx("Glow");
+            var sr = Renderer("Shade", sprite, ax, ay, -1020, new Color(0f, 0f, 0f, alpha));
+            sr.transform.localScale = new Vector3(w, h, 1f) * (ArtPixel / ScreenPerUnit / sprite.bounds.size.x);
+        }
+
+        // Light added over the scenery and the monsters: a w x h glow turned `angle` degrees (a sunbeam).
+        public void Beam(float ax, float ay, float w, float h, float angle, Color color)
+        {
+            var sprite = Fx("Glow");
+            var sr = Renderer("Beam", sprite, ax, ay, 200, new Color(color.r, color.g, color.b, 1f));   // the additive shader also multiplies by alpha
+            sr.sharedMaterial = AssetDatabase.LoadAssetAtPath<Material>(GlowPath);
+            sr.transform.localScale = new Vector3(w, h, 1f) * (ArtPixel / ScreenPerUnit / sprite.bounds.size.x);
+            sr.transform.localRotation = Quaternion.Euler(0f, 0f, angle);   // leaning left at the top: the sun is up on the left
+        }
+
+        // A looping animation with its feet at (ax, ay), sorted by its feet unless an order is given.
+        public void Loop(Sprite[] frames, float ax, float ay, float fps, int? order)
+        {
+            var sr = Renderer(frames[0].name, frames[0], ax, ay, order ?? OrderAt(ay), Color.white);
+            var loop = sr.gameObject.AddComponent<SpriteLoop>();
+            loop.frames = frames;
+            loop.fps = fps;
+        }
+
+        // Specks of light drifting over the whole screen: the motes sheet tiled, playing.
+        public void Motes(Sprite[] frames, Color tint) => TiledLoop("Motes", frames, 0f, 0f, 640f, 360f, 210, tint, 8f);
+
+        // An animated tile (water) repeated over a w x h area whose top-left is (ax, ay).
+        public void TiledLoop(string name, Sprite[] frames, float ax, float ay, float w, float h, int order, Color tint, float fps)
+        {
+            var sr = Renderer(name, frames[0], ax, ay, order, tint);
+            sr.drawMode = SpriteDrawMode.Tiled;
+            sr.tileMode = SpriteTileMode.Continuous;
+            sr.size = new Vector2(w, h) * ArtPixel / ScreenPerUnit;
+            var loop = sr.gameObject.AddComponent<SpriteLoop>();
+            loop.frames = frames;
+            loop.fps = fps;
         }
 
         // Darkens the screen's edges over the scenery and the monsters (the HUD stays on top).

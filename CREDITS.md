@@ -13,6 +13,12 @@
 - **Pixel Art Top Down - Basic** by Cainos — https://cainos.itch.io/pixel-art-top-down-basic
   Stone walls, arches, floor tiles and props in `Assets/Sprites/TopDown` (sheets renamed). Both battle
   maps in `Assets/Resources/BattleMaps` are built from it (`Tools > Battle Maps`).
+- **EPIC RPG World Pack - Ancient Ruins (Free Demo)** by RafaelMatos — https://rafaelmatos.itch.io/epic-rpg-world-pack-free-demo-ancient-ruins
+  Grass and flagstone tiles, flowing water, the terrace wall, stairs, ruins, trees, the fountain, the golden chalice and the light motes in
+  `Assets/Sprites/Ruins` (sheets renamed; `Water.png` is one strip of the animated water), used by the
+  `Dungeon_Sanctuary` and `Arena_Ruins` maps. Ours: the fallen leaves (`Ruins/Leaves.png`), the arena's inlaid
+  circle (`Ruins/Inlay.png`, `Tools/arena_inlay.py`) and the gold icon (`Castle/gold.png`, `Tools/coin_icon.py`).
+  The Top Down pack's plants (`TopDown/Plant*.png`) are on these maps too.
 - **Free Pixel Art Spell Effects** — the "spirit flame" (blue and inferno) on the maps' lanterns,
   `Assets/Sprites/TopDown/Fx/Flame*.png` (vfx part, MIT). Sky, light and vignette pictures there are ours.
 
