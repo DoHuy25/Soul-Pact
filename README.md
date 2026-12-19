@@ -70,7 +70,14 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 
 ## Cài đặt và chạy
 
-### Yêu cầu
+### Chơi ngay (Windows, không cần Unity)
+
+1. Tải file `.zip` ở trang [**Releases**](https://github.com/DoHuy25/Soul-Pact/releases/latest).
+2. Giải nén toàn bộ, rồi chạy `SOUL PACT.exe`.
+
+Nếu Windows SmartScreen cảnh báo (file chưa ký số), chọn **More info → Run anyway**.
+
+### Mở mã nguồn bằng Unity
 
 - **Unity 6000.6.9f1** (Unity 6), cài qua Unity Hub
 - Windows 10/11; màn hình đề xuất 1920 × 1080
