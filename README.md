@@ -7,7 +7,7 @@
 ![Unity](https://img.shields.io/badge/Unity-6000.6.9f1-000000?logo=unity)
 ![C#](https://img.shields.io/badge/C%23-9.0-239120?logo=csharp)
 ![Render](https://img.shields.io/badge/URP-2D-4a90d9)
-![Tests](https://img.shields.io/badge/EditMode%20tests-182-success)
+![Tests](https://img.shields.io/badge/EditMode%20tests-191-success)
 ![Platform](https://img.shields.io/badge/platform-Windows-lightgrey)
 
 Bài tập lớn học phần **MI4090 – Lập trình hướng đối tượng**
@@ -37,7 +37,7 @@ Bài tập lớn học phần **MI4090 – Lập trình hướng đối tượng
 
 Người chơi vào vai một Triệu hồi sư: triệu hồi quái vật, xếp đội ba con và đưa chúng vào các trận đấu theo lượt. Mỗi lượt, mỗi quái chọn một chiêu bằng cách **kéo biểu tượng chiêu thả vào mục tiêu**; thứ tự hành động được quyết định bởi độ ưu tiên của chiêu rồi tới tốc độ.
 
-Trò chơi có **286 loài quái** với chỉ số, bộ chiêu, hệ nguyên tố và hoạt ảnh riêng, cùng hai chế độ chính là **đấu trường xếp hạng** và **hầm ngục 9 tầng**.
+Trò chơi có **197 loài quái** với chỉ số, bộ chiêu, hệ nguyên tố và hoạt ảnh riêng, cùng hai chế độ chính là **đấu trường xếp hạng** và **hầm ngục 9 tầng**.
 
 Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Unity, nên có thể kiểm thử tự động mà không cần mở cảnh nào.
 
@@ -52,9 +52,9 @@ Toàn bộ luật chơi được viết bằng C# thuần, tách hẳn khỏi Un
 | **Triệu hồi** | 3 lượt miễn phí, sau đó tốn vàng; trúng loài đã có được đổi thành kinh nghiệm |
 | **Độ khó** | Dễ (mở khoá mọi quái), Thường, Khó (quái gục bị loại cho tới khi triệu hồi lại) |
 | **AI đối thủ** | Ba chiến lược: Ngẫu hứng, Hung hăng, Chiến thuật |
-| **Lưu trữ** | 3 ô lưu độc lập, lưu tự động sau mọi thay đổi, phát hiện và cách ly file hỏng |
-| **Tra cứu** | Tháp tàng thư (bách khoa 286 loài, tìm theo tên, sắp xếp), Tháp vinh danh (thành tích) |
-| **Bản đồ trận đấu** | 4 bản đồ dựng bằng Tilemap (2 đấu trường, 2 hầm ngục), chọn ngẫu nhiên mỗi trận; chỗ đứng của quái đặt trực tiếp trên bản đồ |
+| **Lưu trữ** | 3 ô lưu độc lập, lưu tự động sau mọi thay đổi và đầu mỗi vòng đấu (tắt game giữa trận, mở lại đánh tiếp), phát hiện và cách ly file hỏng |
+| **Tra cứu** | Tháp tàng thư (bách khoa 197 loài, tìm theo tên, sắp xếp), Tháp vinh danh (thành tích và bảng điểm cao) |
+| **Bản đồ trận đấu** | 2 bản đồ dựng bằng Tilemap (đấu trường Tàn tích, hầm ngục Thánh địa); chỗ đứng của quái đặt trực tiếp trên bản đồ |
 | **Tuỳ chỉnh** | Âm lượng nhạc và hiệu ứng, chọn nhạc nền và nhạc chiến đấu |
 
 ## Cơ chế chiến đấu
@@ -114,7 +114,10 @@ flowchart TD
     Meta["<b>Game.Meta</b> · C# thuần<br/>ArenaRun, DungeonRun, Ranks, SaveSlots, Balance"]
     Battle["<b>Game.Battle</b> · C# thuần<br/>Battle, Monster, SkillDef, TurnManager, IBattleAI, ISkillEffect"]
     Core["<b>Game.Core</b> · C# thuần<br/>IRandom, ngoại lệ miền"]
-    View --> Game --> Meta --> Battle --> Core
+    View --> Game
+    Game --> Meta --> Core
+    Game --> Battle --> Core
+    View --> Meta
     View --> Battle
 ```
 
@@ -142,7 +145,7 @@ Soul-Pact/
 │   │   ├── Data/          # ScriptableObject: SkillData, MonsterData, GameDatabase
 │   │   ├── Game/          # GameSession, âm thanh, adapter lưu file
 │   │   └── View/          # Toàn bộ giao diện (uGUI dựng bằng mã)
-│   ├── Editor/            # Công cụ dựng dữ liệu, nhập sprite, danh mục 286 loài
+│   ├── Editor/            # Công cụ dựng dữ liệu, nhập sprite, danh mục loài
 │   ├── Tests/EditMode/    # Kiểm thử NUnit (Game.Battle.Tests)
 │   ├── Data/              # Tài sản chiêu và quái (.asset)
 │   ├── Resources/         # Hình giao diện, font, nhạc
@@ -157,9 +160,15 @@ Soul-Pact/
 
 ## Kiểm thử
 
-Dự án có **182 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
+Dự án có **191 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra trực tiếp lõi luật mà không cần chạy cảnh.
 
 **Cách chạy:** Unity → **Window → General → Test Runner** → thẻ **EditMode** → **Run All**.
+
+Hoặc bằng dòng lệnh (đóng Unity trước, máy đã kích hoạt giấy phép Unity; đổi đường dẫn tới `Unity.exe` cho đúng máy):
+
+```powershell
+& "<thư mục Unity 6000.6.9f1>\Editor\Unity.exe" -batchmode -projectPath . -runTests -testPlatform EditMode -testResults results.xml -logFile test.log | Out-Null
+```
 
 | Bộ kiểm thử | Nội dung |
 |---|---|
@@ -169,6 +178,7 @@ Dự án có **182 ca kiểm thử EditMode** viết bằng NUnit, kiểm tra tr
 | `AITests` | Ba chiến lược AI |
 | `MetaTests`, `DungeonTests`, `BalanceTests` | Đấu trường, xếp hạng, hầm ngục, cấu hình cân bằng |
 | `DomainModelTests`, `EncapsulationTests` | Bất biến của mô hình miền, tính đóng gói |
+| `BattleSaveTests`, `RegressionTests` | Lưu và tải giữa trận; mỗi lỗi trong nhật ký lỗi một ca |
 | `ErrorHandlingTests`, `RandomInjectionTests` | Xử lý lỗi, file lưu hỏng, tiêm bộ sinh số ngẫu nhiên |
 
 Ma trận truy vết yêu cầu ↔ kiểm thử, nhật ký lỗi và kết quả chơi thử: [Docs/5.1-5.3-KiemThu.md](Docs/5.1-5.3-KiemThu.md).
@@ -181,6 +191,7 @@ Ma trận truy vết yêu cầu ↔ kiểm thử, nhật ký lỗi và kết qu�
 | 3.2 | [Mô hình miền](Docs/3.2-MoHinhMien.md) |
 | 3.3 | [Thuật toán AI](Docs/3.3-ThuatToan-AI.md) |
 | 3.4 | [Đặc tả cơ chế chiến đấu](Docs/3.4-CoCheChienDau.md) |
+| — | [Bảng cân bằng](Docs/BalancingTable.md) |
 | 4.1 | [Sơ đồ lớp UML](Docs/4.1-UML-SoDoLop.md) |
 | 4.2 | [Sơ đồ hành vi](Docs/4.2-SoDoHanhVi.md) |
 | 4.3 | [Kiến trúc phân tầng](Docs/4.3-KienTrucPhanTang.md) |

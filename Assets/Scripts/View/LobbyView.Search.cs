@@ -132,15 +132,6 @@ public partial class LobbyView
         Refresh();
     }
 
-    // Fills the parent minus 'left' on the left and 'right' on the right (full height).
-    static void Inset(RectTransform rt, float left, float right)
-    {
-        rt.anchorMin = Vector2.zero;
-        rt.anchorMax = Vector2.one;
-        rt.offsetMin = new Vector2(left, 0f);
-        rt.offsetMax = new Vector2(-right, 0f);
-    }
-
     // Does the species' name contain the query? Accents and case are ignored ("tim" finds "Tìm").
     bool MatchesQuery(string id) =>
         monsterQuery.Length == 0 || Plain(GameSession.NameOf(id)).Contains(Plain(monsterQuery));

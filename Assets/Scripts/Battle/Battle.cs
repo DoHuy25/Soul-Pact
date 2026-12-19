@@ -319,6 +319,33 @@ public class Monster
         Hp = fraction <= 0.0 ? 0 : Math.Max(1, Math.Min(MaxHp, (int)Math.Ceiling(fraction * MaxHp - Epsilon)));
     }
 
+    // ---------- Save / load in the middle of a fight ----------
+
+    internal SavedFighter ToSnapshot() => new SavedFighter
+    {
+        name = Name, maxHp = MaxHp, hp = Hp, energy = Energy, taunt = Taunt, shield = Shield, stages = (int[])stages.Clone(),
+        statuses = statuses.Select(s => new SavedStatus { type = (int)s.Key, turns = s.Value }).ToList(),
+    };
+
+    internal bool Matches(SavedFighter s) => s != null && s.name == Name && s.maxHp == MaxHp;
+
+    // Puts a saved state back; every value is clamped to its rule, since a save file can be edited.
+    internal void Restore(SavedFighter s)
+    {
+        Hp = s.hp;
+        Energy = Math.Max(0, Math.Min(MaxEnergy, s.energy));
+        Taunt = Math.Max(0, Math.Min(TauntRounds, s.taunt));
+        for (int i = 0; i < stages.Length; i++)
+            stages[i] = s.stages != null && i < s.stages.Length ? Math.Max(-MaxStage, Math.Min(MaxStage, s.stages[i])) : 0;
+        ClearStatuses();
+        if (s.statuses != null)
+            foreach (var saved in s.statuses)
+                if (saved != null && saved.turns >= 1 && Enum.IsDefined(typeof(StatusType), saved.type)
+                    && saved.type != (int)StatusType.None && saved.type != (int)StatusType.Cleanse)
+                    AddStatus((StatusType)saved.type, Math.Min(MaxStatusTurns, saved.turns));
+        if (Has(StatusType.Shield)) Shield = Math.Max(1, Math.Min(Shield, s.shield));   // AddStatus gave a full one
+    }
+
     readonly int[] stages = new int[5];
 
     public int Stage(StatType stat) => stages[(int)stat];
@@ -430,6 +457,28 @@ public class Battle
 
     // Burn/Poison/Regen of the last round, applied after all its actions (for the screen to show).
     public List<Hit> StatusTicks { get; private set; } = new List<Hit>();
+
+    // The fight between two rounds, for the save file.
+    public BattleSnapshot ToSnapshot() => new BattleSnapshot
+    {
+        active = true, round = Round,
+        players = teams[0].Select(m => m.ToSnapshot()).ToList(),
+        enemies = teams[1].Select(m => m.ToSnapshot()).ToList(),
+    };
+
+    // Goes on from a saved fight. Only for a new battle of the same monsters: false (and nothing
+    // changed) when there is no saved fight or the teams are not the ones in it.
+    public bool Restore(BattleSnapshot s)
+    {
+        if (s == null || !s.active || s.players == null || s.enemies == null) return false;
+        var saved = new[] { s.players, s.enemies };
+        for (int t = 0; t < 2; t++)
+            if (saved[t].Count != teams[t].Count || !teams[t].Zip(saved[t], (m, f) => m.Matches(f)).All(same => same)) return false;
+        for (int t = 0; t < 2; t++)
+            for (int i = 0; i < teams[t].Count; i++) teams[t][i].Restore(saved[t][i]);
+        Round = Math.Max(0, Math.Min(MaxRounds - 1, s.round));
+        return true;
+    }
 
     // -1 = still fighting, 0 = player wins, 1 = enemy wins
     public int Winner

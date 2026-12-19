@@ -296,6 +296,23 @@ public static class GameSession
         return got;
     }
 
+    // Saves the fight as it is between two rounds.
+    public static void SaveBattle(Battle battle, bool dungeon)
+    {
+        var snapshot = battle.ToSnapshot();
+        snapshot.dungeon = dungeon;
+        Run.KeepBattle(snapshot);
+        Save();
+    }
+
+    // From the menu into the loaded game: back into the fight that was going on, else the lobby.
+    public static void Continue()
+    {
+        if (Run == null || Run.SavedBattle == null) GoToLobby();
+        else if (Run.SavedBattle.dungeon) GoToDungeonFight();
+        else GoToArena();
+    }
+
     public static void GoToMenu() => SceneManager.LoadScene(MenuScene);
     public static void GoToLobby() => SceneManager.LoadScene(LobbyScene);
     public static void GoToDungeon() => SceneManager.LoadScene(DungeonScene);

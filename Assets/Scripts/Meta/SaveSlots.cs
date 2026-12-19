@@ -44,7 +44,15 @@ public class SaveSlots
         return slot;
     }
 
-    public bool Used(int slot) => storage.Exists(FileName(slot));
+    // A save stopped right before its last step (the old file is gone, the new one still has its temp
+    // name) is finished here, so the game is not lost.
+    public bool Used(int slot)
+    {
+        if (storage.Exists(FileName(slot))) return true;
+        if (!storage.Exists(TempName(slot))) return false;
+        storage.Move(TempName(slot), FileName(slot));
+        return true;
+    }
 
     // Reads a slot. Throws SaveCorruptedException when the text is empty, not valid, or can't make a
     // game (ArenaRun.FromSnapshot). File errors (IOException...) are left to the caller.
@@ -96,7 +104,8 @@ public class SaveSlots
 
     public void Delete(int slot)
     {
-        if (Used(slot)) storage.Delete(FileName(slot));
+        if (storage.Exists(TempName(slot))) storage.Delete(TempName(slot));   // or Used would bring it back
+        if (storage.Exists(FileName(slot))) storage.Delete(FileName(slot));
     }
 
     // Moves a broken save to save_N.corrupt.json (replacing an older one): it is kept for a look

@@ -32,37 +32,9 @@ public static class BattleMapBuilder
     // Pieces of the pack's sheets: name -> sheet, rect (x, y from the top-left, w, h), pivot.
     static readonly Dictionary<string, (string sheet, RectInt rect, Vector2 pivot)> Pieces = new Dictionary<string, (string, RectInt, Vector2)>
     {
-        // a wall face is a lit top (rows 0-18), brick courses (9 rows each) and a footing (rows 45-63)
-        { "wall_bricks", ("Wall", new RectInt(32, 219, 128, 18), TopLeft) },   // two courses: repeats upward
-        { "wall_foot",   ("Wall", new RectInt(32, 237, 128, 27), TopLeft) },   // last course and the footing
-        { "wall_top",    ("Wall", new RectInt(32, 192, 128, 27), TopLeft) },   // the lit top and first course
-        { "arch",        ("Struct", new RectInt(408, 27, 80, 64), Feet) },
-        { "floor_slab",  ("StoneGround", new RectInt(96, 96, 32, 32), Middle) },
-        { "floor_plain", ("StoneGround", new RectInt(16, 16, 32, 32), Middle) },
-        { "door",        ("Props", new RectInt(27, 103, 41, 50), Feet) },
-        { "chest",       ("Props", new RectInt(96, 30, 32, 31), Feet) },
-        { "crate",       ("Props", new RectInt(160, 18, 32, 46), Feet) },
-        { "crate_small", ("Props", new RectInt(163, 86, 26, 39), Feet) },
-        { "barrel",      ("Props", new RectInt(162, 153, 28, 36), Feet) },
-        { "urn",         ("Props", new RectInt(165, 217, 21, 34), Feet) },
-        { "pot",         ("Props", new RectInt(164, 288, 25, 27), Feet) },
-        { "urn_tall",    ("Props", new RectInt(165, 348, 21, 32), Feet) },
-        { "obelisk",     ("Props", new RectInt(227, 91, 26, 66), Feet) },
-        { "gravestone",  ("Props", new RectInt(225, 239, 30, 41), Feet) },
-        { "cross",       ("Props", new RectInt(227, 303, 26, 40), Feet) },
-        { "bench",       ("Props", new RectInt(292, 19, 56, 41), Feet) },
-        { "sarcophagus", ("Props", new RectInt(288, 87, 64, 36), Feet) },
-        { "coffin",      ("Props", new RectInt(288, 158, 32, 57), Feet) },
-        { "statue",      ("Props", new RectInt(445, 20, 37, 73), Feet) },
         { "lantern",     ("Props", new RectInt(352, 174, 32, 77), Feet) },
-        { "pillar_broken", ("Props", new RectInt(416, 194, 32, 57), Feet) },
         { "ring",        ("Props", new RectInt(353, 269, 94, 72), Middle) },
-        { "ring_broken", ("Props", new RectInt(420, 359, 55, 49), Feet) },
         { "rock_big",    ("Props", new RectInt(3, 430, 57, 42), Feet) },
-        { "rock_a",      ("Props", new RectInt(68, 487, 24, 19), Feet) },
-        { "rock_b",      ("Props", new RectInt(130, 484, 27, 22), Feet) },
-        { "rock_c",      ("Props", new RectInt(231, 489, 18, 16), Feet) },
-        { "pebble",      ("Props", new RectInt(10, 492, 11, 10), Feet) },
 
         // Top Down plants and their shadows
         { "tree_a",      ("Plant", new RectInt(24, 14, 113, 139), Feet) },
@@ -110,7 +82,7 @@ public static class BattleMapBuilder
 
     // ---------- Import ----------
 
-    // "Wall" is TopDown/Wall.png, "Ruins/Wall" is Assets/Sprites/Ruins/Wall.png.
+    // "Plant" is TopDown/Plant.png, "Ruins/Wall" is Assets/Sprites/Ruins/Wall.png.
     static string SheetPath(string sheet) => sheet.Contains('/') ? $"Assets/Sprites/{sheet}.png" : $"{Art}/{sheet}.png";
 
     [MenuItem("Tools/Battle Maps/Import Map Art")]

@@ -7,7 +7,7 @@
 //   3. runs Tools > Build Game Data and Lobby, which creates the monsters with the names, stats and
 //      skills from MonsterCatalog.cs.
 // Units that already have a monster asset (Assets/Data/Monsters/<id>.asset) are left alone, so it is
-// safe to run again. The pack in DefaultSource is imported once automatically when Unity opens.
+// safe to run again.
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -16,31 +16,17 @@ using System.Text.RegularExpressions;
 using UnityEditor;
 using UnityEngine;
 
-[InitializeOnLoad]
 public static class UnitPackImporter
 {
-    const string DefaultSource = @"C:\Users\Administrator\Downloads\Compressed\units";
     const string UnitsRoot = "Assets/Sprites/Units";
     const string MonstersRoot = "Assets/Data/Monsters";
-    const string AutoMarker = "Library/UnitPackImported.txt";
     const int FeetRow = 15;   // where the feet stand in this art (pixels above the cell's bottom)
     static readonly string[] Clips = { "idle", "breathing", "attack", "cast", "hit", "death", "run" };
-
-    static UnitPackImporter()
-    {
-        if (File.Exists(AutoMarker) || !Directory.Exists(DefaultSource)) return;
-        EditorApplication.delayCall += () =>
-        {
-            if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling) return;
-            File.WriteAllText(AutoMarker, DefaultSource);
-            Import(DefaultSource);
-        };
-    }
 
     [MenuItem("Tools/Import Unit Pack...")]
     static void ImportMenu()
     {
-        var dir = EditorUtility.OpenFolderPanel("Unit pack folder", Directory.Exists(DefaultSource) ? DefaultSource : "", "");
+        var dir = EditorUtility.OpenFolderPanel("Unit pack folder", "", "");
         if (!string.IsNullOrEmpty(dir)) Import(dir);
     }
 

@@ -16,7 +16,6 @@ public static class UiKit
     public static readonly Color ButtonHover = new Color32(72, 86, 144, 255);
     public static readonly Color Edge = new Color32(214, 222, 240, 255);
     public static readonly Color Accent = new Color32(64, 224, 230, 255);
-    public static readonly Color Ally = new Color32(64, 150, 255, 255);
     public static readonly Color Enemy = new Color32(255, 80, 80, 255);
     public static readonly Color Dead = new Color32(90, 90, 90, 255);
     public static readonly Color Gold = new Color32(255, 214, 64, 255);

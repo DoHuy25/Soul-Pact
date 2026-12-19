@@ -2,12 +2,12 @@ flowchart TB
   subgraph UNITY["Tầng Unity (Assembly-CSharp): chỉ là Adapter mỏng"]
     VIEW["View<br/>BattleView, LobbyView, MainMenuView, BattleHud, Notice..."]
     GAME["Game (Composition Root)<br/>GameSession, FileSaveStorage, UnityJsonSnapshotSerializer, GameAudio"]
-    DATA["Data<br/>MonsterData, SkillData, OpponentData"]
+    DATA["Data<br/>MonsterData, SkillData"]
   end
   subgraph PURE["Lõi thuần C# (noEngineReferences = true)"]
     META["Game.Meta<br/>ArenaRun, DungeonRun, SaveSlots, Balance, Ranks"]
     BATTLE["Game.Battle<br/>Battle, TurnManager, BattleAIs, SkillEffects"]
-    CORE["Game.Core<br/>GameException cây ngoại lệ, IRandom, SystemRandom"]
+    CORE["Game.Core<br/>GameException cây ngoại lệ, IRandom, SystemRandom, BattleSnapshot"]
   end
   TESTS["Game.Battle.Tests (EditMode)"]
   VIEW --> GAME

@@ -55,12 +55,13 @@ public static class BalanceTableExporter
 
         md.AppendLine("## 4. Kỹ năng");
         md.AppendLine();
-        md.AppendLine("| Kỹ năng | Loại | Mục tiêu | Sức mạnh | Phép | Ưu tiên | Chỉ số |");
-        md.AppendLine("|---|---|---|---|---|---|---|");
+        md.AppendLine("| Kỹ năng | Loại | Mục tiêu | Sức mạnh | Năng lượng | Phép | Ưu tiên | Chỉ số | Trạng thái |");
+        md.AppendLine("|---|---|---|---|---|---|---|---|---|");
         foreach (var s in Load<SkillData>().OrderBy(s => s.kind).ThenBy(s => s.displayName))
         {
             string stat = s.kind == SkillKind.Stat ? $"{s.stat} {s.stages:+0;-0}" : "";
-            md.AppendLine($"| {s.displayName} | {s.kind} | {s.target} | {s.power} | {(s.magic ? "✓" : "")} | {s.priority:+0;-0;0} | {stat} |");
+            string status = s.status != StatusType.None ? $"{s.status} {s.turns} lượt" : "";
+            md.AppendLine($"| {s.displayName} | {s.kind} | {s.target} | {s.power} | {s.cost} | {(s.magic ? "✓" : "")} | {s.priority:+0;-0;0} | {stat} | {status} |");
         }
         md.AppendLine();
 
@@ -83,12 +84,12 @@ public static class BalanceTableExporter
             md.AppendLine(Summary("Cao nhất", monsters, Enumerable.Max));
             md.AppendLine();
         }
-        md.AppendLine("| Quái | HP | ATK | DEF | MAG | RES | SPD | Kỹ năng |");
-        md.AppendLine("|---|---|---|---|---|---|---|---|");
+        md.AppendLine("| Quái | Hệ | HP | ATK | DEF | MAG | RES | SPD | Kỹ năng |");
+        md.AppendLine("|---|---|---|---|---|---|---|---|---|");
         foreach (var m in monsters)
         {
             string skills = string.Join(", ", m.skills.Where(s => s != null).Select(s => s.displayName));
-            md.AppendLine($"| {m.displayName} | {m.hp} | {m.atk} | {m.def} | {m.mag} | {m.res} | {m.spd} | {skills} |");
+            md.AppendLine($"| {m.displayName} | {(m.element == Element.None ? "" : m.element.ToString())} | {m.hp} | {m.atk} | {m.def} | {m.mag} | {m.res} | {m.spd} | {skills} |");
         }
 
         string folder = Path.Combine(Directory.GetParent(Application.dataPath).FullName, "Docs");

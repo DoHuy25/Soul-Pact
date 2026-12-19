@@ -313,6 +313,7 @@ public class DungeonRun
     // ---------- Playing ----------
 
     public int FloorReached => Current == null ? 0 : Current.Floor + 1;
+    public bool InFight => Current != null && Current.IsFight && !Resolved;   // a fight still to be played (or finished)
     public int AliveCount => party.Count(p => !p.Fainted);
     public DungeonNode Boss => Map[Floors - 1][0];
 
@@ -407,7 +408,7 @@ public class DungeonRun
     // that sat out fainted keep 0). A loss ends the run; the boss win clears it.
     public DungeonFightResult FinishFight(bool won, IList<double> hpAfter)
     {
-        if (Resolved || Current == null || !Current.IsFight) return null;
+        if (!InFight) return null;
         for (int i = 0; i < party.Count && hpAfter != null && i < hpAfter.Count; i++)
             party[i].Hp = hpAfter[i];
         if (Permadeath)
@@ -467,7 +468,7 @@ public class DungeonRun
             bankedGold = BankedGold,
             currentFloor = Current != null ? Current.Floor : -1, currentIndex = Current != null ? Current.Index : -1,
         };
-        foreach (var p in party) s.party.Add(new SavedPartyMember { rosterIndex = IndexIn(roster, p.Monster), hp = (float)p.Hp });
+        foreach (var p in party) s.party.Add(new SavedPartyMember { rosterIndex = IndexIn(roster, p.Monster), hp = p.Hp });
         foreach (var floor in map)
         {
             var sf = new SavedFloor();
@@ -562,7 +563,7 @@ public class DungeonRun
 public class SavedPartyMember
 {
     public int rosterIndex;
-    public float hp = 1f;
+    public double hp = 1.0;   // not a float: 7/25 would come back a little higher and round up to 8/25
 }
 
 [Serializable]

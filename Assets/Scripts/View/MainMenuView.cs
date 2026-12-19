@@ -283,7 +283,7 @@ public class MainMenuView : MonoBehaviour
             var title = Label(hit.transform, "TIẾP TỤC", 48, Color.white, UiKit.TopCenter, new Vector2(0f, -26f), new Vector2(340f, 48f));
             Label(hit.transform, $"File {GameSession.Slot} · {Summary(run)}", 16, new Color32(214, 220, 222, 255), UiKit.TopCenter,
                 new Vector2(0f, -76f), new Vector2(330f, 20f));
-            UiKit.MakeButton(hit, title, TitleColors(), GameSession.GoToLobby);
+            UiKit.MakeButton(hit, title, TitleColors(), GameSession.Continue);
             hit.gameObject.AddComponent<HoverMarkers>().Markers = new List<GameObject> { plate.gameObject };
         }
         TitleItem(panel, "CHƠI", -573f, () => Show(Page.Slots));
@@ -364,7 +364,7 @@ public class MainMenuView : MonoBehaviour
             summary.horizontalOverflow = HorizontalWrapMode.Overflow;
             ArtItem(root, "slots_play", "CHƠI", Mock(66f, 610f + oy), new Vector2(217f, 51f), () =>
             {
-                if (GameSession.LoadSlot(n)) GameSession.GoToLobby();
+                if (GameSession.LoadSlot(n)) GameSession.Continue();
                 else dirty = true;
             });
             ArtItem(root, "slots_delete", "XÓA", Mock(403f, 610f + oy), new Vector2(150f, 51f), () => { pickedSlot = n; Show(Page.ConfirmDelete); },

@@ -109,6 +109,7 @@ public class ArenaRun
     public int Losses { get; internal set; }
     public ArenaMatch Match { get; internal set; }     // the next ranked opponent, made when needed
     public DungeonRun Dungeon { get; internal set; }   // the dungeon run in progress, if any
+    public BattleSnapshot SavedBattle { get; private set; }   // the fight in progress, null between fights
     public int DungeonClears { get; internal set; }    // dungeon bosses beaten
     public int Gold { get; internal set; }             // earned in the dungeon, spent on summons
     public int FreeSummonsLeft { get; internal set; }
@@ -202,9 +203,11 @@ public class ArenaRun
 
     void TidyTeam()
     {
-        team.RemoveAll(m => m.Dead);
+        team.RemoveAll(m => !m.CanFight);
         if (team.Count == 0)
-            foreach (var m in roster.Where(m => !m.Dead).Take(TeamSize)) team.Add(m);
+            foreach (var m in roster.Where(m => m.CanFight).Take(TeamSize)) team.Add(m);
+        // Nobody left to fight with and no way to pay for a summon would be a dead end: one free summon.
+        if (team.Count == 0 && roster.Count > 0 && !CanSummon) FreeSummonsLeft = 1;
     }
 
     // New monsters join the team automatically while it has a free slot. A species is owned at most
@@ -252,6 +255,9 @@ public class ArenaRun
         return Match;
     }
 
+    // Remembers the fight in progress so that closing the game doesn't lose it; null once it is over.
+    public void KeepBattle(BattleSnapshot battle) => SavedBattle = battle;
+
     // Applies a ranked match: EXP for the whole team (half on a loss), rank points up (10 per
     // surviving monster) or down
     // (never below the start of the tier), and on a win the enemy species not owned yet as
@@ -282,6 +288,7 @@ public class ArenaRun
         }
         outcome.PointsAfter = RankPoints;
         Match = null;
+        SavedBattle = null;
         return outcome;
     }
 
@@ -335,6 +342,7 @@ public class ArenaRun
         foreach (var m in team)
             snapshot.team.Add(roster.IndexOf(m));
         if (Dungeon != null) snapshot.dungeon = Dungeon.ToSnapshot(Roster);
+        if (SavedBattle != null) snapshot.battle = SavedBattle;
         if (Match != null)
         {
             snapshot.match.name = Match.Name;
@@ -417,6 +425,11 @@ public class ArenaRun
                 run.Dungeon.Permadeath = run.Permadeath;
             }
         }
+
+        // A fight in progress is kept only while what it belongs to is still there.
+        var battle = snapshot.battle;
+        if (battle != null && battle.active && (battle.dungeon ? run.Dungeon != null && run.Dungeon.InFight : run.Match != null && run.Team.Count > 0))
+            run.SavedBattle = battle;
         return run;
     }
 }
@@ -457,4 +470,5 @@ public class RunSnapshot
     public bool freeSummonUsed;        // before version 5
     public int freeSummonsLeft = -1;
     public DungeonSnapshot dungeon = new DungeonSnapshot();   // active = false when there is none
+    public BattleSnapshot battle = new BattleSnapshot();      // the same; missing in older saves
 }

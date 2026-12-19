@@ -3,6 +3,33 @@
 Mọi thay đổi đáng chú ý của dự án được ghi tại đây.
 Định dạng theo [Keep a Changelog](https://keepachangelog.com/vi/1.1.0/), đánh số phiên bản theo [Semantic Versioning](https://semver.org/lang/vi/).
 
+## Chưa phát hành
+
+### Thêm mới
+
+- **Lưu giữa trận.** Đầu mỗi vòng, game lưu máu, năng lượng, trạng thái và bậc chỉ số của cả 6 quái; TIẾP TỤC mở thẳng lại trận đang dở (đấu trường và hầm ngục).
+- **Bảng điểm cao** của các file lưu trong Tháp vinh danh.
+- Nút **Về màn hình chính** trong Cài đặt (ẩn khi đang trong trận).
+- [Bảng cân bằng](Docs/BalancingTable.md) xuất từ dữ liệu thật; công cụ xuất có thêm cột năng lượng, trạng thái và hệ.
+- 9 ca kiểm thử mới: `BattleSaveTests`, `RegressionTests`.
+
+### Thay đổi
+
+- Ô tìm kiếm và danh sách sắp xếp được thiết kế lại.
+- Mỗi chế độ còn một bản đồ: Tàn tích (đấu trường), Thánh địa (hầm ngục).
+- Danh mục còn 197 loài quái.
+
+### Sửa lỗi
+
+- Chế độ Khó: cả đội gục mà không có vàng thì không chơi tiếp được; nay được một lượt triệu hồi miễn phí.
+- Máu trong hầm ngục có thể tăng 1 sau khi lưu rồi tải lại.
+- Game bị tắt đúng lúc đang thay file lưu làm ô lưu hiện "Trống".
+
+### Loại bỏ
+
+- Đường dẫn cứng tới thư mục Downloads trong công cụ nhập quái; mã dựng bản đồ không còn dùng.
+- Đội hình mẫu và bậc thang đối thủ cũ (`SampleRoster`, `OpponentData`), trang chào của mẫu Unity 2D, ảnh giao diện và ô bản đồ không còn dùng.
+
 ## 1.1.0 — 2026-12-12
 
 Bản cập nhật chiều sâu chiến đấu, dựa trên khảo sát 5 trò chơi cùng thể loại: Pokémon Scarlet & Violet, Temtem, Cassette Beasts, Summoners War và Monster Sanctuary.

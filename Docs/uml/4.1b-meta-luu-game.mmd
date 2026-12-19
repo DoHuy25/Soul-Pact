@@ -12,12 +12,18 @@ classDiagram
         +Difficulty: Difficulty ~internal set~
         +Match: ArenaMatch
         +Dungeon: DungeonRun
+        +SavedBattle: BattleSnapshot
+        +FreeSummonsLeft: int
+        +CanSummon: bool
         +ArenaRun(starterIds, difficulty)
         +Summon(species, rng) List~SummonResult~
         +AddToRoster(r: Recruit) OwnedMonster
         +ToggleTeam(m: OwnedMonster) bool
         +NextMatch(species, rng) ArenaMatch
         +FinishRanked(won, survivors) BattleOutcome
+        +KeepBattle(battle: BattleSnapshot) void
+        +MarkFallen(fallen) void
+        +UnlockAll(species) void
         +StartDungeon(species, seed) DungeonRun
         +EndDungeon(pick: Recruit) List~ExpGain~
         +ToSnapshot() RunSnapshot
@@ -51,11 +57,12 @@ classDiagram
         -party: List~DungeonMember~
         ~map: List~List~DungeonNode~~
         ~relicIds: List~string~
-        -rng: Random
+        -rng: IRandom
         +Party: IReadOnlyList~DungeonMember~
         +Map: IReadOnlyList~IReadOnlyList~
         +Current: DungeonNode
         +Resolved: bool
+        +InFight: bool
         +BankedExp: int
         +BankedGold: int
         +Create(team, species, seed) DungeonRun$
@@ -63,6 +70,8 @@ classDiagram
         +Enter(node: DungeonNode) bool
         +TakeRelic(id: string) bool
         +FinishFight(won, hpAfter) DungeonFightResult
+        +SkipTreasure() void
+        +Abandon() void
         +TeamBonus() StatBonus
         -GenerateMap(species) void
         -Connect(from, to) void
@@ -93,6 +102,7 @@ classDiagram
     class RelicDef {
         +Id: string
         +Name: string
+        +Description: string
         +Bonus: StatBonus
         +HealAfterWin: int
     }
@@ -118,10 +128,14 @@ classDiagram
         -storage: ISaveStorage
         -serializer: ISnapshotSerializer
         +SaveSlots(storage, serializer)
+        +Used(slot) bool
         +Load(slot, isKnown) ArenaRun
         +Save(slot, run) void
         +Status(slot, isKnown, out run) SlotStatus
         +SetAside(slot) void
+        +Delete(slot) void
+        +FileName(slot) string$
+        +CorruptName(slot) string$
     }
     class ISaveStorage {
         <<interface>>
@@ -153,6 +167,16 @@ classDiagram
         +version: int
         +roster: List~SavedMonster~
         +team: List~int~
+        +match: SavedMatch
+        +dungeon: DungeonSnapshot
+        +battle: BattleSnapshot
+    }
+    class BattleSnapshot {
+        +active: bool
+        +dungeon: bool
+        +round: int
+        +players: List~SavedFighter~
+        +enemies: List~SavedFighter~
     }
     class GameException {
         <<abstract>>
@@ -196,3 +220,4 @@ classDiagram
     ArenaRun ..> RunSnapshot : «create»
     SaveSlots ..> ArenaRun : FromSnapshot()
     SaveSlots ..> SaveCorruptedException : «throw»
+    ArenaRun "1" o-- "0..1" BattleSnapshot : SavedBattle

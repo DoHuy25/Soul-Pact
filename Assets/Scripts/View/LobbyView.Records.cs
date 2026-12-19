@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Lobby: the honor tower - rank, wins, losses and dungeon clears.
+// Lobby: the honor tower - the player's record, and the high scores of the save files.
 public partial class LobbyView
 {
     void BuildRecords()
@@ -18,12 +18,17 @@ public partial class LobbyView
         var rows = new List<(string, string)>
         {
             ("Hạng hiện tại", Ranks.Name(run.RankPoints)),
-            ("Hạng cao nhất", Ranks.Name(run.BestRankPoints)),
             ("Trận xếp hạng", $"{run.Wins} thắng · {run.Losses} thua"),
-            ("Phá đảo hầm ngục", $"{run.DungeonClears} lần"),
-            ("Số quái đã thu phục", run.Roster.Count.ToString()),
-            ("Quái mạnh nhất", best != null ? $"{GameSession.NameOf(best.Id)} Lv{best.Level}" : "-"),
+            ("Quái mạnh nhất", best != null ? $"{GameSession.NameOf(best.Id)} Lv{best.Level} · {run.Roster.Count} loài" : "-"),
         };
+        // high scores: every save file, best rank points first
+        var scores = Enumerable.Range(1, GameSession.Slots).Select(n => (slot: n, run: GameSession.Peek(n, out _))).Where(s => s.run != null)
+            .OrderByDescending(s => s.run.BestRankPoints).ThenByDescending(s => s.run.DungeonClears).ToList();
+        for (int i = 0; i < scores.Count; i++)
+        {
+            var (slot, r) = scores[i];
+            rows.Add(($"Điểm cao #{i + 1} · File {slot}", $"{r.BestRankPoints} RP · {Ranks.Name(r.BestRankPoints)} · phá đảo {r.DungeonClears}"));
+        }
         for (int i = 0; i < rows.Count; i++)
         {
             var row = UiKit.NewImage("Row", w, Color.white);

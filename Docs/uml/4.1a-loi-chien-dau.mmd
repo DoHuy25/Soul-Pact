@@ -24,41 +24,68 @@ classDiagram
     }
     class Battle {
         -teams: List~Monster~[2]
-        -rng: Random
+        -rng: IRandom
         -enemyAI: IBattleAI
         +MaxRounds: int = 50$
+        +FrontRowSize: int = 2$
         +Teams: IReadOnlyList~IReadOnlyList~
         +Round: int
+        +StatusTicks: List~Hit~
         +Winner: int
         +TimedOut: bool
         +EnemyAI: IBattleAI
         +Battle(players, enemies, seed)
+        +Battle(players, enemies, rng: IRandom)
         +Alive(team: int) List~Monster~
         +Validate(a: BattleAction) void
         +ValidTargets(actor: Monster, s: SkillDef) List~Monster~
         +ChooseAI(actor: Monster) BattleAction
         +PreviewDamage(actor, skill, target) int
         +GetTurnOrder(actions: List~BattleAction~) List~BattleAction~
+        +SpeedOrder() List~Monster~
+        +ReachesBackRow(actor, s) bool$
+        +Roll(max: int) int
         +ResolveRound(order: List~BattleAction~) List~ActionResult~
+        +ToSnapshot() BattleSnapshot
+        +Restore(s: BattleSnapshot) bool
         -InBattle(m: Monster) bool
         -HpShare(team: int) double
     }
     class Monster {
         +MaxStage: int = 3$
         +TauntRounds: int = 2$
+        +MaxEnergy: int = 5$
+        +StartEnergy, EnergyPerRound, GuardEnergy: int = 1$
+        +MaxStatusTurns: int = 5$
+        +BurnPercent, PoisonPercent, RegenPercent, ShieldPercent: int$
+        +Rest: SkillDef$
         -skills: List~SkillDef~
         -hp: int
         -stages: int[5]
+        -statuses: Dictionary~StatusType, int~
         +Name: string
         +Level: int
         +Team: int ~internal set~
+        +BackRow: bool ~internal set~
+        +Ranged: bool
+        +Element: Element
         +MaxHp: int
         +Hp: int
         +Atk, Def, Mag, Res, Spd: int
         +Skills: IReadOnlyList~SkillDef~
+        +Usable: IReadOnlyList~SkillDef~
+        +Energy: int
+        +Shield: int
+        +Statuses: IReadOnlyDictionary~StatusType, int~
+        +HpFraction: double
         +Guarding: bool
         +Taunt: int
         +Alive: bool
+        +CanUse(skill: SkillDef) bool
+        +SpendEnergy(amount: int) void
+        +Has(s: StatusType) bool
+        +AddStatus(s: StatusType, turns: int) void
+        +Stage(stat: StatType) int
         +TakeDamage(amount: int) int
         +Heal(amount: int) int
         +StartGuard() void
@@ -80,6 +107,12 @@ classDiagram
         +Priority: int
         +Stat: StatType
         +Stages: int
+        +Cost: int
+        +Element: Element
+        +Status: StatusType
+        +Turns: int
+        +Ranged: bool
+        +Anim: string
         +Effect: ISkillEffect
         +NeedsTarget: bool
         +AimsAtEnemies: bool
@@ -93,12 +126,19 @@ classDiagram
         +Actor: Monster
         +Skill: SkillDef
         +Hits: List~Hit~
+        +Stunned: bool
     }
     class Hit {
         +Target: Monster
         +Amount: int
+        +Heal: bool
         +HpAfter: int
         +Fainted: bool
+        +IsStat: bool
+        +Stat: StatType
+        +Stages: int
+        +Status: StatusType
+        +Factor: double
     }
     class ISkillEffect {
         <<interface>>
@@ -140,6 +180,7 @@ classDiagram
     class TacticalAI {
         +HealBelow: double = 0.5$
         +GuardBelow: double = 0.3$
+        +TauntAbove, BuffAbove: double$
         +Choose(battle, actor) BattleAction
         -Heal(battle, actor) BattleAction$
         -Guard(actor) BattleAction$
@@ -147,8 +188,21 @@ classDiagram
     }
     class BattleAIs {
         <<static>>
+        +RandomId, AggressiveId, TacticalId: string$
         +Create(id: string) IBattleAI$
         +Exists(id: string) bool$
+    }
+    class Elements {
+        <<static>>
+        +Factor(attack: Element, defend: Element) double$
+        +React(attack: Element, target: Monster) void$
+    }
+    class BattleSnapshot {
+        +active: bool
+        +dungeon: bool
+        +round: int
+        +players: List~SavedFighter~
+        +enemies: List~SavedFighter~
     }
     class GameException {
         <<abstract>>
@@ -199,3 +253,5 @@ classDiagram
     SkillEffects ..> ISkillEffect : «create»
     BattleAIs ..> IBattleAI : «create»
     TacticalAI ..> AggressiveAI : BestAttack
+    Battle ..> BattleSnapshot : «create»
+    Battle ..> Elements

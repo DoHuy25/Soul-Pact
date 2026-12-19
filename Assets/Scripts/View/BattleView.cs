@@ -44,7 +44,7 @@ public class BattleView : MonoBehaviour
 
         GameSession.EnsureStarted();
         var d = GameSession.Ready ? GameSession.Run.Dungeon : null;
-        if (GameSession.Mode == GameSession.BattleMode.Dungeon && d != null && d.Current != null && d.Current.IsFight && !d.Resolved)
+        if (GameSession.Mode == GameSession.BattleMode.Dungeon && d != null && d.InFight)
             SetupFromDungeon(d);
         else if (GameSession.Ready) SetupFromRun();
         else
@@ -54,6 +54,8 @@ public class BattleView : MonoBehaviour
             return;
         }
         GameSession.Mode = GameSession.BattleMode.Arena;
+        var saved = GameSession.Run.SavedBattle;
+        if (saved != null && saved.dungeon == (dungeon != null)) battle.Restore(saved);   // the game was closed in this fight
         turn = new TurnManager(battle);
         UseScenery(dungeon != null);
 
@@ -87,6 +89,9 @@ public class BattleView : MonoBehaviour
     IEnumerator Begin()
     {
         yield return Summon();
+        foreach (var kv in views)
+            if (!kv.Key.Alive) { kv.Value.Play("death"); hud.SetHp(kv.Key, 0); }   // fell before the game was closed
+        hud.RefreshStatus();
         if (opponent != null)
             hud.SetLog($"{Ranks.Name(GameSession.Run.RankPoints)}: {opponent.Name} · Lối đánh: {AiName(opponent.Ai)}");
         if (dungeon != null)
@@ -386,6 +391,7 @@ public class BattleView : MonoBehaviour
     {
         while (turn.Phase != TurnPhase.Finished)
         {
+            GameSession.SaveBattle(battle, dungeon != null);
             // While picking, nobody knows which skills will be used yet: preview by speed.
             turnBar.SetRound(battle.Round + 1);
             turnBar.Show(battle.SpeedOrder().Select(x => MakeEntry(x, 0)).ToList());
@@ -516,6 +522,7 @@ public class BattleView : MonoBehaviour
         finished = true;
         var hp = partyMonsters.Select(m => m == null ? 0.0 : m.HpFraction).ToList();
         GameSession.LastDungeonFight = dungeon.FinishFight(won, hp);
+        GameSession.Run.KeepBattle(null);
         GameSession.Save();
         GameSession.GoToDungeon();
     }
