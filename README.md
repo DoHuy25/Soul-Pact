@@ -129,12 +129,11 @@ flowchart TD
 ```
 
 - `Game.Core`, `Game.Battle` và `Game.Meta` đặt `noEngineReferences: true`: trình biên dịch không cho các tầng này gọi tới Unity, nên toàn bộ luật chạy được trong kiểm thử EditMode.
-- **Mẫu thiết kế:**
+- **Mẫu thiết kế GoF** (3 mẫu, 2 nhóm):
   - **Strategy:** hiệu ứng chiêu (`ISkillEffect`) và AI đối thủ (`IBattleAI`).
-  - **Simple Factory:** `BattleAIs.Create`.
-  - **State:** vòng lặp lượt (`TurnManager`).
   - **Observer:** sự kiện báo lỗi của `GameSession`.
   - **Adapter:** lưu file (`ISaveStorage`, `ISnapshotSerializer`).
+- **Không tính là GoF:** `BattleAIs.Create` là Simple Factory; `TurnManager` là máy trạng thái dùng `enum TurnPhase`, không phải mẫu State.
 - **Tiêm phụ thuộc:** tiêm qua hàm khởi tạo. Ví dụ `Battle(players, enemies, IRandom)` cho phép kiểm thử cố định mọi lần tung xúc xắc.
 - **Dữ liệu:** dữ liệu tách khỏi mã. Chiêu và loài quái là `ScriptableObject` (`SkillData`, `MonsterData`); tham số kinh tế nằm trong `StreamingAssets/balance.json` và sửa được mà không cần biên dịch lại.
 
